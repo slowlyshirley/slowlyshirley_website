@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2e7cd">
+  <title>Beaute Website Revamp — Slowly Shirley</title>
+  <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    @font-face {
+      font-family: "Noto Sans";
+      src: url("../assets/fonts/NotoSans-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    .case-kicker { margin-top: 0; }
+    .meta-grid { display: grid; gap: 0.75rem; margin-top: 2rem; }
+    @media (min-width: 640px) { .meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .meta-card { border: 1px solid var(--border); background: var(--surface); border-radius: 1.5rem; padding: 1.25rem; }
+    .meta-card dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
+    .meta-card dd { margin: 0.25rem 0 0; font-weight: 500; }
+    .section-block { margin-top: 3.5rem; }
+    .section-block h2 { font-family: inherit; }
+    .compare-wrap { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+    @media (min-width: 900px) {
+      .compare-wrap { grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr); align-items: start; }
+    }
+    .compare {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      user-select: none;
+      touch-action: none;
+    }
+    .compare img { display: block; width: 100%; height: auto; }
+    .compare-base { position: relative; }
+    .compare-top {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 50%;
+      overflow: hidden;
+      border-right: 2px solid #fff;
+    }
+    .compare-top img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--compare-width, 100%);
+      max-width: none;
+      height: 100%;
+      object-fit: fill;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(62, 58, 51, 0.25);
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 999px;
+      background: #fff;
+      color: #3e3a33;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 8px 20px rgba(62, 58, 51, 0.28);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .compare input[type="range"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+    .compare-tag {
+      position: absolute;
+      top: 0.75rem;
+      z-index: 2;
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255,255,255,0.92);
+      color: #3e3a33;
+      pointer-events: none;
+    }
+    .compare-tag.left { left: 0.75rem; }
+    .compare-tag.right { right: 0.75rem; }
+    .marker {
+      position: absolute;
+      z-index: 3;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 999px;
+      background: #c46a32;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 2px #fff;
+      pointer-events: none;
+    }
+    .notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+    .notes li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.6rem; align-items: start; }
+    .notes b {
+      width: 1.6rem; height: 1.6rem; border-radius: 999px;
+      background: #c46a32; color: #fff; display: grid; place-items: center; font-size: 0.8rem;
+    }
+    .notes p { margin: 0; line-height: 1.55; color: var(--dim); }
+    .figure { margin: 1rem 0 0; }
+    .figure img { display: block; width: 100%; height: auto; border-radius: 1.25rem; border: 1px solid var(--border); background: #fff; }
+    .type-list { display: grid; gap: 0.85rem; margin-top: 1rem; font-family: "Noto Sans", sans-serif; }
+    .type-row { border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; }
+    .type-row small { display: block; color: var(--dim); font-family: "Noto Sans", sans-serif; margin-bottom: 0.15rem; }
+    .empty-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.6rem;
+      padding: 0 1rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 700;
+      border: 0;
+      cursor: default;
+    }
+    .next-empty {
+      margin-top: 3.5rem;
+      border-radius: 1.75rem;
+      background: var(--ink);
+      color: #f8f1e3;
+      padding: 1.5rem;
+    }
+    .hint { margin: 0.6rem 0 0; color: var(--dim); font-size: 0.9rem; }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+  <div id="site-header"></div>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+
+    <div class="lang-panel" data-lang-panel="en">
+      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">UX/UI Design</p>
+      <h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">Beaute Beauty Group Website</h1>
+      <div class="mt-8 overflow-hidden rounded-[1.75rem] shadow-[0_24px_44px_-28px_rgba(96,72,40,0.6)]">
+        <img alt="Beaute website banner" class="aspect-[21/10] w-full object-cover" src="../assets/images/beaute.jpg">
+      </div>
+      <a href="https://www.beaute.hk/" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">Go to website ↗ (https://www.beaute.hk/)</a>
+      <p class="mt-8 max-w-3xl text-lg leading-relaxed">This is the company where I interned while studying UX/UI at GreenTomato. My main work was to revamp the company’s existing website and set up an online booking system, to raise brand awareness and support online purchases of the beauty products the company distributes. Early on I designed the UI for different pages. Later I met the outsourced IT company every week to discuss building the CMS and uploading website content, and I followed the build progress and ran UAT.</p>
+
+      <dl class="meta-grid">
+        <div class="meta-card"><dt>Partners</dt><dd>Slowly, Winnie Wai</dd></div>
+        <div class="meta-card"><dt>Time</dt><dd>About 3 months</dd></div>
+        <div class="meta-card"><dt>Takeaway</dt><dd>Working with an external IT company taught me how to communicate design intent clearly. I learned about building a CMS and about development work such as SEO, and I understood better how a simple design system and components help the development team, so the final product stays closer to the design.</dd></div>
+      </dl>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">Website architecture</h2>
+        <p class="mt-3 max-w-3xl leading-relaxed text-[var(--dim)]">My main job was the overall website structure, such as the menu and the treatment-page structure. We looked at several of the most popular websites at the time, and on the old site we added signature treatments and latest offers, and divided treatments into medical aesthetic treatments and doctor treatments. This lets customers see at a glance which treatments stand out and which offers are newest, and encourages them to book or enquire.</p>
+        <figure class="figure"><img src="../assets/beaute/sitemap.png" alt="Beaute website sitemap"></figure>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">Homepage</h2>
+        <p class="hint">Drag left and right to compare the wireframe with the final homepage.</p>
+        <div class="compare-wrap">
+          <div class="compare" data-compare>
+            <div class="compare-base"><img src="../assets/beaute/home-final.png" alt="Final Beaute homepage"></div>
+            <div class="compare-top"><img src="../assets/beaute/home-wireframe.png" alt="Beaute homepage wireframe"></div>
+            <span class="compare-tag left">Wireframe</span>
+            <span class="compare-tag right">Final</span>
+            <div class="compare-handle"><span class="compare-knob">↔</span></div>
+            <span class="marker" style="left: 42%; top: 4%;">1</span>
+            <span class="marker" style="left: 18%; top: 16%;">2</span>
+            <span class="marker" style="left: 16%; top: 48%;">3</span>
+            <span class="marker" style="left: 50%; top: 62%;">4</span>
+            <span class="marker" style="left: 18%; top: 78%;">5</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare homepage wireframe and final design">
+          </div>
+          <ol class="notes">
+            <li><b>1</b><p>I rearranged all the treatments in the menu bar as Top Treatments, Facial and Doctor Treatments. I also added News so the company can promote new treatments.</p></li>
+            <li><b>2</b><p>Show the company environment to attract users.</p></li>
+            <li><b>3</b><p>Add customer reviews to increase user confidence.</p></li>
+            <li><b>4</b><p>Add the lead form so users can leave their concerns, and highlight the business philosophy to improve user confidence.</p></li>
+            <li><b>5</b><p>Highlight the benefits of membership to attract users to use our service.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">Treatment page</h2>
+        <p class="hint">Drag left and right to compare the wireframe with the final treatment page.</p>
+        <div class="compare-wrap">
+          <div class="compare" data-compare>
+            <div class="compare-base"><img src="../assets/beaute/treatment-final.png" alt="Final Beaute treatment page"></div>
+            <div class="compare-top"><img src="../assets/beaute/treatment-wireframe.png" alt="Beaute treatment page wireframe"></div>
+            <span class="compare-tag left">Wireframe</span>
+            <span class="compare-tag right">Final</span>
+            <div class="compare-handle"><span class="compare-knob">↔</span></div>
+            <span class="marker" style="left: 28%; top: 8%;">1</span>
+            <span class="marker" style="left: 22%; top: 20%;">2</span>
+            <span class="marker" style="left: 30%; top: 32%;">3</span>
+            <span class="marker" style="left: 22%; top: 45%;">4</span>
+            <span class="marker" style="left: 24%; top: 55%;">5</span>
+            <span class="marker" style="left: 22%; top: 68%;">6</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare treatment wireframe and final design">
+          </div>
+          <ol class="notes">
+            <li><b>1</b><p>Top banner for the treatment promotion, or a treatment attraction poster.</p></li>
+            <li><b>2</b><p>Bold a short main point of the treatment, with a little description, so users can easily find a suitable treatment.</p></li>
+            <li><b>3</b><p>Highlight a few features of the treatment with icons, so users can understand it more easily.</p></li>
+            <li><b>4</b><p>Show the results of the treatment to attract users to use the service.</p></li>
+            <li><b>5</b><p>The company has its own YouTube channel. They wanted a column to publish the videos and also educate customers.</p></li>
+            <li><b>6</b><p>Use the special offer to guide users to the booking lead form, so they can book the treatment easily.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">UI Design</h2>
+        <h3 class="mt-6 text-lg font-bold">Colour</h3>
+        <p class="mt-2 max-w-3xl leading-relaxed text-[var(--dim)]">We set an earth-tone colour palette for Beaute, matching it with the brand’s theme colour.</p>
+        <figure class="figure"><img src="../assets/beaute/colour.png" alt="Beaute earth-tone colour palette"></figure>
+
+        <h3 class="mt-8 text-lg font-bold">Typography - Noto Sans</h3>
+        <div class="type-list">
+          <div class="type-row"><small>H1 Heading 40pt Semi Bold</small><div style="font-size:40pt;font-weight:600;line-height:1.15">Beaute</div></div>
+          <div class="type-row"><small>H2 Heading 40pt Regular</small><div style="font-size:40pt;font-weight:400;line-height:1.15">Beaute</div></div>
+          <div class="type-row"><small>B1 Body 30pt Bold</small><div style="font-size:30pt;font-weight:700;line-height:1.2">Beaute</div></div>
+          <div class="type-row"><small>B2 Body 30pt SemiBold</small><div style="font-size:30pt;font-weight:600;line-height:1.2">Beaute</div></div>
+          <div class="type-row"><small>B3 Body 25pt Bold</small><div style="font-size:25pt;font-weight:700;line-height:1.2">Beaute</div></div>
+          <div class="type-row"><small>B4 Body 25pt Regular</small><div style="font-size:25pt;font-weight:400;line-height:1.2">Beaute</div></div>
+          <div class="type-row"><small>B5 Body 18pt Regular</small><div style="font-size:18pt;font-weight:400;line-height:1.3">Beaute</div></div>
+        </div>
+
+        <h3 class="mt-8 text-lg font-bold">Component</h3>
+        <figure class="figure"><img src="../assets/beaute/components.png" alt="Beaute calendar and booking components"></figure>
+      </section>
+
+      <p class="mt-12 max-w-3xl text-lg leading-relaxed">Besides updating the company website, I also ran the company’s social media. If you are interested, <button type="button" class="empty-link">See more ↗</button></p>
+      <div class="next-empty">
+        <span class="text-sm font-bold text-[var(--sun)]">Go to the next project</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Early Hong Kong telephone history</span>
+      </div>
+    </div>
+
+    <div class="lang-panel" data-lang-panel="zh" hidden>
+      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">UX/UI 設計</p>
+      <h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">卓美美容集團網站</h1>
+      <div class="mt-8 overflow-hidden rounded-[1.75rem] shadow-[0_24px_44px_-28px_rgba(96,72,40,0.6)]">
+        <img alt="卓美美容集團網站橫額" class="aspect-[21/10] w-full object-cover" src="../assets/images/beaute.jpg">
+      </div>
+      <a href="https://www.beaute.hk/" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">前往網站↗ （https://www.beaute.hk/）</a>
+      <p class="mt-8 max-w-3xl text-lg leading-relaxed">這是我在GreenTomato讀用戶體驗及介面設計課程實習的公司，主要工作是為公司改版舊有網站，並設立網上預約系統，提高公司品牌的知名度，以及網上購買公司代理的美容產品。前期主要製作不同頁面的介面，及後每星期與外判資訊科技公司開會討論開發內容管理系統及上傳網頁資料，跟進網頁建立進度及進行用戶驗收測試。</p>
+
+      <dl class="meta-grid">
+        <div class="meta-card"><dt>合作伙伴</dt><dd>Slowly, Winnie Wai</dd></div>
+        <div class="meta-card"><dt>時間</dt><dd>約3個月</dd></div>
+        <div class="meta-card"><dt>得著</dt><dd>同外部資訊科技公司合作，令我學識怎樣清晰傳達設計意圖、認識了內容管理系統的建設，以及搜尋引擎優化等開發過程，讓我更了解建立一個簡潔的設計系統，以及元件，如何幫助開發團隊開發，令最終成品更貼合設計。</dd></div>
+      </dl>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">網站架構設計</h2>
+        <p class="mt-3 max-w-3xl leading-relaxed text-[var(--dim)]">我主要的工作是處理整個網頁架構，例如選單目錄及療程頁面架構。我們參考了現時最熱門的數個網站，在舊有網頁上加上皇牌療程、最新優惠及把療程分為醫美療程及醫生療程，讓客戶一眼看到我們的公司有什麼出色及最新優惠的療程，吸引用戶預約及查詢。</p>
+        <figure class="figure"><img src="../assets/beaute/sitemap.png" alt="卓美網站架構圖"></figure>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">首頁</h2>
+        <p class="hint">左右拖動，比較線框圖同最終首頁成品。</p>
+        <div class="compare-wrap">
+          <div class="compare" data-compare>
+            <div class="compare-base"><img src="../assets/beaute/home-final.png" alt="卓美首頁成品"></div>
+            <div class="compare-top"><img src="../assets/beaute/home-wireframe.png" alt="卓美首頁線框圖"></div>
+            <span class="compare-tag left">線框圖</span>
+            <span class="compare-tag right">成品</span>
+            <div class="compare-handle"><span class="compare-knob">↔</span></div>
+            <span class="marker" style="left: 42%; top: 4%;">1</span>
+            <span class="marker" style="left: 18%; top: 16%;">2</span>
+            <span class="marker" style="left: 16%; top: 48%;">3</span>
+            <span class="marker" style="left: 50%; top: 62%;">4</span>
+            <span class="marker" style="left: 18%; top: 78%;">5</span>
+            <input type="range" min="0" max="100" value="50" aria-label="比較首頁線框圖與成品">
+          </div>
+          <ol class="notes">
+            <li><b>1</b><p>我將所有療程重新整理到選單列，分為皇牌療程、面部療程及醫生療程，並加入「最新消息」，方便公司宣傳新療程。</p></li>
+            <li><b>2</b><p>展示公司環境，吸引用戶。</p></li>
+            <li><b>3</b><p>加入顧客評價，增加用戶信心。</p></li>
+            <li><b>4</b><p>加入查詢表單，讓用戶留下他們的關注，並突出業務理念，提升用戶信心。</p></li>
+            <li><b>5</b><p>突出成為會員的好處，吸引用戶使用我們的服務。</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">療程內頁</h2>
+        <p class="hint">左右拖動，比較線框圖同最終療程頁成品。</p>
+        <div class="compare-wrap">
+          <div class="compare" data-compare>
+            <div class="compare-base"><img src="../assets/beaute/treatment-final.png" alt="卓美療程頁成品"></div>
+            <div class="compare-top"><img src="../assets/beaute/treatment-wireframe.png" alt="卓美療程頁線框圖"></div>
+            <span class="compare-tag left">線框圖</span>
+            <span class="compare-tag right">成品</span>
+            <div class="compare-handle"><span class="compare-knob">↔</span></div>
+            <span class="marker" style="left: 28%; top: 8%;">1</span>
+            <span class="marker" style="left: 22%; top: 20%;">2</span>
+            <span class="marker" style="left: 30%; top: 32%;">3</span>
+            <span class="marker" style="left: 22%; top: 45%;">4</span>
+            <span class="marker" style="left: 24%; top: 55%;">5</span>
+            <span class="marker" style="left: 22%; top: 68%;">6</span>
+            <input type="range" min="0" max="100" value="50" aria-label="比較療程頁線框圖與成品">
+          </div>
+          <ol class="notes">
+            <li><b>1</b><p>頂部橫額用作療程宣傳，或療程吸引海報。</p></li>
+            <li><b>2</b><p>用粗體寫出療程的簡短重點，再加少量描述，讓用戶容易找到合適的療程。</p></li>
+            <li><b>3</b><p>用圖示突出療程的幾個特點，讓用戶更容易理解。</p></li>
+            <li><b>4</b><p>展示療程效果，吸引用戶使用服務。</p></li>
+            <li><b>5</b><p>公司有自己的 YouTube 頻道，希望有一個欄目發布影片，同時教育顧客。</p></li>
+            <li><b>6</b><p>用特別優惠引導用戶前往預約查詢表單，讓他們更容易預約療程。</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">用戶介面設計</h2>
+        <h3 class="mt-6 text-lg font-bold">色調</h3>
+        <p class="mt-2 max-w-3xl leading-relaxed text-[var(--dim)]">我們為卓美設定了大地色系，配合品牌的主題色。</p>
+        <figure class="figure"><img src="../assets/beaute/colour.png" alt="卓美大地色系"></figure>
+
+        <h3 class="mt-8 text-lg font-bold">字體 - Noto Sans</h3>
+        <div class="type-list">
+          <div class="type-row"><small>H1 標題 40pt 半粗體</small><div style="font-size:40pt;font-weight:600;line-height:1.15">卓美 Beaute</div></div>
+          <div class="type-row"><small>H2 標題 40pt 標準</small><div style="font-size:40pt;font-weight:400;line-height:1.15">卓美 Beaute</div></div>
+          <div class="type-row"><small>B1 內文 30pt 粗體</small><div style="font-size:30pt;font-weight:700;line-height:1.2">卓美 Beaute</div></div>
+          <div class="type-row"><small>B2 內文 30pt 半粗體</small><div style="font-size:30pt;font-weight:600;line-height:1.2">卓美 Beaute</div></div>
+          <div class="type-row"><small>B3 內文 25pt 粗體</small><div style="font-size:25pt;font-weight:700;line-height:1.2">卓美 Beaute</div></div>
+          <div class="type-row"><small>B4 內文 25pt 標準</small><div style="font-size:25pt;font-weight:400;line-height:1.2">卓美 Beaute</div></div>
+          <div class="type-row"><small>B5 內文 18pt 標準</small><div style="font-size:18pt;font-weight:400;line-height:1.3">卓美 Beaute</div></div>
+        </div>
+
+        <h3 class="mt-8 text-lg font-bold">元件</h3>
+        <figure class="figure"><img src="../assets/beaute/components.png" alt="卓美日曆及預約元件"></figure>
+      </section>
+
+      <p class="mt-12 max-w-3xl text-lg leading-relaxed">我除了幫公司更新網頁外，還要負責營運公司的社交媒體，有興趣可 <button type="button" class="empty-link">前往看看 ↗</button></p>
+      <div class="next-empty">
+        <span class="text-sm font-bold text-[var(--sun)]">前往下一個項目</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">早期香港電話歷史</span>
+      </div>
+    </div>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/site.js"></script>
+  <script>
+    document.querySelectorAll("[data-compare]").forEach(function (box) {
+      var top = box.querySelector(".compare-top");
+      var handle = box.querySelector(".compare-handle");
+      var range = box.querySelector("input[type=range]");
+      function syncWidth() {
+        box.style.setProperty("--compare-width", box.clientWidth + "px");
+      }
+      function setPos(value) {
+        var pct = Math.max(0, Math.min(100, Number(value)));
+        top.style.width = pct + "%";
+        handle.style.left = pct + "%";
+      }
+      syncWidth();
+      setPos(range.value);
+      range.addEventListener("input", function () { setPos(range.value); });
+      window.addEventListener("resize", syncWidth);
+      box.querySelectorAll("img").forEach(function (img) {
+        if (!img.complete) img.addEventListener("load", syncWidth);
+      });
+    });
+  </script>
+</body>
+</html>
