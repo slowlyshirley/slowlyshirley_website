@@ -203,9 +203,20 @@
         ? "rounded-full px-2.5 text-sm font-semibold bg-[var(--ink)] text-[var(--ink-text)]"
         : "rounded-full px-2.5 text-sm font-semibold text-[var(--dim)]";
       button.addEventListener("click", function () {
+        var y = window.scrollY;
+        var active = document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
+        var source = document.querySelector('[data-lang-panel="' + active + '"]');
+        var pressed = source && source.querySelector('[data-filter][aria-pressed="true"]');
+        var key = pressed ? pressed.getAttribute("data-filter") : null;
         applyLang(pair[0]);
         renderHeader(pair[0]);
         renderFooter(pair[0]);
+        if (key) {
+          document.querySelectorAll('[data-filter="' + key + '"]').forEach(function (filterButton) {
+            filterButton.click();
+          });
+        }
+        window.scrollTo(0, y);
       });
       toggle.appendChild(button);
     });
@@ -300,13 +311,24 @@
     });
   }
 
+
+  function rememberPortfolioFilter(key) {
+    if (!key) return;
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set("filter", key);
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
   function bindFilters() {
     document.querySelectorAll("[data-filter]").forEach(function (button) {
       button.addEventListener("click", function () {
-        var panel = button.closest("[data-lang-panel]") || document;
+        var panel = document;
         var key = button.getAttribute("data-filter");
+        rememberPortfolioFilter(key);
         panel.querySelectorAll("[data-filter]").forEach(function (other) {
-          var on = other === button;
+          var on = other.getAttribute("data-filter") === key;
           other.setAttribute("aria-pressed", on ? "true" : "false");
           other.className = on
             ? "filter-btn rounded-full border px-4 text-sm font-semibold border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
