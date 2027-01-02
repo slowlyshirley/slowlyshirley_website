@@ -3822,3 +3822,32 @@ a.next-card:hover * {
   max-width: 100%;
   object-fit: contain;
 }
+
+
+/* Keep the homepage portrait from stretching across the content width. */
+.hero-portrait {
+  width: min(100%, 15rem);
+  max-width: 15rem;
+}
+
+@media (min-width: 640px) {
+  .hero-portrait {
+    width: min(100%, 17rem);
+    max-width: 17rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-portrait {
+    width: min(100%, 22rem);
+    max-width: 22rem;
+    justify-self: end;
+  }
+}
+
+/* Restore hover on the pill links that look like buttons. */
+a.empty-link:hover,
+a.empty-link:focus-visible {
+  background-color: #e7a67a !important;
+  color: #fff !important;
+}
