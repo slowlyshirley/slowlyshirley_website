@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2e7cd">
+  <title>AI動畫故事 — Slowly Shirley</title>
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .animate-video {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: #1c1612;
+      box-shadow: 0 18px 36px -26px rgba(96, 72, 40, .55);
+      max-width: 860px;
+      margin-top: 1.25rem;
+    }
+
+
+    .animate-cover {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      padding: 0;
+      border: 0;
+      background: #1c1612;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .animate-cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .animate-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4.2rem;
+      height: 3rem;
+      border-radius: 0.8rem;
+      background: #ff0033;
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .7);
+    }
+
+    .animate-video video {
+      background: #000;
+    }
+
+    .animate-video video,
+    .animate-video iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #1c1612;
+    }
+
+    .youtube-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin: 0;
+      padding: 0 1rem 1rem;
+      color: #fff8ee;
+      font-weight: 700;
+    }
+
+    .animate-video h3 {
+      margin: 0;
+      padding: .85rem 1rem 1rem;
+      color: #fff8ee;
+      font-size: 1.05rem;
+    }
+
+
+    .animate-video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .85rem 1rem;
+    }
+
+    .animate-video-bar h3 {
+      padding: 0;
+    }
+
+
+    .animate-video-bar .youtube-link.btn-primary {
+      color: var(--on-accent);
+      background: var(--accent);
+      padding: 4px 16px;
+    }
+
+    .animate-video-bar .youtube-link {
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .animate-hero {
+      display: block;
+    }
+
+    .animate-meta {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.75rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .animate-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(15rem, .7fr);
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .animate-hero .animate-video {
+        max-width: none;
+      }
+
+      .animate-meta {
+        margin-top: 1.25rem;
+      }
+    }
+
+    .animate-meta div {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 1.25rem;
+      padding: 1rem 1.2rem;
+    }
+
+    .animate-meta dt {
+      color: var(--dim);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .animate-meta dd {
+      margin: .35rem 0 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .timeline-scroll {
+      margin-top: 1.75rem;
+      overflow-x: auto;
+      padding: .4rem 0 1rem;
+    }
+
+    .timeline {
+      --line: #1c1c1c;
+      list-style: none;
+      margin: 0;
+      padding: 0 2.4rem 0 .4rem;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(11.5rem, 1fr));
+      position: relative;
+      min-width: 62rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 1.15rem;
+      top: 50%;
+      height: 3px;
+      background: var(--line);
+      transform: translateY(-50%);
+    }
+
+    .timeline::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: .55rem solid transparent;
+      border-bottom: .55rem solid transparent;
+      border-left: .9rem solid var(--line);
+    }
+
+    .timeline li {
+      --c: #ef5d63;
+      position: relative;
+      display: grid;
+      grid-template-rows: 1fr 1.15rem 1fr;
+      min-height: 17.5rem;
+      min-width: 0;
+    }
+
+    .timeline li:nth-child(1) {
+      --c: #ef5d63;
+    }
+
+    .timeline li:nth-child(2) {
+      --c: #f0b429;
+    }
+
+    .timeline li:nth-child(3) {
+      --c: #2ec4b6;
+    }
+
+    .timeline li:nth-child(4) {
+      --c: #2f4d73;
+    }
+
+    .timeline li:nth-child(5) {
+      --c: #8d5bd6;
+    }
+
+    .timeline .slot {
+      display: flex;
+      align-items: flex-end;
+      gap: .7rem;
+      padding: 0 .35rem 2.35rem;
+      min-width: 0;
+    }
+
+    .timeline li:nth-child(even) .slot {
+      align-items: flex-start;
+      padding: 2.35rem .35rem 0;
+    }
+
+    .timeline li:nth-child(odd) .slot-bottom,
+    .timeline li:nth-child(even) .slot-top {
+      visibility: hidden;
+    }
+
+    .timeline b {
+      flex: 0 0 auto;
+      display: inline-flex;
+      width: 4.4rem;
+      height: 4.4rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--c);
+      color: #fff;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 8px 16px -12px rgba(40, 30, 20, .55);
+    }
+
+    .timeline li:nth-child(even) b {
+      order: 0;
+    }
+
+    .timeline span {
+      min-width: 0;
+      color: var(--text);
+      font-size: .95rem;
+      line-height: 1.45;
+      font-weight: 650;
+      padding-bottom: .2rem;
+      overflow-wrap: anywhere;
+    }
+
+    .timeline li:nth-child(even) span {
+      padding-bottom: 0;
+      padding-top: .35rem;
+    }
+
+    .timeline .joint {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 2.05rem;
+    }
+
+    .timeline .joint::before {
+      content: "";
+      width: .95rem;
+      height: .95rem;
+      border-radius: 999px;
+      border: 3px solid var(--c);
+      background: #fffdf8;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline .joint::after {
+      content: "";
+      position: absolute;
+      left: calc(2.05rem + .38rem);
+      width: 3px;
+      background: var(--c);
+    }
+
+    .timeline li:nth-child(odd) .joint::after {
+      bottom: 50%;
+      height: 2.45rem;
+    }
+
+    .timeline li:nth-child(even) .joint::after {
+      top: 50%;
+      height: 2.45rem;
+    }
+
+    @media (max-width: 720px) {
+      .timeline {
+        min-width: 0;
+        grid-template-columns: 1fr;
+        padding: 0 0 0 .2rem;
+        gap: 0;
+      }
+
+      .timeline::before {
+        left: 1.15rem;
+        right: auto;
+        top: .4rem;
+        bottom: 1.6rem;
+        width: 3px;
+        height: auto;
+        transform: none;
+      }
+
+      .timeline::after {
+        left: .78rem;
+        right: auto;
+        top: auto;
+        bottom: .15rem;
+        transform: none;
+        border-left: .5rem solid transparent;
+        border-right: .5rem solid transparent;
+        border-top: .85rem solid var(--line);
+        border-bottom: 0;
+      }
+
+      .timeline li {
+        grid-template-columns: 2.4rem 1fr;
+        grid-template-rows: auto;
+        min-height: 0;
+        padding: .85rem 0;
+      }
+
+      .timeline .slot {
+        grid-column: 2;
+        align-items: center;
+        padding: 0 0 0 .7rem;
+        min-width: 0;
+      }
+
+      .timeline li:nth-child(even) .slot {
+        align-items: center;
+        padding: 0 0 0 .7rem;
+      }
+
+      .timeline li,
+      .timeline .slot,
+      .timeline span {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .timeline span {
+        overflow-wrap: anywhere;
+      }
+
+      .timeline li:nth-child(odd) .slot-bottom,
+      .timeline li:nth-child(even) .slot-top {
+        display: none;
+      }
+
+      .timeline .joint {
+        grid-column: 1;
+        grid-row: 1;
+        padding-left: .7rem;
+      }
+
+      .timeline .joint::after {
+        display: none;
+      }
+
+      .timeline b {
+        width: 3.4rem;
+        height: 3.4rem;
+        font-size: 1.2rem;
+      }
+    }
+
+    .flow {
+      margin-top: 3.5rem;
+    }
+
+    .flow h2 {
+      font-size: 1.7rem;
+    }
+
+    .flow p {
+      margin-top: .7rem;
+      line-height: 1.7;
+      color: var(--dim);
+    }
+    .flow p.prompt-note {
+      margin-top: .45rem;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .flow-grid-title {
+      margin-top: 1.4rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    .flow-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.1rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 760px) {
+      .flow-grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .flow-grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-grid.one {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 42rem;
+      }
+    }
+
+    .flow figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .flow img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .flow figcaption {
+      padding: .65rem .8rem .8rem;
+      font-size: .92rem;
+      color: var(--dim);
+    }
+
+
+
+    .book-album figcaption {
+      display: none;
+    }
+    .book-sheet img,
+    .book-face img {
+      height: 100%;
+      object-fit: contain;
+    }
+    .flow-grid.wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .book-album {
+      margin-top: .7rem;
+      width: 100%;
+      max-width: none;
+    }
+
+    .book-stage {
+      position: relative;
+      perspective: 2200px;
+      aspect-ratio: 3407 / 2378;
+      border-radius: 0.35rem 1rem 1rem 0.35rem;
+      background: #efe2c4;
+      box-shadow:
+        10px 0 0 -4px #f7efdc,
+        16px 0 0 -8px #e4d3ae,
+        0 22px 40px -28px rgba(96, 72, 40, .7);
+    }
+
+    .book-stage::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1.15rem;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(92, 64, 32, .28), rgba(92, 64, 32, .05) 55%, transparent);
+      border-radius: 0.35rem 0 0 0.35rem;
+    }
+
+    .book-sheet {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 0.35rem 1rem 1rem 0.35rem;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .book-sheet img,
+    .book-face img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #f3ead6;
+    }
+
+    .book-sheet figcaption,
+    .book-face figcaption {
+      height: 2.6rem;
+      padding: .55rem .9rem .55rem 1.4rem;
+      font-size: .92rem;
+      color: var(--dim);
+      background: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-turner {
+      z-index: 3;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      background: transparent;
+      border: 0;
+      overflow: visible;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .book-turner.is-turning {
+      visibility: visible;
+    }
+
+    .book-turner.is-animating {
+      transition: transform .9s cubic-bezier(.22, .7, .2, 1);
+    }
+
+    .book-turner.is-flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .book-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 0.35rem 1rem 1rem 0.35rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .book-back {
+      transform: rotateY(180deg);
+      background:
+        linear-gradient(90deg, rgba(92, 64, 32, .16), transparent 18%),
+        #f4ead3;
+    }
+
+    .book-back img,
+    .book-back figcaption {
+      /* back face content is set when turning backward */
+    }
+
+
+    .book-stage {
+      overflow: hidden;
+    }
+
+    .book-curl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: auto;
+      z-index: 6;
+      width: 100%;
+      height: auto;
+      display: none;
+      pointer-events: none;
+    }
+
+    .book-curl.is-turning {
+      display: block;
+    }
+
+
+    .book-stage {
+      aspect-ratio: auto;
+    }
+    .book-sheet.book-base {
+      position: relative;
+      inset: auto;
+    }
+    .book-sheet.book-base img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .book-stage {
+      background: #fff;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .book-stage::before {
+      display: none;
+    }
+    .flow .book-sheet,
+    .flow .book-face,
+    .flow figure.book-sheet {
+      border-radius: 0;
+      background: #fff;
+      border: 0;
+      overflow: hidden;
+    }
+    .book-sheet.book-base img,
+    .book-face img {
+      background: #fff;
+    }
+
+    .book-base .book-controls {
+      position: relative;
+      z-index: 5;
+      justify-content: center;
+      margin: 0;
+      padding: .9rem 1rem 1.05rem;
+      background: #fff;
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: .8rem;
+      margin: 0 0 .9rem;
+    }
+
+    .book-controls button {
+      min-height: 2.5rem;
+      padding: 0 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .book-controls button:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+
+    .book-count {
+      min-width: 3.5rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--dim);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-turner.is-animating {
+        transition: none;
+      }
+    }
+
+    .deliver {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: disc;
+      list-style-position: inside;
+    }
+
+    .deliver li {
+      border: 0;
+      padding: 0;
+      background: transparent;
+    }
+    .video-english-name {
+      display: block;
+      margin-top: .15rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .deliver-note {
+      margin: 0.85rem 0 0;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+  <div id="site-header"></div>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="lang-panel" data-lang-panel="zh" id="animate-zh"></div>
+    <div class="lang-panel" data-lang-panel="en" id="animate-en" hidden></div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/animate-data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var id = params.get("v") || "buziliangli";
+      var record = window.ANIMATE_DB[id] || window.ANIMATE_DB.buziliangli;
+      var timeline = {
+        zh: [
+          "把編輯給的故事大綱 Excel 表上傳給 AI",
+          "生成角色多角度圖片、場景圖片及道具圖片",
+          "生成影片影片Prompt資訊圖",
+          "生成旁白及角色 TTS",
+          "影片生成"
+        ],
+        en: [
+          "Upload the editor’s story-outline Excel to the AI",
+          "Generate multi-angle character images, scene images and prop images",
+          "Storyboards with Prompts",
+          "Generate narration and character TTS",
+          "Generate the video"
+        ]
+      };
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[ch];
+        });
+      }
+      function gridClass(count) {
+        if (count <= 1) return "one";
+        if (count === 2) return "two";
+        return "three";
+      }
+      function render(lang) {
+        var copy = record[lang];
+        var ui = lang === "zh" ? {
+          kicker: "AI動畫故事・HKEP",
+          name: "影片名稱",
+          time: "製作時間",
+          timeline: "製作流程"
+        } : {
+          back: "← Back to all work",
+          kicker: "AI Story Animation · HKEP",
+          video: "Video",
+          name: "Video name",
+          time: "Production time",
+          timeline: "Production timeline"
+        };
+        var html = "";
+        html += '<p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">' + ui.kicker + "</p>";
+        var youtubeId = record.youtube || "";
+        var watchLabel = lang === "zh" ? "在 YouTube 觀看" : "Watch on YouTube";
+        var cover = record.poster || ("https://i.ytimg.com/vi/" + youtubeId + "/hqdefault.jpg");
+        var playLabel = lang === "zh" ? "播放影片" : "Play video";
+        html += '<div class="animate-hero"><article class="animate-video"><button type="button" class="animate-cover" data-youtube="' + esc(youtubeId) + '" data-video-src="' + esc(record.video || "") + '" data-poster="' + esc(cover) + '" aria-label="' + esc(playLabel + ": " + copy.name) + '"><img src="https://i.ytimg.com/vi/' + esc(youtubeId) + '/maxresdefault.jpg" alt="' + esc(copy.name) + '" data-fallback="' + esc(cover) + '"><span class="animate-play" aria-hidden="true">▶</span></button>';
+        var englishNames = {
+          houlaijushang: "Coming From Behind",
+          qikai: "Get Off To a Winning Start",
+          jizhongshengzhi: "Think On Your Feet",
+          liangli: "Know Your Limits"
+        };
+        var englishName = lang === "en" ? englishNames[id] : "";
+        var nameHtml = esc(copy.name) + (englishName ? '<br><span class="video-english-name">' + esc(englishName) + "</span>" : "");
+        html += '<div class="animate-video-bar"><h3>' + nameHtml + "</h3>";
+        html += '<a class="youtube-link btn-primary inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]" href="https://www.youtube.com/watch?v=' + esc(youtubeId) + '" target="_blank" rel="noreferrer">' + watchLabel + " ↗</a></div>";
+        html += "</article>";
+        html += '<dl class="animate-meta"><div><dt>' + ui.name + "</dt><dd>" + nameHtml + "</dd></div>";
+        html += "<div><dt>" + ui.time + "</dt><dd>" + esc(copy.time) + "</dd></div></dl></div>";
+        html += '<section class="mt-14"><h2 class="font-display text-3xl font-bold">' + ui.timeline + '</h2><div class="timeline-scroll"><ol class="timeline">';
+        timeline[lang].forEach(function (item, index) {
+          var num = (index + 1 < 10 ? "0" : "") + (index + 1);
+          var block = '<div class="slot"><b>' + num + "</b><span>" + esc(item) + "</span></div>";
+          html += "<li><div class=\"slot slot-top\">" + '<b>' + num + "</b><span>" + esc(item) + "</span></div>";
+          html += '<div class="joint" aria-hidden="true"></div>';
+          html += '<div class="slot slot-bottom"><b>' + num + "</b><span>" + esc(item) + "</span></div></li>";
+        });
+        html += "</ol></div></section>";
+        function stepKind(step) {
+          var title = step.title || "";
+          if (/故事大綱|story-outline/i.test(title)) return "outline";
+          if (/角色多角度|multi-angle character/i.test(title)) return "characters";
+          if (/首幀及尾幀|Prompt資訊圖|first and last frames|Storyboards with Prompts/i.test(title)) return "frames";
+          if (/旁白及角色 TTS|narration and character TTS/i.test(title)) return "tts";
+          if (/影片生成|Video generation/i.test(title)) return "video";
+          return "other";
+        }
+        copy.steps.forEach(function (step, index) {
+          var kind = stepKind(step);
+          if (kind === "tts" || kind === "outline") return;
+          html += '<section class="flow">';
+          if (kind !== "outline" && !(kind === "characters" && index === 0)) {
+            var heading = step.title;
+            if (kind === "frames") heading = lang === "en" ? "Storyboards with Prompts" : "生成影片影片Prompt資訊圖";
+            html += '<h2 class="font-display mt-1 font-bold">' + esc(heading) + "</h2>";
+            if (kind === "frames") {
+              var note = lang === "zh" ? step.text : "The storyboards with prompts make it easier for the AI to understand what comes before and after each shot when generating additional shots later, improving the continuity of the video.";
+              html += '<p class="prompt-note">' + esc(note) + "</p>";
+            }
+            if (kind !== "frames") html += "<p>" + esc(step.text) + "</p>";
+          }
+          if (step.deliver) {
+            html += '<ul class="deliver">';
+            step.deliver.forEach(function (item) {html += "<li>" + esc(item) + "</li>";});
+            html += "</ul>";
+            if (kind === "video") {
+              html += '<p class="deliver-note">' + (lang === "en" ? "*During generation, I may add more shots or fine-tune certain details. Once generation is complete, I use editing software to cut together the best clips and adjust the pacing of the video." : "*生成過程中會增加鏡頭或需要微調，生成完成後，用剪輯軟件把最好的片段剪輯及調整影片節奏。") + "</p>";
+            }
+          }
+          if (step.images && step.images.length && kind === "frames") {
+            var prevLabel = lang === "zh" ? "上一頁" : "Previous";
+            var nextLabel = lang === "zh" ? "下一頁" : "Next";
+            var albumLabel = lang === "zh" ? "首幀及尾幀相簿" : "First and last frame album";
+            html += '<div class="book-album" data-album aria-label="' + esc(albumLabel) + '">';
+            html += '<div class="book-stage">';
+            html += '<figure class="book-sheet book-base"><img src="' + esc(step.images[0].src) + '" alt="' + esc(step.images[0].alt) + '"><figcaption>' + esc(step.images[0].caption) + "</figcaption><div class=\"book-controls\"><button type=\"button\" class=\"book-prev\">" + prevLabel + '</button><span class="book-count">1 / ' + step.images.length + '</span><button type="button" class="book-next">' + nextLabel + "</button></div></figure>";
+            html += '<div class="book-sheet book-turner" aria-hidden="true"><div class="book-face book-front"><img alt=""><figcaption></figcaption></div><div class="book-face book-back"><img alt=""><figcaption></figcaption></div></div>';
+            html += '<canvas class="book-curl" aria-hidden="true"></canvas>';
+            html += "</div>";
+            html += '<script type="application/json" class="book-data">' + JSON.stringify(step.images).replace(/</g, "\\u003c") + "<\/script>";
+            html += "</div>";
+          } else if (step.images && step.images.length) {
+            var grid = gridClass(step.images.length);
+            if (grid === "one") grid = "wide";
+            if (grid === "three" && kind === "characters") {
+              html += '<h2 class="font-display flow-grid-title">' + (lang === "en" ? "Generate a multi-view character reference sheet." : "生成角色多視角參考圖") + "</h2>";
+            }
+            html += '<div class="flow-grid ' + grid + '">';
+            step.images.forEach(function (image) {
+              var caption = (kind === "video") ? "" : "<figcaption>" + esc(image.caption) + "</figcaption>";
+              html += "<figure><img src=\"" + esc(image.src) + "\" alt=\"" + esc(image.alt) + "\">" + caption + "</figure>";
+            });
+            html += "</div>";
+          }
+          html += "</section>";
+        });
+        return html;
+      }
+      document.getElementById("animate-zh").innerHTML = render("zh");
+      document.getElementById("animate-en").innerHTML = render("en");
+
+      function bindAlbums() {
+        document.querySelectorAll("[data-album]").forEach(function (album) {
+          var dataNode = album.querySelector(".book-data");
+          var images = [];
+          try { images = JSON.parse(dataNode.textContent); } catch (e) { images = []; }
+          if (!images.length) return;
+          var index = 0;
+          var busy = false;
+          var baseImg = album.querySelector(".book-base img");
+          var baseCap = album.querySelector(".book-base figcaption");
+          var turner = album.querySelector(".book-turner");
+          var frontImg = album.querySelector(".book-front img");
+          var frontCap = album.querySelector(".book-front figcaption");
+          var backImg = album.querySelector(".book-back img");
+          var backCap = album.querySelector(".book-back figcaption");
+          var prevBtn = album.querySelector(".book-prev");
+          var nextBtn = album.querySelector(".book-next");
+          var count = album.querySelector(".book-count");
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+          function paint(img, cap, item) {
+            img.src = item.src;
+            img.alt = item.alt || "";
+            cap.textContent = item.caption || "";
+          }
+          function sync() {
+            paint(baseImg, baseCap, images[index]);
+            count.textContent = (index + 1) + " / " + images.length;
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === images.length - 1;
+          }
+          var curl = album.querySelector(".book-curl");
+          var curlCtx = curl.getContext("2d");
+          var pageCanvas = document.createElement("canvas");
+          var pageCtx = pageCanvas.getContext("2d");
+          var animFrame = 0;
+
+          function setTurn(flipped, animate) {
+            turner.classList.toggle("is-animating", !!animate);
+            turner.classList.toggle("is-flipped", !!flipped);
+          }
+
+          function loadImage(src) {
+            return new Promise(function (resolve) {
+              var img = new Image();
+              img.onload = function () { resolve(img); };
+              img.onerror = function () { resolve(img); };
+              img.src = src;
+            });
+          }
+
+          function drawContain(ctx, img, x, y, w, h) {
+            if (!img || !img.naturalWidth) return;
+            var scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+            var dw = img.naturalWidth * scale;
+            var dh = img.naturalHeight * scale;
+            ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+          }
+
+          var pageContentLeft = 0;
+          var pageContentRight = 0;
+          var pageImageBottom = 0;
+
+          function paintPage(item, img) {
+            var rect = album.querySelector(".book-base img").getBoundingClientRect();
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var w = Math.max(1, Math.round(rect.width * dpr));
+            var h = Math.max(1, Math.round(rect.height * dpr));
+            curl.style.height = Math.round(rect.height) + "px";
+            curl.style.bottom = "auto";
+            pageCanvas.width = w;
+            pageCanvas.height = h;
+            curl.width = w;
+            curl.height = h;
+            pageCtx.setTransform(1, 0, 0, 1, 0, 0);
+            pageCtx.fillStyle = "#fffdf6";
+            pageCtx.fillRect(0, 0, w, h);
+            var capH = 0;
+            var imgH = Math.max(1, h - capH);
+            pageCtx.fillStyle = "#f3ead6";
+            pageCtx.fillRect(0, 0, w, imgH);
+            if (img && img.naturalWidth) pageCtx.drawImage(img, 0, 0, w, imgH);
+            pageContentLeft = 0;
+            pageContentRight = w;
+            pageImageBottom = imgH;
+            if (img && img.naturalWidth) {
+              var fit = Math.min(w / img.naturalWidth, imgH / img.naturalHeight);
+              var contentW = img.naturalWidth * fit;
+              pageContentLeft = (w - contentW) / 2;
+              pageContentRight = pageContentLeft + contentW;
+            }
+            pageCtx.fillStyle = "#fffdf6";
+            pageCtx.fillRect(0, imgH, w, capH);
+          }
+
+          function drawCurl(progress, dir, underImg, underItem) {
+            var w = curl.width;
+            var h = curl.height;
+            var ctx = curlCtx;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#fffdf6";
+            ctx.fillRect(0, 0, w, h);
+            var stageRect = album.querySelector(".book-stage").getBoundingClientRect();
+            var capH = 0;
+            var imgH = Math.max(1, h - capH);
+            if (underImg && underImg.naturalWidth) {
+              ctx.fillStyle = "#f3ead6";
+              ctx.fillRect(0, 0, w, imgH);
+              ctx.drawImage(underImg, 0, 0, w, imgH);
+              ctx.fillStyle = "#fffdf6";
+              ctx.fillRect(0, imgH, w, capH);
+            }
+
+            var t = Math.max(0, Math.min(1, progress));
+            if (t <= 0.001) {
+              ctx.drawImage(pageCanvas, 0, 0);
+              return;
+            }
+            if (t >= 0.999) return;
+
+            var radius = Math.max(40, w * 0.34);
+            var foldBase = w - t * (w + radius * Math.PI + radius * 0.55);
+            var bendAmp = radius * 0.22 * Math.sin(Math.PI * t);
+            var arc = Math.PI * radius;
+
+            var under = ctx.getImageData(0, 0, w, h);
+            var src = pageCtx.getImageData(0, 0, w, h);
+            var out = ctx.createImageData(w, h);
+            var ud = under.data;
+            var sd = src.data;
+            var od = out.data;
+            var mirror = dir < 0;
+
+            function sample(data, sx, sy) {
+              if (sx < 0) sx = 0;
+              if (sx > w - 1) sx = w - 1;
+              if (sy < 0) sy = 0;
+              if (sy > h - 1) sy = h - 1;
+              var x0 = sx | 0;
+              var x1 = x0 + 1 < w ? x0 + 1 : w - 1;
+              var fx = sx - x0;
+              var i0 = (sy * w + x0) * 4;
+              var i1 = (sy * w + x1) * 4;
+              return [
+                data[i0] + (data[i1] - data[i0]) * fx,
+                data[i0 + 1] + (data[i1 + 1] - data[i0 + 1]) * fx,
+                data[i0 + 2] + (data[i1 + 2] - data[i0 + 2]) * fx
+              ];
+            }
+
+            for (var y = 0; y < h; y++) {
+              var yn = (y + 0.5) / h;
+              var fold = foldBase + Math.sin(Math.PI * yn) * bendAmp + (yn - 0.5) * radius * 1.15 * Math.sin(Math.PI * t);
+              var sEnd = w - fold;
+              var outer;
+              if (sEnd <= 0) outer = fold;
+              else if (sEnd < arc / 2) outer = fold + radius * Math.sin(sEnd / radius);
+              else outer = fold + radius;
+              var shadowW = Math.max(18, radius * 0.55);
+              var captionRow = y >= pageImageBottom;
+
+              for (var x = 0; x < w; x++) {
+                var mx = mirror ? (w - 1 - x) : x;
+                var di = (y * w + x) * 4;
+                var r = ud[di], g = ud[di + 1], b = ud[di + 2];
+
+                var covered = false;
+                var sr = 0, sg = 0, sb = 0;
+                var shade = 0;
+
+                if (sEnd > 0.5 && mx <= outer + 0.6) {
+                  var dx = mx - fold;
+                  if (mx <= fold) {
+                    var backS = arc + (fold - mx);
+                    var backU = fold + backS;
+                    if (backS >= arc - 0.01 && backU <= w + 0.5) {
+                      covered = true;
+                      var bu = backU;
+                      var bp = sample(sd, bu, y);
+                      sr = 244; sg = 234; sb = 214;
+                      shade = 0.04;
+                    } else if (mx >= 0 && mx <= fold) {
+                      covered = true;
+                      var fp = sample(sd, mirror ? (w - 1 - mx) : mx, y);
+                      sr = fp[0]; sg = fp[1]; sb = fp[2];
+                    }
+                  } else if (dx <= radius + 0.6) {
+                    var ratio = Math.max(-1, Math.min(1, dx / radius));
+                    var a = Math.asin(ratio);
+                    var frontTheta = a;
+                    var backTheta = Math.PI - a;
+                    var frontS = frontTheta * radius;
+                    var backS2 = backTheta * radius;
+                    var hasBack = backS2 <= sEnd + 0.5 && backTheta >= Math.PI / 2 - 0.001;
+                    var hasFront = frontS <= sEnd + 0.5;
+                    if (hasBack) {
+                      covered = true;
+                      var uBack = fold + backS2;
+                      var bu2 = uBack;
+                      var bp2 = sample(sd, bu2, y);
+                      sr = 244; sg = 234; sb = 214;
+                      shade = 0.08 * Math.max(0, Math.cos(a));
+                    } else if (hasFront) {
+                      covered = true;
+                      var uFront = fold + frontS;
+                      var fp2 = sample(sd, mirror ? (w - 1 - uFront) : uFront, y);
+                      sr = fp2[0]; sg = fp2[1]; sb = fp2[2];
+                      shade = 0.16 * Math.sin(frontTheta);
+                    }
+                  }
+                }
+
+                if (covered) {
+                  r = sr * (1 - shade);
+                  g = sg * (1 - shade);
+                  b = sb * (1 - shade);
+                } else if (mx > outer && mx < outer + shadowW && sEnd > 0.5 && outer < w) {
+                  var k = (mx - outer) / shadowW;
+                  var dark = 0.22 * (1 - k) * (1 - k);
+                  r = r * (1 - dark);
+                  g = g * (1 - dark);
+                  b = b * (1 - dark);
+                }
+
+                od[di] = r;
+                od[di + 1] = g;
+                od[di + 2] = b;
+                od[di + 3] = 255;
+              }
+            }
+            ctx.putImageData(out, 0, 0);
+          }
+
+          function go(dir) {
+            var next = index + dir;
+            if (busy || next < 0 || next >= images.length) return;
+            if (reduce) {
+              index = next;
+              sync();
+              return;
+            }
+            busy = true;
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            var fromItem = images[index];
+            var toItem = images[next];
+            Promise.all([loadImage(fromItem.src), loadImage(toItem.src)]).then(function (loaded) {
+              paintPage(fromItem, loaded[0]);
+              curl.classList.add("is-turning");
+              var start = performance.now();
+              var duration = 1000;
+              function ease(x) {
+                return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+              }
+              function finishTurn() {
+                index = next;
+                curl.classList.remove("is-turning");
+                sync();
+                busy = false;
+              }
+              function frame(now) {
+                try {
+                  var raw = Math.min(1, (now - start) / duration);
+                  drawCurl(ease(raw), dir, loaded[1], toItem);
+                  if (raw < 1) {
+                    animFrame = requestAnimationFrame(frame);
+                    return;
+                  }
+                  finishTurn();
+                } catch (err) {
+                  finishTurn();
+                }
+              }
+              try {
+                drawCurl(0, dir, loaded[1], toItem);
+                animFrame = requestAnimationFrame(frame);
+              } catch (err) {
+                finishTurn();
+              }
+            });
+          }
+          prevBtn.addEventListener("click", function () { go(-1); });
+          nextBtn.addEventListener("click", function () { go(1); });
+          sync();
+        });
+      }
+      bindAlbums();
+
+
+      document.querySelectorAll(".animate-cover img").forEach(function (img) {
+        img.addEventListener("error", function () {
+          var fallback = img.getAttribute("data-fallback");
+          if (fallback && img.getAttribute("src") !== fallback) img.src = fallback;
+        });
+      });
+      document.querySelectorAll(".animate-cover").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var youtubeId = button.getAttribute("data-youtube") || "";
+          var videoSrc = button.getAttribute("data-video-src") || "";
+          var poster = button.getAttribute("data-poster") || "";
+          var title = button.getAttribute("aria-label") || "Video";
+          var node;
+          if (videoSrc) {
+            node = document.createElement("video");
+            node.controls = true;
+            node.autoplay = true;
+            node.playsInline = true;
+            node.poster = poster;
+            node.src = videoSrc;
+          } else {
+            node = document.createElement("iframe");
+            node.src = "https://www.youtube.com/embed/" + encodeURIComponent(youtubeId) + "?autoplay=1&rel=0";
+            node.title = title;
+            node.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            node.allowFullscreen = true;
+          }
+          button.replaceWith(node);
+          if (node.play) node.play().catch(function () {});
+        });
+      });
+
+      document.title = record.zh.name + " — Slowly Shirley";
+    })();
+  </script>
+</body>
+
+</html>

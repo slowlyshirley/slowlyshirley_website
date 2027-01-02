@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,34 +10,448 @@
   <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .ep {
+      --ep-navy: #1f3563;
+      --ep-orange: #e8763a;
+      --ep-blue: #dfeaf6;
+      --ep-sand: #f8ecd2;
+      --ep-mint: #e3efe4;
+    }
+
+    .ep-logo {
+      display: block;
+      height: 3.6rem;
+      width: auto;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .ep-logo {
+        height: 4.4rem;
+      }
+    }
+
+    .ep-banner {
+      margin-top: 1.5rem;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(31, 53, 99, 0.12);
+      background: #fff;
+      box-shadow: 0 24px 44px -28px rgba(31, 53, 99, 0.45);
+    }
+
+    .ep-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ep-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .ep-overview {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .ep-overview {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 11rem;
+        align-items: stretch;
+      }
+    }
+
+    .ep-card {
+      border-radius: 1.25rem;
+      padding: 1.35rem 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .ep-card.intro {
+      background: var(--ep-navy);
+      color: #fff;
+      border-color: var(--ep-navy);
+    }
+
+    .ep-card.intro p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .ep-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .ep-card h2::before {
+      content: "";
+      width: 1.4rem;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--ep-orange);
+    }
+
+    .ep-card.design p {
+      margin: 0.6rem 0 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--dim);
+    }
+
+    .ep-swatches {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+
+    .ep-swatches i {
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 53, 99, 0.15);
+      display: block;
+    }
+
+    .ep-card.time {
+      background: var(--ep-sand);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ep-card.time dt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .ep-card.time dd {
+      margin: 0.3rem 0 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ep-navy);
+    }
+
+    .ep-work {
+      margin-top: 3.5rem;
+    }
+
+    .ep-work>h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ep-row {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .ep-row {
+        gap: 2.5rem;
+      }
+
+      .ep-row.media-left {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      }
+
+      .ep-row.text-left {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      }
+    }
+
+    .ep-copy {
+      position: relative;
+      padding: 1.4rem 1.5rem 1.5rem;
+      border-radius: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .ep-copy .ep-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ep-navy);
+      background: var(--ep-blue);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .ep-copy.inner .ep-tag {
+      background: #fbe3d3;
+      color: #9a4416;
+    }
+
+    .ep-copy p {
+      margin: 0.85rem 0 0;
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .ep-frame {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(31, 53, 99, 0.12);
+      background: #fff;
+      box-shadow: 0 20px 38px -26px rgba(31, 53, 99, 0.5);
+    }
+
+    .ep-frame video,
+    .ep-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ep-frame figcaption {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.82rem;
+      color: var(--dim);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .ep-browser {
+      border-radius: 1.1rem;
+      overflow: hidden;
+      border: 1px solid rgba(31, 53, 99, 0.14);
+      background: #fff;
+      box-shadow: 0 20px 38px -26px rgba(31, 53, 99, 0.5);
+    }
+
+    .ep-browser .bar {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.55rem 0.8rem;
+      background: #f3f5f8;
+      border-bottom: 1px solid rgba(31, 53, 99, 0.08);
+    }
+
+    .ep-browser .bar i {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: #c9d2df;
+      display: block;
+    }
+
+    .ep-browser .bar i:first-child {
+      background: var(--ep-orange);
+    }
+
+    .ep-browser video,
+    .ep-browser img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ep-inner-media {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .ep-pair {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .ep-pair figure {
+      margin: 0;
+    }
+
+    .ep-pair figcaption {
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 899px) {
+      .ep-row.text-left .ep-copy {
+        order: 2;
+      }
+    }
+
+    video::-webkit-media-controls {
+      display: none !important;
+    }
+
+    video::-webkit-media-controls-enclosure {
+      display: none !important;
+    }
+  </style>
 </head>
+
 <body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
   <div id="site-header"></div>
-  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+  <main class="ep mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
     <div class="lang-panel" data-lang-panel="en">
-<p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Web Development · UX/UI Design · Education</p>
-<h1 class="font-display mt-8 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">EduPartner 學伴教育</h1>
-<div class="mt-8 overflow-hidden rounded-[1.75rem] shadow-[0_24px_44px_-28px_rgba(96,72,40,0.6)]"><div class="flex w-full flex-col justify-center bg-[#12275a] p-6 text-white aspect-[21/9]" aria-hidden="true"><p class="font-display text-2xl font-bold">EduPartner <span class="text-[#ff8a3d]">學伴教育</span></p><div class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">School-based Courses 🏫</span><span class="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">Campus Activities 🎉</span><span class="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">Admin &amp; Professional Support 🤝</span></div></div></div>
-<a href="https://edupartnerltd.com/" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">Go to website ↗ (https://edupartnerltd.com/)</a>
-<p class="mt-8 max-w-3xl text-lg leading-relaxed">EduPartner is an education organisation in Hong Kong. It provides different teaching activity support services for teachers in Hong Kong schools. I designed and developed a website for them.</p>
-<section class="mt-12 max-w-3xl"><h2 class="font-display text-xl font-bold">UX/UI Design</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">The organisation and the website are mainly for school teachers, so the UI uses a neutral grey, paired with EduPartner’s blue and orange as the main colours. The whole design uses images and a small amount of text, so teachers can see at a glance what courses and support services the organisation offers.</p></section>
-<dl class="mt-8 grid gap-3 sm:grid-cols-3"><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">Project Time</dt><dd class="mt-1 font-medium">2 weeks</dd></div></dl>
-<section class="mt-12 max-w-3xl"><h2 class="font-display text-xl font-bold">My work</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Because the layout is fairly simple, this time I used Cursor AI (later Grok Bot) to build each page directly. The layouts generated by AI were rather monotonous, so on the homepage I had AI make a looping animation that lists introductions to the organisation’s three main service areas. On the inner pages, I also used AI to generate different icons and images, which on one hand makes it easier to distinguish different services or courses, and on the other makes the website more lively. Adding different colour areas makes the screen more vivid.</p></section>
-<a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/beaute.html" aria-label="Go to the next project: Beaute website"><span class="text-sm font-bold text-[var(--sun)]">Go to the next project</span><span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Beaute website <span aria-hidden="true">→</span></span></a>
+      <p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Web Development · UX/UI Design ·
+        Education</p>
+      <h1 class="mt-6"><img class="ep-logo" src="../assets/edupartner/logo.png" alt="EduPartner 學伴教育" width="327"
+          height="145"></h1>
+      <div class="ep-banner"><img src="../assets/edupartner/edupartner_banner.png"
+          alt="EduPartner website homepage banner: 用心陪伴，智啟未來" width="3014" height="1506"></div>
+      <div class="ep-actions"><a href="https://edupartnerltd.com/" target="_blank" rel="noreferrer"
+          class="btn-primary inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">Go
+          to website ↗</a></div>
+
+      <div class="ep-overview">
+        <div class="ep-card intro">
+          <p>EduPartner is an education organisation in Hong Kong. It provides different teaching activity support
+            services for teachers in Hong Kong schools. I designed and developed a website for them.</p>
+        </div>
+        <section class="ep-card design">
+          <h2>UX/UI Design</h2>
+          <p>The organisation and the website are mainly for school teachers, so the UI uses a neutral grey, paired with
+            EduPartner’s blue and orange as the main colours. The whole design uses images and a small amount of text,
+            so teachers can see at a glance what courses and support services the organisation offers.</p>
+          <div class="ep-swatches" aria-hidden="true"><i style="background:#e9e9e9"></i><i
+              style="background:#1f3563"></i><i style="background:#e8763a"></i></div>
+        </section>
+        <!-- <dl class="ep-card time"><dt>Project Time</dt><dd>2 weeks</dd></dl> -->
+      </div>
+
+      <section class="ep-work">
+        <h2 class="font-display">My work</h2>
+        <div class="ep-row media-left">
+          <figure class="ep-frame">
+            <video src="../assets/edupartner/animation-cropped.mp4" autoplay muted loop playsinline preload="metadata"
+              aria-label="Looping homepage animation listing the organisation’s three main service areas"></video>
+            <!-- <figcaption>Homepage · looping animation of the 3 main service areas</figcaption> -->
+          </figure>
+          <div class="ep-copy">
+            <span class="ep-tag"> Looping animation</span>
+            <p>Because the layout is fairly simple, this time I used Cursor AI (later Grok Bot) to build each page
+              directly. The layouts generated by AI were rather monotonous, so on the homepage I had AI make a looping
+              animation that lists introductions to the organisation’s three main service areas.</p>
+          </div>
+        </div>
+        <div class="ep-row text-left">
+          <div class="ep-copy inner">
+            <span class="ep-tag">Icons · Images · Colour areas</span>
+            <p>On the inner pages, I also used AI to generate different icons and images, which on one hand makes it
+              easier to distinguish different services or courses, and on the other makes the website more lively.
+              Adding different colour areas and layout makes the screen more vivid.</p>
+          </div>
+          <div class="ep-inner-media">
+            <div class="ep-browser">
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><video src="../assets/edupartner/page.mp4"
+                autoplay muted loop playsinline preload="metadata"
+                aria-label="Walkthrough of the EduPartner inner pages with different colour areas and layouts"></video>
+            </div>
+            <div class="ep-pair">
+              <figure class="ep-frame"><img src="../assets/edupartner/sport.png"
+                  alt="新興運動 inner page: course cards with AI-generated icons for pickleball, floor curling, molkky and dodgebee"
+                  width="2616" height="1092" loading="lazy">
+                <!-- <figcaption>Generated icons for each course</figcaption> -->
+              </figure>
+              <figure class="ep-frame"><img src="../assets/edupartner/main.png"
+                  alt="四大核心優勢 section: image beside text, with four numbered columns below" width="2304" height="1488"
+                  loading="lazy">
+                <!-- <figcaption>Colour areas and layout</figcaption> -->
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/hk-phone.html" aria-label="Go to the next project “Hong Kong Telephones - Early Telephones and Principles” Book Promotion Page">
+        <span class="text-sm font-bold text-[var(--sun)]">Go to the next project</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">“Hong Kong Telephones - Early Telephones and Principles” Book Promotion Page <span aria-hidden="true">→</span></span>
+      </a>
     </div>
     <div class="lang-panel" data-lang-panel="zh" hidden>
-<p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">網頁開發・UX/UI 設計・教育</p>
-<h1 class="font-display mt-8 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">EduPartner 學伴教育</h1>
-<div class="mt-8 overflow-hidden rounded-[1.75rem] shadow-[0_24px_44px_-28px_rgba(96,72,40,0.6)]"><div class="flex w-full flex-col justify-center bg-[#12275a] p-6 text-white aspect-[21/9]" aria-hidden="true"><p class="font-display text-2xl font-bold">EduPartner <span class="text-[#ff8a3d]">學伴教育</span></p><div class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">校本及到校課程 🏫</span><span class="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">多元化校園活動 🎉</span><span class="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">行政與專業支援 🤝</span></div></div></div>
-<a href="https://edupartnerltd.com/" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">前往網站↗ （https://edupartnerltd.com/）</a>
-<p class="mt-8 max-w-3xl text-lg leading-relaxed">學伴教育（EduPartner）是香港的一間教育機構，其服務是為香港學校老師提供不同的教學活動支援服務。我為他們設計和開發了一個網站。</p>
-<section class="mt-12 max-w-3xl"><h2 class="font-display text-xl font-bold">UX/UI Design</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">由於機構及網頁主要為學校教師而設，因此在UI上採用了中性的灰色，配合學伴教育的藍色及橙色為主色調，整個設計以圖片及小量文字，盡量令老師能一眼看出機構有什麼課程及支援服務。</p></section>
-<dl class="mt-8 grid gap-3 sm:grid-cols-3"><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">Project Time</dt><dd class="mt-1 font-medium">2星期</dd></div></dl>
-<section class="mt-12 max-w-3xl"><h2 class="font-display text-xl font-bold">我的工作</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">因為版面比較簡單，所以今次直接用了Cursor Ai（後來的Grok bot），直接Build每一頁的畫面，但AI生成出來的版面，比較單調，所以我在首頁讓AI幫我做了一個Looping的動畫效果，列出機構3大服務的範疇簡介；在內頁方面，我亦用AI生成了一些不同的Icon及圖片，一方面更容易區分出不同的服務或課程，另一方面令網頁更有生氣，加上不同的色彩區，令畫面更生動。</p></section>
-<a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/beaute.html" aria-label="前往下一個Project Beaute網站"><span class="text-sm font-bold text-[var(--sun)]">前往下一個Project</span><span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Beaute網站 <span aria-hidden="true">→</span></span></a>
+      <p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">網頁開發・UX/UI 設計・教育</p>
+      <h1 class="mt-6"><img class="ep-logo" src="../assets/edupartner/logo.png" alt="EduPartner 學伴教育" width="327"
+          height="145"></h1>
+      <div class="ep-banner"><img src="../assets/edupartner/edupartner_banner.png" alt="學伴教育網站首頁 banner：用心陪伴，智啟未來"
+          width="3014" height="1506"></div>
+      <div class="ep-actions"><a href="https://edupartnerltd.com/" target="_blank" rel="noreferrer"
+          class="btn-primary inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">前往網站
+          ↗</a></div>
+
+      <div class="ep-overview">
+        <div class="ep-card intro">
+          <p>學伴教育（EduPartner）是香港的一間教育機構，其服務是為香港學校老師提供不同的教學活動支援服務。我為他們設計和開發了一個網站。</p>
+        </div>
+        <section class="ep-card design">
+          <h2>UX/UI Design</h2>
+          <p>由於機構及網頁主要為學校教師而設，因此在UI上採用了中性的灰色，配合學伴教育的藍色及橙色為主色調，整個設計以圖片及小量文字，盡量令老師能一眼看出機構有什麼課程及支援服務。</p>
+          <div class="ep-swatches" aria-hidden="true"><i style="background:#e9e9e9"></i><i
+              style="background:#1f3563"></i><i style="background:#e8763a"></i></div>
+        </section>
+        <!-- <dl class="ep-card time"><dt>Project Time</dt><dd>2星期</dd></dl> -->
+      </div>
+
+      <section class="ep-work">
+        <h2 class="font-display">我的工作</h2>
+        <div class="ep-row media-left">
+          <figure class="ep-frame">
+            <video src="../assets/edupartner/animation-cropped.mp4" autoplay muted loop playsinline preload="metadata"
+              aria-label="首頁Looping動畫，列出機構3大服務的範疇簡介"></video>
+            <!-- <figcaption>Looping 動畫：機構3大服務的範疇簡介</figcaption> -->
+          </figure>
+          <div class="ep-copy">
+            <span class="ep-tag"> Looping 動畫</span>
+            <p>因為版面比較簡單，所以今次直接用了Cursor Ai（後來的Grok
+              bot），直接Build每一頁的畫面，但AI生成出來的版面，比較單調，所以我在首頁讓AI幫我做了一個Looping的動畫效果，列出機構3大服務的範疇簡介。</p>
+          </div>
+        </div>
+        <div class="ep-row text-left">
+          <div class="ep-copy inner">
+            <span class="ep-tag">Icon・圖片・色彩區</span>
+            <p>在內頁方面，我亦用AI生成了一些不同的Icon及圖片，一方面更容易區分出不同的服務或課程，另一方面令網頁更有生氣，加上不同的色彩區及排版，令畫面更生動。</p>
+          </div>
+          <div class="ep-inner-media">
+            <div class="ep-browser">
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><video src="../assets/edupartner/page.mp4"
+                autoplay muted loop playsinline preload="metadata" aria-label="學伴教育內頁瀏覽，展示不同的色彩區及排版"></video>
+            </div>
+            <div class="ep-pair">
+              <figure class="ep-frame"><img src="../assets/edupartner/sport.png"
+                  alt="新興運動內頁：匹克球、地壺球、芬蘭木柱及躲避盤的課程卡片，配以AI生成的Icon" width="2616" height="1092" loading="lazy">
+                <!-- <figcaption>為不同課程生成的Icon</figcaption> -->
+              </figure>
+              <figure class="ep-frame"><img src="../assets/edupartner/main.png" alt="四大核心優勢部分：圖片配文字，下方以四欄排列"
+                  width="2304" height="1488" loading="lazy">
+                <!-- <figcaption>不同的色彩區及排版</figcaption> -->
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/hk-phone.html" aria-label="前往下一個專案 《香港電話 - 早期電話與原理》書本推廣頁">
+        <span class="text-sm font-bold text-[var(--sun)]">前往下一個專案</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">《香港電話 - 早期電話與原理》書本推廣頁 <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </main>
   <div id="site-footer"></div>
   <script src="../js/site.js"></script>
 </body>
+
 </html>

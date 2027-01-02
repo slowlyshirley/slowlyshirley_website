@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,18 +11,76 @@
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/styles.css">
   <style>
-    .case-kicker { margin-top: 0; }
-    .meta-grid { display: grid; gap: 0.75rem; margin-top: 2rem; }
-    @media (min-width: 640px) { .meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .meta-card { border: 1px solid var(--border); background: var(--surface); border-radius: 1.5rem; padding: 1.25rem; }
-    .meta-card dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
-    .meta-card dd { margin: 0.25rem 0 0; font-weight: 500; }
-    .section-block { margin-top: 3.5rem; }
-    .figure { margin: 1.25rem 0 0; }
-    .figure img { display: block; width: 100%; height: auto; border-radius: 1.25rem; border: 1px solid var(--border); background: #fff; }
-    .figure-phone { max-width: 26rem; }
-    .banner-frame { margin-top: 2rem; overflow: hidden; border-radius: 1.75rem; box-shadow: 0 24px 44px -28px rgba(96, 72, 40, 0.6); }
-    .banner-frame img { display: block; width: 100%; height: auto; }
+    .case-kicker {
+      margin-top: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .meta-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .meta-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+    }
+
+    .meta-card dt {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .meta-card dd {
+      margin: 0.25rem 0 0;
+      font-weight: 500;
+    }
+
+    .section-block {
+      margin-top: 3.5rem;
+    }
+
+    .figure {
+      margin: 1.25rem 0 0;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .figure-phone {
+      max-width: 26rem;
+    }
+
+    .banner-frame {
+      margin-top: 2rem;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      box-shadow: 0 24px 44px -28px rgba(96, 72, 40, 0.6);
+    }
+
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     .empty-link {
       display: inline-flex;
       align-items: center;
@@ -32,311 +91,1696 @@
       color: var(--on-accent);
       font-weight: 700;
       border: 0;
-      cursor: default;
+      cursor: pointer;
       vertical-align: middle;
+      text-decoration: none;
     }
-    .next-card, .next-card .font-display { color: #f8f1e3; }
-    .story p + .figure { margin-top: 1.25rem; }
-    .story .figure + p { margin-top: 1.25rem; }
+
+    .next-card,
+    .next-card .font-display {
+      color: #fff;
+    }
+
+    .story p+.figure {
+      margin-top: 1.25rem;
+    }
+
+    .story .figure+p {
+      margin-top: 1.25rem;
+    }
 
     /* ---------- vintage redesign ---------- */
-    .lang-panel { position: relative; isolation: isolate; }
-    .case-kicker, .lang-panel h1, .lang-panel h2, .lang-panel p, .lang-panel a, .lang-panel dl, .lang-panel section, .piece { position: relative; z-index: 1; }
-    .section-block { margin-top: 4.25rem; }
-    .story p + .piece { margin-top: 1.75rem; }
-    .story .piece + p { margin-top: 2.25rem; }
+    .lang-panel {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .case-kicker,
+    .lang-panel h1,
+    .lang-panel h2,
+    .lang-panel p,
+    .lang-panel a,
+    .lang-panel dl,
+    .lang-panel section,
+    .piece {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-block {
+      margin-top: 4.25rem;
+    }
+
+    .story p+.piece {
+      margin-top: 1.75rem;
+    }
+
+    .story .piece+p {
+      margin-top: 2.25rem;
+    }
 
     /* background decorations */
-    .vk-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .vk { position: absolute; color: #8a5a2b; opacity: .2; }
-    .vk svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .vk-year { font-family: "Courier New", Courier, monospace; font-weight: 700; letter-spacing: .22em; font-size: 1.05rem; color: #7a4e24; opacity: .26; white-space: nowrap; }
-    .vk-year::before, .vk-year::after { content: ""; display: inline-block; width: 2.2rem; height: 1px; background: currentColor; vertical-align: middle; margin: 0 .6rem; opacity: .8; }
-    .vk-dots { width: 7.5rem; height: 5rem; background-image: radial-gradient(circle, #8a5a2b 0 2.2px, transparent 2.8px); background-size: 1.25rem 1.25rem; opacity: .2; }
-    .vk-stamp { border: 1.5px dashed currentColor; border-radius: 50%; width: 5.2rem; height: 5.2rem; display: grid; place-items: center; font-family: "Courier New", Courier, monospace; font-weight: 700; font-size: .95rem; letter-spacing: .12em; transform: rotate(-12deg); opacity: .22; }
-    @media (max-width: 900px) { .vk-deco { display: none; } }
+    .vk-deco {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
 
-    /* mounted prints */
-    .piece { margin: 2.25rem 0 0; }
-    .mount { position: relative; background: linear-gradient(160deg, #fdf8ec 0%, #f6ecd6 100%); padding: .9rem .9rem 1rem; border-radius: .35rem; border: 1px solid rgba(150, 112, 62, .28); box-shadow: 0 26px 44px -26px rgba(96, 72, 40, .55), 0 3px 8px -4px rgba(96, 72, 40, .25); }
-    .mount::before { content: ""; position: absolute; inset: .45rem; border: 1px solid rgba(150, 112, 62, .22); border-radius: .2rem; pointer-events: none; }
-    .mount img { display: block; width: 100%; height: auto; border-radius: .15rem; position: relative; }
-    .mount img::after { content: ""; }
-    .mount .tint { position: absolute; pointer-events: none; }
-    .photo-wrap { position: relative; }
-    .photo-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: .15rem; box-shadow: inset 0 0 0 1px rgba(122, 86, 44, .18), inset 0 0 34px 6px rgba(150, 108, 56, .16); background: linear-gradient(180deg, rgba(242, 231, 205, .10), rgba(242, 231, 205, 0) 12%, rgba(242, 231, 205, 0) 88%, rgba(242, 231, 205, .12)); }
-    .tape { position: absolute; width: 6.2rem; height: 1.7rem; background: rgba(226, 196, 140, .62); border-left: 1px dashed rgba(140, 100, 50, .25); border-right: 1px dashed rgba(140, 100, 50, .25); box-shadow: 0 1px 2px rgba(96, 72, 40, .15); z-index: 2; }
-    .tape-tl { top: -.85rem; left: 1.6rem; transform: rotate(-38deg); }
-    .tape-tr { top: -.85rem; right: 1.6rem; transform: rotate(38deg); }
-    .tape-tc { top: -.9rem; left: 50%; margin-left: -3.1rem; transform: rotate(-3deg); }
+    .vk {
+      position: absolute;
+      color: #8a5a2b;
+      opacity: .2;
+    }
 
-    /* backing sheet peeking out behind a mount */
-    .stack { position: relative; }
-    .stack::before { content: ""; position: absolute; inset: 0; background: #efe0bf; border: 1px solid rgba(150, 112, 62, .25); border-radius: .35rem; box-shadow: 0 18px 34px -24px rgba(96, 72, 40, .5); z-index: -1; }
+    .vk svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
 
-    /* banner */
-    .piece-banner { width: 84%; margin: 2.6rem auto 0; }
-    .piece-banner .stack::before { transform: rotate(2.2deg) translate(.4rem, .3rem); }
-    .piece-banner .mount { transform: rotate(-1.3deg); }
+    .vk-year {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      letter-spacing: .22em;
+      font-size: 1.05rem;
+      color: #7a4e24;
+      opacity: .26;
+      white-space: nowrap;
+    }
 
-    /* chatbot phone object */
-    .chat-row { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: 2.5rem; align-items: center; margin-top: 2rem; }
-    .phone-object { position: relative; width: 100%; max-width: 23.5rem; margin-left: 2.5rem; padding: 2.1rem .8rem 2.3rem; border-radius: 2.6rem; background: linear-gradient(150deg, #4a4036 0%, #3a332c 55%, #2f2a25 100%); box-shadow: 0 30px 50px -26px rgba(62, 48, 30, .7), inset 0 0 0 1px rgba(255, 240, 210, .12), inset 0 0 0 5px rgba(0,0,0,.18); transform: rotate(-2.4deg); }
-    .phone-object::before { content: ""; position: absolute; top: .95rem; left: 50%; width: 3.4rem; height: .38rem; margin-left: -1.7rem; border-radius: 999px; background: rgba(242, 231, 205, .28); }
-    .phone-object::after { content: ""; position: absolute; bottom: .8rem; left: 50%; width: 1rem; height: 1rem; margin-left: -.5rem; border-radius: 50%; border: 1.5px solid rgba(242, 231, 205, .3); }
-    .phone-object .photo-wrap { border-radius: 1.5rem; overflow: hidden; }
-    .phone-object img { display: block; width: 100%; height: auto; border-radius: 1.5rem; }
-    .phone-object .photo-wrap::after { box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), inset 0 0 26px 4px rgba(120, 86, 44, .14); background: none; border-radius: 1.5rem; }
-    .chat-side { position: relative; min-height: 22rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; color: #8a5a2b; }
-    .chat-side .vk-dial { width: 11rem; opacity: .3; }
-    .chat-side .vk-cord { width: 13rem; opacity: .28; margin-top: -1rem; }
-    .chat-side .vk-year { opacity: .38; }
+    .vk-year::before,
+    .vk-year::after {
+      content: "";
+      display: inline-block;
+      width: 2.2rem;
+      height: 1px;
+      background: currentColor;
+      vertical-align: middle;
+      margin: 0 .6rem;
+      opacity: .8;
+    }
 
-    /* looping banner still: browser-window card */
-    .piece-loop { width: 78%; margin: 2.4rem 0 0 2%; }
-    .piece-loop .stack::before { transform: rotate(-2.4deg) translate(-.5rem, .4rem); }
-    .window-card { transform: rotate(1.1deg); padding: 0 0 .9rem; overflow: visible; }
-    .window-bar { display: flex; align-items: center; gap: .42rem; height: 2.1rem; padding: 0 1rem; }
-    .window-bar i { width: .62rem; height: .62rem; border-radius: 50%; background: #d9bf90; display: block; }
-    .window-bar i:nth-child(2) { background: #e2cba2; }
-    .window-bar i:nth-child(3) { background: #ead8b8; }
-    .window-card .photo-wrap { margin: 0 .9rem; }
-    .loop-side { position: absolute; right: -1%; top: 18%; width: 15%; color: #8a5a2b; }
-    .loop-side .vk-wall { width: 7.5rem; opacity: .26; margin: 0 auto; }
-    .loop-side .vk-dots { margin: 2.2rem auto 0; width: 6.2rem; }
-    .loop-side .vk-year { display: block; text-align: center; margin-top: 2rem; writing-mode: vertical-rl; opacity: .34; }
-    .loop-side .vk-year::before, .loop-side .vk-year::after { display: block; width: 1px; height: 2rem; margin: .6rem auto; }
+    .vk-dots {
+      width: 7.5rem;
+      height: 5rem;
+      background-image: radial-gradient(circle, #8a5a2b 0 2.2px, transparent 2.8px);
+      background-size: 1.25rem 1.25rem;
+      opacity: .2;
+    }
 
-    /* guess who: tall homepage on a paper sheet */
-    .piece-guess { width: 72%; margin: 2.6rem auto 0 4%; }
-    .piece-guess .stack::before { transform: rotate(1.6deg) translate(.6rem, .2rem); }
-    .piece-guess .mount { transform: rotate(-.5deg); padding-bottom: 2.4rem; }
-    .piece-guess .mount .cap { position: absolute; left: 0; right: 0; bottom: .55rem; text-align: center; font-family: "Courier New", Courier, monospace; font-size: .8rem; letter-spacing: .3em; color: rgba(122, 78, 36, .55); }
-    .guess-side { position: absolute; right: 1%; top: 6%; width: 17%; color: #8a5a2b; display: flex; flex-direction: column; align-items: center; gap: 0; }
-    .guess-side .vk-handset { width: 8.5rem; opacity: .26; }
-    .guess-side .vk-year { margin-top: 1.6rem; opacity: .34; }
-    .guess-side .vk-dial { width: 8rem; opacity: .24; margin-top: 3.5rem; }
-    .guess-side .vk-dots { margin-top: 3.5rem; width: 6.2rem; }
-    .guess-side .vk-stamp { margin-top: 3.5rem; }
-    .guess-side .vk-cord { width: 8rem; opacity: .24; margin-top: 3.5rem; }
-
-    /* interview polaroid */
-    .piece-interview { width: 70%; margin: 1rem auto 0; }
-    .polaroid { transform: rotate(-1.8deg); padding: .95rem .95rem 3.2rem; background: linear-gradient(165deg, #fffdf7 0%, #f8f0de 100%); }
-    .polaroid .cap { position: absolute; left: 0; right: 0; bottom: .9rem; text-align: center; font-family: "Courier New", Courier, monospace; font-size: .82rem; letter-spacing: .3em; color: rgba(122, 78, 36, .55); }
-    .piece-interview .stack::before { transform: rotate(2.6deg) translate(.2rem, .5rem); background: #f3e6c9; }
-    .interview-deco-l, .interview-deco-r { position: absolute; color: #8a5a2b; }
-    .interview-deco-l { left: 1%; top: 22%; width: 11%; }
-    .interview-deco-r { right: 1%; top: 30%; width: 11%; }
-    .interview-deco-l .vk-dial, .interview-deco-r .vk-wall { width: 6.5rem; opacity: .26; margin: 0 auto; }
-    .interview-deco-l .vk-year, .interview-deco-r .vk-year { display: block; text-align: center; margin-top: 1.4rem; opacity: .34; }
-
-    .meta-grid { max-width: 26rem; }
-    @media (min-width: 640px) { .meta-grid { grid-template-columns: minmax(0, 1fr); } }
-    .meta-card { background: linear-gradient(160deg, #fffdf6, #f8f0de); }
+    .vk-stamp {
+      border: 1.5px dashed currentColor;
+      border-radius: 50%;
+      width: 5.2rem;
+      height: 5.2rem;
+      display: grid;
+      place-items: center;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .12em;
+      transform: rotate(-12deg);
+      opacity: .22;
+    }
 
     @media (max-width: 900px) {
-      .piece-banner, .piece-loop, .piece-guess, .piece-interview { width: 94%; margin-left: auto; margin-right: auto; }
-      .chat-row { grid-template-columns: minmax(0, 1fr); }
-      .phone-object { margin: 0 auto; }
-      .chat-side, .loop-side, .guess-side, .interview-deco-l, .interview-deco-r { display: none; }
+      .vk-deco {
+        display: none;
+      }
+    }
+
+    /* mounted prints */
+    .piece {
+      margin: 2.25rem 0 0;
+    }
+
+    .mount {
+      position: relative;
+      background: linear-gradient(160deg, #fdf8ec 0%, #f6ecd6 100%);
+      padding: .9rem .9rem 1rem;
+      border-radius: .35rem;
+      border: 1px solid rgba(150, 112, 62, .28);
+      box-shadow: 0 26px 44px -26px rgba(96, 72, 40, .55), 0 3px 8px -4px rgba(96, 72, 40, .25);
+    }
+
+    .mount::before {
+      content: "";
+      position: absolute;
+      inset: .45rem;
+      border: 1px solid rgba(150, 112, 62, .22);
+      border-radius: .2rem;
+      pointer-events: none;
+    }
+
+    .mount img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: .15rem;
+      position: relative;
+    }
+
+    .mount img::after {
+      content: "";
+    }
+
+    .mount .tint {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .photo-wrap {
+      position: relative;
+    }
+
+    .photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: .15rem;
+      box-shadow: inset 0 0 0 1px rgba(122, 86, 44, .18), inset 0 0 34px 6px rgba(150, 108, 56, .16);
+      background: linear-gradient(180deg, rgba(242, 231, 205, .10), rgba(242, 231, 205, 0) 12%, rgba(242, 231, 205, 0) 88%, rgba(242, 231, 205, .12));
+    }
+
+    .tape {
+      position: absolute;
+      width: 6.2rem;
+      height: 1.7rem;
+      background: rgba(226, 196, 140, .62);
+      border-left: 1px dashed rgba(140, 100, 50, .25);
+      border-right: 1px dashed rgba(140, 100, 50, .25);
+      box-shadow: 0 1px 2px rgba(96, 72, 40, .15);
+      z-index: 2;
+    }
+
+    .tape-tl {
+      top: -.85rem;
+      left: 1.6rem;
+      transform: rotate(-38deg);
+    }
+
+    .tape-tr {
+      top: -.85rem;
+      right: 1.6rem;
+      transform: rotate(38deg);
+    }
+
+    .tape-tc {
+      top: -.9rem;
+      left: 50%;
+      margin-left: -3.1rem;
+      transform: rotate(-3deg);
+    }
+
+    /* backing sheet peeking out behind a mount */
+    .stack {
+      position: relative;
+    }
+
+    .stack::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #efe0bf;
+      border: 1px solid rgba(150, 112, 62, .25);
+      border-radius: .35rem;
+      box-shadow: 0 18px 34px -24px rgba(96, 72, 40, .5);
+      z-index: -1;
+    }
+
+    /* banner */
+    .piece-banner {
+      width: 84%;
+      margin: 2.6rem auto 0;
+    }
+
+    .piece-banner .stack::before {
+      transform: rotate(2.2deg) translate(.4rem, .3rem);
+    }
+
+    .piece-banner .mount {
+      transform: rotate(-1.3deg);
+    }
+
+    /* chatbot phone object */
+    .chat-row {
+      display: grid;
+      grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .phone-object {
+      position: relative;
+      width: 100%;
+      max-width: 23.5rem;
+      margin-left: 2.5rem;
+      padding: 2.1rem .8rem 2.3rem;
+      border-radius: 2.6rem;
+      background: linear-gradient(150deg, #4a4036 0%, #3a332c 55%, #2f2a25 100%);
+      box-shadow: 0 30px 50px -26px rgba(62, 48, 30, .7), inset 0 0 0 1px rgba(255, 240, 210, .12), inset 0 0 0 5px rgba(0, 0, 0, .18);
+      transform: rotate(-2.4deg);
+    }
+
+    .phone-object::before {
+      content: "";
+      position: absolute;
+      top: .95rem;
+      left: 50%;
+      width: 3.4rem;
+      height: .38rem;
+      margin-left: -1.7rem;
+      border-radius: 999px;
+      background: rgba(242, 231, 205, .28);
+    }
+
+    .phone-object::after {
+      content: "";
+      position: absolute;
+      bottom: .8rem;
+      left: 50%;
+      width: 1rem;
+      height: 1rem;
+      margin-left: -.5rem;
+      border-radius: 50%;
+      border: 1.5px solid rgba(242, 231, 205, .3);
+    }
+
+    .phone-object .photo-wrap {
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+
+    .phone-object img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1.5rem;
+    }
+
+    .phone-object .photo-wrap::after {
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25), inset 0 0 26px 4px rgba(120, 86, 44, .14);
+      background: none;
+      border-radius: 1.5rem;
+    }
+
+    .chat-side {
+      position: relative;
+      min-height: 22rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      color: #8a5a2b;
+    }
+
+    .chat-side .vk-dial {
+      width: 11rem;
+      opacity: .3;
+    }
+
+    .chat-side .vk-cord {
+      width: 13rem;
+      opacity: .28;
+      margin-top: -1rem;
+    }
+
+    .chat-side .vk-year {
+      opacity: .38;
+    }
+
+    /* looping banner still: browser-window card */
+    .piece-loop {
+      width: 78%;
+      margin: 2.4rem 0 0 2%;
+    }
+
+    .piece-loop .stack::before {
+      transform: rotate(-2.4deg) translate(-.5rem, .4rem);
+    }
+
+    .window-card {
+      transform: rotate(1.1deg);
+      padding: 0 0 .9rem;
+      overflow: visible;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: .42rem;
+      height: 2.1rem;
+      padding: 0 1rem;
+    }
+
+    .window-bar i {
+      width: .62rem;
+      height: .62rem;
+      border-radius: 50%;
+      background: #d9bf90;
+      display: block;
+    }
+
+    .window-bar i:nth-child(2) {
+      background: #e2cba2;
+    }
+
+    .window-bar i:nth-child(3) {
+      background: #ead8b8;
+    }
+
+    .window-card .photo-wrap {
+      margin: 0 .9rem;
+    }
+
+    .loop-side {
+      position: absolute;
+      right: -1%;
+      top: 18%;
+      width: 15%;
+      color: #8a5a2b;
+    }
+
+    .loop-side .vk-wall {
+      width: 7.5rem;
+      opacity: .26;
+      margin: 0 auto;
+    }
+
+    .loop-side .vk-dots {
+      margin: 2.2rem auto 0;
+      width: 6.2rem;
+    }
+
+    .loop-side .vk-year {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      writing-mode: vertical-rl;
+      opacity: .34;
+    }
+
+    .loop-side .vk-year::before,
+    .loop-side .vk-year::after {
+      display: block;
+      width: 1px;
+      height: 2rem;
+      margin: .6rem auto;
+    }
+
+    /* guess who: tall homepage on a paper sheet */
+    .piece-guess {
+      width: 72%;
+      margin: 2.6rem auto 0 4%;
+    }
+
+    .piece-guess .stack::before {
+      transform: rotate(1.6deg) translate(.6rem, .2rem);
+    }
+
+    .piece-guess .mount {
+      transform: rotate(-.5deg);
+      padding-bottom: 2.4rem;
+    }
+
+    .piece-guess .mount .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: .55rem;
+      text-align: center;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .8rem;
+      letter-spacing: .3em;
+      color: rgba(122, 78, 36, .55);
+    }
+
+    .guess-side {
+      position: absolute;
+      right: 1%;
+      top: 6%;
+      width: 17%;
+      color: #8a5a2b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .guess-side .vk-handset {
+      width: 8.5rem;
+      opacity: .26;
+    }
+
+    .guess-side .vk-year {
+      margin-top: 1.6rem;
+      opacity: .34;
+    }
+
+    .guess-side .vk-dial {
+      width: 8rem;
+      opacity: .24;
+      margin-top: 3.5rem;
+    }
+
+    .guess-side .vk-dots {
+      margin-top: 3.5rem;
+      width: 6.2rem;
+    }
+
+    .guess-side .vk-stamp {
+      margin-top: 3.5rem;
+    }
+
+    .guess-side .vk-cord {
+      width: 8rem;
+      opacity: .24;
+      margin-top: 3.5rem;
+    }
+
+    /* interview polaroid */
+    .piece-interview {
+      width: 70%;
+      margin: 1rem auto 0;
+    }
+
+    .polaroid {
+      transform: rotate(-1.8deg);
+      padding: .95rem .95rem 3.2rem;
+      background: linear-gradient(165deg, #fffdf7 0%, #f8f0de 100%);
+    }
+
+    .polaroid .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: .9rem;
+      text-align: center;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .82rem;
+      letter-spacing: .3em;
+      color: #4a4a4a;
+    }
+
+    .piece-interview .stack::before {
+      transform: rotate(2.6deg) translate(.2rem, .5rem);
+      background: #f3e6c9;
+    }
+
+    .interview-deco-l,
+    .interview-deco-r {
+      position: absolute;
+      color: #8a5a2b;
+    }
+
+    .interview-deco-l {
+      left: 1%;
+      top: 22%;
+      width: 11%;
+    }
+
+    .interview-deco-r {
+      right: 1%;
+      top: 30%;
+      width: 11%;
+    }
+
+    .interview-deco-l .vk-dial,
+    .interview-deco-r .vk-wall {
+      width: 6.5rem;
+      opacity: .26;
+      margin: 0 auto;
+    }
+
+    .interview-deco-l .vk-year,
+    .interview-deco-r .vk-year {
+      display: block;
+      text-align: center;
+      margin-top: 1.4rem;
+      opacity: .34;
+    }
+
+    .meta-grid {
+      max-width: 26rem;
+    }
+
+    @media (min-width: 640px) {
+      .meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .meta-card {
+      background: linear-gradient(160deg, #fffdf6, #f8f0de);
+    }
+
+    @media (max-width: 900px) {
+
+      .piece-banner,
+      .piece-loop,
+      .piece-guess,
+      .piece-interview {
+        width: 94%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .chat-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .phone-object {
+        margin: 0 auto;
+      }
+
+      .chat-side,
+      .loop-side,
+      .guess-side,
+      .interview-deco-l,
+      .interview-deco-r {
+        display: none;
+      }
     }
 
     /* fixes */
-    .vk-deco { overflow: visible; }
-    .piece-loop, .piece-guess, .piece-interview { width: 100%; margin-left: 0; margin-right: 0; }
-    .piece-loop { margin-top: 2.4rem; }
-    .piece-guess { margin-top: 2.6rem; }
-    .piece-interview { margin-top: 1rem; }
-    .piece-loop .stack { width: 76%; margin-left: 1%; }
-    .piece-guess .stack { width: 70%; margin-left: 2%; }
-    .piece-interview .stack { width: 66%; margin: 0 auto; }
-    .loop-side { right: 0; width: 19%; top: 14%; }
-    .guess-side { right: 0; width: 24%; top: 5%; }
-    .interview-deco-l { left: 0; width: 15%; }
-    .interview-deco-r { right: 0; width: 15%; }
-    .tape { width: 5.6rem; height: 1.45rem; }
-    .tape-tl { top: -1.25rem; left: -1.5rem; transform: rotate(-40deg); }
-    .tape-tr { top: -1.25rem; right: -1.5rem; transform: rotate(40deg); }
-    .tape-tc { top: -1.05rem; margin-left: -2.8rem; transform: rotate(-4deg); }
-    .piece-guess .mount { padding-bottom: 1rem; }
-    .polaroid { padding-bottom: 2.8rem; }
+    .vk-deco {
+      overflow: visible;
+    }
+
+    .piece-loop,
+    .piece-guess,
+    .piece-interview {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .piece-loop {
+      margin-top: 2.4rem;
+    }
+
+    .piece-guess {
+      margin-top: 2.6rem;
+    }
+
+    .piece-interview {
+      margin-top: 1rem;
+    }
+
+    .piece-loop .stack {
+      width: 76%;
+      margin-left: 1%;
+    }
+
+    .piece-guess .stack {
+      width: 70%;
+      margin-left: 2%;
+    }
+
+    .piece-interview .stack {
+      width: 66%;
+      margin: 0 auto;
+    }
+
+    .loop-side {
+      right: 0;
+      width: 19%;
+      top: 14%;
+    }
+
+    .guess-side {
+      right: 0;
+      width: 24%;
+      top: 5%;
+    }
+
+    .interview-deco-l {
+      left: 0;
+      width: 15%;
+    }
+
+    .interview-deco-r {
+      right: 0;
+      width: 15%;
+    }
+
+    .tape {
+      width: 5.6rem;
+      height: 1.45rem;
+    }
+
+    .tape-tl {
+      top: -1.25rem;
+      left: -1.5rem;
+      transform: rotate(-40deg);
+    }
+
+    .tape-tr {
+      top: -1.25rem;
+      right: -1.5rem;
+      transform: rotate(40deg);
+    }
+
+    .tape-tc {
+      top: -1.05rem;
+      margin-left: -2.8rem;
+      transform: rotate(-4deg);
+    }
+
+    .piece-guess .mount {
+      padding-bottom: 1rem;
+    }
+
+    .polaroid {
+      padding-bottom: 2.8rem;
+    }
 
     /* ---------- side-by-side columns ---------- */
-    .pair { display: grid; gap: 2.5rem 3.25rem; align-items: center; position: relative; z-index: 1; }
-    .pair > * { min-width: 0; }
-    .pair-copy { position: relative; z-index: 1; }
-    .pair-copy > :first-child { margin-top: 0; }
-    .pair .piece { margin: 0; }
-    .pair p { max-width: none; }
-    .pair .btn-primary { max-width: 100%; white-space: normal; overflow-wrap: anywhere; height: auto; padding-top: .7rem; padding-bottom: .7rem; line-height: 1.45; text-align: left; }
+    .pair {
+      display: grid;
+      gap: 2.5rem 3.25rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pair>* {
+      min-width: 0;
+    }
+
+    .pair-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pair-copy> :first-child {
+      margin-top: 0;
+    }
+
+    .pair .piece {
+      margin: 0;
+    }
+
+    .pair p {
+      max-width: none;
+    }
+
+    .pair .btn-primary {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      height: auto;
+      padding-top: .7rem;
+      padding-bottom: .7rem;
+      line-height: 1.45;
+      text-align: left;
+    }
 
     /* row 1: banner left, intro right */
-    .pair-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 34.5rem); margin-top: 2.8rem; }
-    .pair-hero .piece-banner { width: 100%; margin: 0; }
-    .pair-hero .pair-copy { padding: 0 .5rem 0 .75rem; }
-    .pair-hero .pair-copy p { font-size: 1.2rem; line-height: 1.8; }
+    .pair-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 34.5rem);
+      margin-top: 2.8rem;
+    }
+
+    .pair-hero .piece-banner {
+      width: 100%;
+      margin: 0;
+    }
+
+    .pair-hero .pair-copy {
+      padding: 0 .5rem 0 .75rem;
+    }
+
+    .pair-hero .pair-copy p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
 
     /* row 2: heading + text left, chatbot right */
-    .pair-chat { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); margin-top: 0; }
-    .pair-chat .pair-copy { padding-right: .5rem; }
-    .pair-chat .pair-copy p { font-size: 1.2rem; line-height: 1.85; }
-    .pair-chat .chat-row { display: block; margin-top: 0; }
-    .pair-chat .phone-object { max-width: 22.5rem; margin: 0 auto; }
-    .pair-chat .chat-side { display: none; }
+    .pair-chat {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      margin-top: 0;
+    }
+
+    .pair-chat .pair-copy {
+      padding-right: .5rem;
+    }
+
+    .pair-chat .pair-copy p {
+      font-size: 1.2rem;
+      line-height: 1.85;
+    }
+
+    .pair-chat .chat-row {
+      display: block;
+      margin-top: 0;
+    }
+
+    .pair-chat .phone-object {
+      max-width: 22.5rem;
+      margin: 0 auto;
+    }
+
+    .pair-chat .chat-side {
+      display: none;
+    }
 
     /* row 3: looping banner left, its text right */
-    .pair-loop-row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); margin-top: 5rem; align-items: center; }
-    .pair-loop-row > p { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 1.2rem; line-height: 1.85; padding-left: .25rem; }
-    .pair-loop-row .piece-loop { grid-column: 1; grid-row: 1; }
-    .pair-loop-row .piece-loop .stack { width: 94%; margin-left: 1%; }
+    .pair-loop-row {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      margin-top: 5rem;
+      align-items: center;
+    }
+
+    .pair-loop-row>p {
+      grid-column: 2;
+      grid-row: 1;
+      margin-top: 0;
+      font-size: 1.2rem;
+      line-height: 1.85;
+      padding-left: .25rem;
+    }
+
+    .pair-loop-row .piece-loop {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .pair-loop-row .piece-loop .stack {
+      width: 94%;
+      margin-left: 1%;
+    }
 
     /* row 4: guess text left, homepage right */
-    .pair-guess-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); margin-top: 5rem; align-items: center; }
-    .pair-guess-row > p { margin-top: 0; font-size: 1.2rem; line-height: 1.85; padding-right: .25rem; align-self: center; }
-    .pair-guess-row .piece-guess .stack { width: 94%; margin-left: 3%; }
+    .pair-guess-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+      margin-top: 5rem;
+      align-items: center;
+    }
+
+    .pair-guess-row>p {
+      margin-top: 0;
+      font-size: 1.2rem;
+      line-height: 1.85;
+      padding-right: .25rem;
+      align-self: center;
+    }
+
+    .pair-guess-row .piece-guess .stack {
+      width: 94%;
+      margin-left: 3%;
+    }
 
     /* tools card stays small */
-    .lang-panel > .meta-grid { margin-top: 3.5rem; }
+    .lang-panel>.meta-grid {
+      margin-top: 3.5rem;
+    }
 
     /* interview: photo left, text right */
-    .pair-interview-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
-    .pair-interview-row .piece-interview { margin-top: 0; }
-    .pair-interview-row .piece-interview .stack { width: 94%; margin: 0 0 0 2%; }
-    .pair-interview-row > p { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 1.2rem; line-height: 1.9; }
-    .pair-interview-row .interview-deco-l, .pair-interview-row .interview-deco-r { display: none; }
+    .pair-interview-row {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    }
+
+    .pair-interview-row .piece-interview {
+      margin-top: 0;
+    }
+
+    .pair-interview-row .piece-interview .stack {
+      width: 94%;
+      margin: 0 0 0 2%;
+    }
+
+    .pair-interview-row>p {
+      grid-column: 2;
+      grid-row: 1;
+      margin-top: 0;
+      font-size: 1.2rem;
+      line-height: 1.9;
+    }
+
+    .pair-interview-row .interview-deco-l,
+    .pair-interview-row .interview-deco-r {
+      display: none;
+    }
 
     /* decorations that used to sit beside full-width images: move into outer margins */
-    .pair .loop-side, .pair .guess-side { display: none; }
+    .pair .loop-side,
+    .pair .guess-side {
+      display: none;
+    }
 
 
     /* decorations moved into the empty space of the text columns */
-    .pair .piece { position: static; }
+    .pair .piece {
+      position: static;
+    }
+
     @media (min-width: 901px) {
-      .pair-chat .chat-side { display: flex; flex-direction: row; align-items: center; justify-content: center; position: absolute; left: 2%; bottom: 7%; width: 46%; min-height: 0; gap: 2.2rem; z-index: 0; }
-      .pair-chat .chat-side .vk-dial { width: 7.5rem; }
-      .pair-chat .chat-side .vk-cord { width: 9.5rem; margin-top: 0; }
-      .pair-chat .chat-side .vk-year { display: none; }
+      .pair-chat .chat-side {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        left: 2%;
+        bottom: 7%;
+        width: 46%;
+        min-height: 0;
+        gap: 2.2rem;
+        z-index: 0;
+      }
 
-      .pair-loop-row .loop-side { display: flex; flex-direction: column; align-items: center; position: absolute; right: 3%; left: auto; top: auto; bottom: 9%; width: 30%; }
-      .pair-loop-row .loop-side .vk-year { writing-mode: horizontal-tb; }
-      .pair-loop-row .loop-side .vk-year::before, .pair-loop-row .loop-side .vk-year::after { display: inline-block; width: 2.2rem; height: 1px; margin: 0 .6rem; }
+      .pair-chat .chat-side .vk-dial {
+        width: 7.5rem;
+      }
 
-      .pair-guess-row .guess-side { display: flex; position: absolute; left: 4%; right: auto; top: 9%; width: 26%; }
-      .pair-guess-row .guess-side .vk-dial, .pair-guess-row .guess-side .vk-dots, .pair-guess-row .guess-side .vk-stamp, .pair-guess-row .guess-side .vk-cord { display: none; }
-      .pair-interview-row .interview-deco-l { display: block; left: -12.5%; width: 10%; top: 30%; }
-      .pair-interview-row .interview-deco-r { display: block; right: 1%; left: auto; width: 12%; top: auto; bottom: 2%; }
-      .pair-interview-row .interview-deco-r .vk-wall { width: 6rem; }
+      .pair-chat .chat-side .vk-cord {
+        width: 9.5rem;
+        margin-top: 0;
+      }
+
+      .pair-chat .chat-side .vk-year {
+        display: none;
+      }
+
+      .pair-loop-row .loop-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        right: 3%;
+        left: auto;
+        top: auto;
+        bottom: 9%;
+        width: 30%;
+      }
+
+      .pair-loop-row .loop-side .vk-year {
+        writing-mode: horizontal-tb;
+      }
+
+      .pair-loop-row .loop-side .vk-year::before,
+      .pair-loop-row .loop-side .vk-year::after {
+        display: inline-block;
+        width: 2.2rem;
+        height: 1px;
+        margin: 0 .6rem;
+      }
+
+      .pair-guess-row .guess-side {
+        display: flex;
+        position: absolute;
+        left: 4%;
+        right: auto;
+        top: 9%;
+        width: 26%;
+      }
+
+      .pair-guess-row .guess-side .vk-dial,
+      .pair-guess-row .guess-side .vk-dots,
+      .pair-guess-row .guess-side .vk-stamp,
+      .pair-guess-row .guess-side .vk-cord {
+        display: none;
+      }
+
+      .pair-interview-row .interview-deco-l {
+        display: block;
+        left: -12.5%;
+        width: 10%;
+        top: 30%;
+      }
+
+      .pair-interview-row .interview-deco-r {
+        display: block;
+        right: 1%;
+        left: auto;
+        width: 12%;
+        top: auto;
+        bottom: 2%;
+      }
+
+      .pair-interview-row .interview-deco-r .vk-wall {
+        width: 6rem;
+      }
     }
 
     @media (max-width: 900px) {
-      .pair { grid-template-columns: minmax(0, 1fr) !important; gap: 2rem; }
-      .pair-loop-row > p, .pair-loop-row .piece-loop, .pair-interview-row > p { grid-column: 1; grid-row: auto; }
-      .pair-guess-row > p { position: static; }
-      .pair-loop-row .piece-loop .stack, .pair-guess-row .piece-guess .stack, .pair-interview-row .piece-interview .stack { width: 94%; margin-left: auto; margin-right: auto; }
-      .pair-chat .phone-object { max-width: 22rem; }
+      .pair {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 2rem;
+      }
+
+      .pair-loop-row>p,
+      .pair-loop-row .piece-loop,
+      .pair-interview-row>p {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .pair-guess-row>p {
+        position: static;
+      }
+
+      .pair-loop-row .piece-loop .stack,
+      .pair-guess-row .piece-guess .stack,
+      .pair-interview-row .piece-interview .stack {
+        width: 94%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .pair-chat .phone-object {
+        max-width: 22rem;
+      }
+    }
+
+    /* ---------- story revision ---------- */
+    .mount video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: .15rem;
+      position: relative;
+      background: #f4efe4;
+    }
+
+    .pair-chat.pair-banner-video {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+      align-items: center;
+    }
+
+    .pair-banner-video .piece-video {
+      width: 100%;
+      margin: 0;
+    }
+
+    .pair-banner-video .piece-video .stack {
+      width: 100%;
+    }
+
+    .pair-banner-video .window-card {
+      transform: rotate(1.1deg);
+    }
+
+    .pair-wall-row .piece-loop .stack {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .pair-wall-row .piece-loop .mount {
+      transform: rotate(-.6deg);
+    }
+
+    .pair-ai-row {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
+      margin-top: 5rem;
+      align-items: center;
+    }
+
+    .pair-ai-row>p {
+      grid-column: 2;
+      grid-row: 1;
+      margin-top: 0;
+      font-size: 1.2rem;
+      line-height: 1.85;
+      padding-left: .25rem;
+    }
+
+    .pair-ai-row .ai-duo {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1.4rem;
+    }
+
+    .pair-ai-row .phone-object {
+      max-width: 17.5rem;
+      margin: 0;
+    }
+
+    .pair-ai-row .ai-duo {
+      gap: 0;
+    }
+
+    .pair-ai-row .ai-button {
+      display: block;
+      width: 11rem;
+      height: auto;
+      margin: 0 0 .2rem -1.5rem;
+      flex: 0 0 auto;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      transform: rotate(9deg);
+      position: relative;
+      z-index: 2;
+    }
+
+    .pair-banner-video .chat-side {
+      display: none !important;
+    }
+
+    .pair-wall-row .loop-side .vk-year {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+
+      .pair-ai-row>p,
+      .pair-ai-row .ai-duo {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .pair-ai-row .ai-duo {
+        flex-wrap: wrap;
+      }
+
+      .pair-ai-row .phone-object {
+        max-width: 18rem;
+      }
+    }
+
+    .hk-title-logos {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .hk-title-logos img {
+      display: block;
+      width: auto;
+      height: 2.5rem;
+    }
+
+    .hk-title-logos img:first-child {
+      height: 2.2rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .piece-video video::-webkit-media-controls {
+      display: none !important;
+    }
+
+    .piece-video video::-webkit-media-controls-enclosure {
+      display: none !important;
     }
   </style>
 </head>
+
 <body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
   <div id="site-header"></div>
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
 
     <div class="lang-panel" data-lang-panel="en">
-      <div class="vk-deco" aria-hidden="true"><div class="vk" style="left:-8.5rem;top:12rem;width:7rem;transform:rotate(-8deg)"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><div class="vk" style="right:-9rem;top:33rem;width:8rem;transform:rotate(6deg)"><svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 30c14-12 78-12 92 0"/><path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z"/><path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z"/><path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4"/></svg></div><div class="vk" style="left:-9.5rem;top:66rem;width:8.5rem;transform:rotate(-14deg)"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34"/></svg></div><div class="vk" style="right:-8.5rem;top:150rem;width:7.5rem"><svg viewBox="0 0 116 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><circle cx="30" cy="12" r="3.2"/><circle cx="48" cy="12" r="3.2"/><circle cx="66" cy="12" r="3.2"/><circle cx="84" cy="12" r="3.2"/><circle cx="102" cy="12" r="3.2"/><circle cx="12" cy="30" r="3.2"/><circle cx="30" cy="30" r="3.2"/><circle cx="48" cy="30" r="3.2"/><circle cx="66" cy="30" r="3.2"/><circle cx="84" cy="30" r="3.2"/><circle cx="102" cy="30" r="3.2"/><circle cx="12" cy="48" r="3.2"/><circle cx="30" cy="48" r="3.2"/><circle cx="48" cy="48" r="3.2"/><circle cx="66" cy="48" r="3.2"/><circle cx="84" cy="48" r="3.2"/><circle cx="102" cy="48" r="3.2"/><circle cx="12" cy="66" r="3.2"/><circle cx="30" cy="66" r="3.2"/><circle cx="48" cy="66" r="3.2"/><circle cx="66" cy="66" r="3.2"/><circle cx="84" cy="66" r="3.2"/><circle cx="102" cy="66" r="3.2"/><path d="M12 12c20 30 40-10 66 36" /><path d="M48 66c10-30 30-20 48-54"/></svg></div></div>
-      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Content Design · Interactive Website · Video</p>
-      <h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">Hong Kong Telephones — Early Telephone History and Principles</h1>
-            <div class="pair pair-hero">
-        <figure class="piece piece-banner"><div class="stack"><div class="mount"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr" aria-hidden="true"></span><div class="photo-wrap"><img src="../assets/hk-phone/Design01-Home_edited.png" alt="Hong Kong Telephones website banner"></div></div></div></figure>
+      <div class="vk-deco" aria-hidden="true">
+        <div class="vk" style="left:-8.5rem;top:12rem;width:7rem;transform:rotate(-8deg)"><svg viewBox="0 0 120 120"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="60" cy="60" r="54" />
+            <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+            <circle cx="29.0" cy="71.3" r="6.2" />
+            <circle cx="27.5" cy="54.3" r="6.2" />
+            <circle cx="34.7" cy="38.8" r="6.2" />
+            <circle cx="48.7" cy="29.0" r="6.2" />
+            <circle cx="65.7" cy="27.5" r="6.2" />
+            <circle cx="81.2" cy="34.7" r="6.2" />
+            <circle cx="91.0" cy="48.7" r="6.2" />
+            <circle cx="92.5" cy="65.7" r="6.2" />
+            <circle cx="85.3" cy="81.2" r="6.2" />
+            <circle cx="71.3" cy="91.0" r="6.2" />
+            <circle cx="60" cy="60" r="17" />
+            <circle cx="60" cy="60" r="4" />
+            <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+          </svg></div>
+        <div class="vk" style="right:-9rem;top:33rem;width:8rem;transform:rotate(6deg)"><svg viewBox="0 0 160 90"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M34 30c14-12 78-12 92 0" />
+            <path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z" />
+            <path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z" />
+            <path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4" />
+          </svg></div>
+        <div class="vk" style="left:-9.5rem;top:66rem;width:8.5rem;transform:rotate(-14deg)"><svg viewBox="0 0 190 62"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34" />
+          </svg></div>
+        <div class="vk" style="right:-8.5rem;top:150rem;width:7.5rem"><svg viewBox="0 0 116 80" aria-hidden="true"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2" />
+            <circle cx="30" cy="12" r="3.2" />
+            <circle cx="48" cy="12" r="3.2" />
+            <circle cx="66" cy="12" r="3.2" />
+            <circle cx="84" cy="12" r="3.2" />
+            <circle cx="102" cy="12" r="3.2" />
+            <circle cx="12" cy="30" r="3.2" />
+            <circle cx="30" cy="30" r="3.2" />
+            <circle cx="48" cy="30" r="3.2" />
+            <circle cx="66" cy="30" r="3.2" />
+            <circle cx="84" cy="30" r="3.2" />
+            <circle cx="102" cy="30" r="3.2" />
+            <circle cx="12" cy="48" r="3.2" />
+            <circle cx="30" cy="48" r="3.2" />
+            <circle cx="48" cy="48" r="3.2" />
+            <circle cx="66" cy="48" r="3.2" />
+            <circle cx="84" cy="48" r="3.2" />
+            <circle cx="102" cy="48" r="3.2" />
+            <circle cx="12" cy="66" r="3.2" />
+            <circle cx="30" cy="66" r="3.2" />
+            <circle cx="48" cy="66" r="3.2" />
+            <circle cx="66" cy="66" r="3.2" />
+            <circle cx="84" cy="66" r="3.2" />
+            <circle cx="102" cy="66" r="3.2" />
+            <path d="M12 12c20 30 40-10 66 36" />
+            <path d="M48 66c10-30 30-20 48-54" />
+          </svg></div>
+      </div>
+      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Content Design · Interactive
+        Website · Video</p>
+      <h1 class="hk-title-logos mt-2"><img src="../assets/hk-phone/Lm_Black_logo.svg" alt="Lee Man Publishing"><img
+          src="../assets/hk-phone/JP_Black_Logo.svg" alt="Joint Publishing (H.K.)"><span class="sr-only">Hong Kong
+          Telephones — Early Telephone History and Principles</span></h1>
+      <div class="pair pair-hero">
+        <figure class="piece piece-banner">
+          <div class="stack">
+            <div class="mount"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr"
+                aria-hidden="true"></span>
+              <div class="photo-wrap"><img src="../assets/hk-phone/Design01-Home_edited.png"
+                  alt="Hong Kong Telephones website banner"></div>
+            </div>
+          </div>
+        </figure>
         <div class="pair-copy">
-          <p class="mt-8 max-w-3xl text-lg leading-relaxed">This is one of the websites developed at HKEP, created to promote the e-book <em>Hong Kong Telephones — Early Telephone History and Principles</em>. I designed the website content and produced the embedded videos.</p>
-          <a href="https://hongkongtelephone.jointpublishing.com/" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">Go to website ↗ (https://hongkongtelephone.jointpublishing.com/)</a>
+          <p class="mt-8 max-w-3xl text-lg leading-relaxed">This is one of the websites developed at HKEP, created to
+            promote the e-book Hong Kong Telephones — Early Telephone History and Principles. I designed the website
+            content and produced the embedded videos.</p>
+          <a href="https://hongkongtelephone.jointpublishing.com/" target="_blank" rel="noreferrer"
+            class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">Go
+            to website ↗ </a>
+                  <dl class="meta-grid">
+        <div class="meta-card"><dt>Tools</dt><dd>Figma, After Effects, Illustrator</dd></div>
+      </dl>
+
         </div>
       </div>
 
       <section class="section-block story">
-      <div class="pair pair-chat">
-        <div class="pair-copy">
-          <h2 class="font-display text-2xl font-bold">How can we attract people?</h2>
-          <p class="mt-3 max-w-3xl text-lg leading-relaxed">That was the first thought I had when I took on this project. I love traditional things, and at the time the company was starting to roll out AI-related projects, so I came up with a time-travel conversation, letting an old telephone act as a salesperson and talk with our users, to encourage them to buy.</p>
+        <div class="pair pair-chat pair-banner-video">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">How can we attract people?</h2>
+            <p class="mt-3 max-w-3xl text-lg leading-relaxed">That was the first thought I had when I took on this
+              project. As someone who loves traditional things, I wondered what in this book was distinctive and would
+              draw me in. Without a doubt, it was the telephone designs from different eras, so I made a looping video
+              with music as the website banner, to invite readers to keep scrolling.</p>
+          </div>
+          <div class="piece piece-video">
+            <div class="stack">
+              <div class="mount window-card">
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="photo-wrap"><video src="../assets/hk-phone/hkphone_banner.mp4" muted autoplay loop
+                    playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+              </div>
+            </div>
+            <div class="chat-side" aria-hidden="true">
+              <div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="60" cy="60" r="54" />
+                  <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+                  <circle cx="29.0" cy="71.3" r="6.2" />
+                  <circle cx="27.5" cy="54.3" r="6.2" />
+                  <circle cx="34.7" cy="38.8" r="6.2" />
+                  <circle cx="48.7" cy="29.0" r="6.2" />
+                  <circle cx="65.7" cy="27.5" r="6.2" />
+                  <circle cx="81.2" cy="34.7" r="6.2" />
+                  <circle cx="91.0" cy="48.7" r="6.2" />
+                  <circle cx="92.5" cy="65.7" r="6.2" />
+                  <circle cx="85.3" cy="81.2" r="6.2" />
+                  <circle cx="71.3" cy="91.0" r="6.2" />
+                  <circle cx="60" cy="60" r="17" />
+                  <circle cx="60" cy="60" r="4" />
+                  <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+                </svg></div>
+              <div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34" />
+                </svg></div><span class="vk-year">1900 — 1980</span>
+            </div>
+          </div>
         </div>
-        <div class="piece chat-row"><div class="phone-object"><div class="photo-wrap"><img src="../assets/hk-phone/Design02-Chatbot.png" alt="Time-travel conversation with an old telephone"></div></div><div class="chat-side" aria-hidden="true"><div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34"/></svg></div><span class="vk-year">1900 — 1980</span></div></div>
-      </div>
 
-      <div class="pair pair-loop-row">
-        <p class="mt-5 max-w-3xl text-lg leading-relaxed">To keep visitors scrolling after they enter the site, I made a looping video of telephones as the website banner.</p>
-        <div class="piece piece-loop"><div class="stack"><div class="mount window-card"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="photo-wrap"><img src="../assets/hk-phone/Design02-Purchased.png" alt="Telephone banner and time-travel conversation page"></div></div></div><div class="loop-side" aria-hidden="true"><div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="10" width="52" height="96" rx="8"/><circle cx="60" cy="40" r="13"/><circle cx="60" cy="40" r="4"/><path d="M46 66h28M46 76h28M46 86h28"/><path d="M22 22v62c0 8 6 12 12 10"/><path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6"/><path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6"/><path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2"/></svg></div><div class="vk-dots"></div><span class="vk-year">1900 — 1980</span></div></div>
-      </div>
+        <div class="pair pair-loop-row pair-wall-row">
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">But besides the distinctive telephone designs, what else
+            could the book offer readers? It turned out there were also the old telephone directories. So I made a “Do
+            You Know Them?” image wall, with only names and no lengthy descriptions, to encourage visitors to buy the
+            book and learn more.</p>
+          <figure class="piece piece-loop">
+            <div class="stack">
+              <div class="mount"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr"
+                  aria-hidden="true"></span>
+                <div class="photo-wrap"><img src="../assets/hk-phone/directory-wall.png"
+                    alt="“Do you know them?” image wall"></div>
+              </div>
+            </div>
+            <div class="loop-side" aria-hidden="true">
+              <div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="34" y="10" width="52" height="96" rx="8" />
+                  <circle cx="60" cy="40" r="13" />
+                  <circle cx="60" cy="40" r="4" />
+                  <path d="M46 66h28M46 76h28M46 86h28" />
+                  <path d="M22 22v62c0 8 6 12 12 10" />
+                  <path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6" />
+                  <path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6" />
+                  <path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2" />
+                </svg></div>
+              <div class="vk-dots"></div><span class="vk-year">1900 — 1980</span>
+            </div>
+          </figure>
+        </div>
 
-      <div class="pair pair-guess-row">
-        <p class="mt-5 max-w-3xl text-lg leading-relaxed">I also added a “Guess Who I Am” interactive section, to invite visitors to explore the story behind each telephone.</p>
-        <figure class="piece piece-guess"><div class="stack"><div class="mount"><span class="tape tape-tc" aria-hidden="true"></span><div class="photo-wrap"><img src="../assets/hk-phone/Design01-Home.png" alt="Guess Who I Am section on the Hong Kong Telephones homepage"></div></div></div><div class="guess-side" aria-hidden="true"><div class="vk-handset"><svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 30c14-12 78-12 92 0"/><path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z"/><path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z"/><path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4"/></svg></div><span class="vk-year">1900 — 1980</span><div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><div class="vk-dots"></div><div class="vk-stamp">1980</div><div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34"/></svg></div></div></figure>
-      </div>
-    </section>
+        <div class="pair pair-guess-row">
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">To deepen the interaction and sense of play, I added “Guess
+            Who I Am” below the image wall, showing a small number of telephone cards to encourage visitors to buy the
+            book and learn more. I also used the circles of the rotary dial and the telephone cord as design elements,
+            carrying the telephone style throughout.</p>
+          <figure class="piece piece-guess">
+            <div class="stack">
+              <div class="mount"><span class="tape tape-tc" aria-hidden="true"></span>
+                <div class="photo-wrap"><img src="../assets/hk-phone/guess-who.png"
+                    alt="“Guess Who I Am” interactive section"></div>
+              </div>
+            </div>
+            <div class="guess-side" aria-hidden="true">
+              <div class="vk-handset"><svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M34 30c14-12 78-12 92 0" />
+                  <path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z" />
+                  <path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z" />
+                  <path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4" />
+                </svg></div><span class="vk-year">1900 — 1980</span>
+              <div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="60" cy="60" r="54" />
+                  <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+                  <circle cx="29.0" cy="71.3" r="6.2" />
+                  <circle cx="27.5" cy="54.3" r="6.2" />
+                  <circle cx="34.7" cy="38.8" r="6.2" />
+                  <circle cx="48.7" cy="29.0" r="6.2" />
+                  <circle cx="65.7" cy="27.5" r="6.2" />
+                  <circle cx="81.2" cy="34.7" r="6.2" />
+                  <circle cx="91.0" cy="48.7" r="6.2" />
+                  <circle cx="92.5" cy="65.7" r="6.2" />
+                  <circle cx="85.3" cy="81.2" r="6.2" />
+                  <circle cx="71.3" cy="91.0" r="6.2" />
+                  <circle cx="60" cy="60" r="17" />
+                  <circle cx="60" cy="60" r="4" />
+                  <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+                </svg></div>
+              <div class="vk-dots"></div>
+              <div class="vk-stamp">1980</div>
+              <div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34" />
+                </svg></div>
+            </div>
+          </figure>
+        </div>
 
-      <dl class="meta-grid">
-        <div class="meta-card"><dt>Tools</dt><dd>Figma, After Effects, Illustrator</dd></div>
-      </dl>
+        <div class="pair pair-ai-row">
+          <div class="ai-duo">
+            <div class="phone-object">
+              <div class="photo-wrap"><img data-no-zoom src="../assets/hk-phone/Design02-Chatbot.png"
+                  alt="Time-travel conversation AI chat"></div>
+            </div><img class="ai-button" data-no-zoom src="../assets/hk-phone/AIChatbot.png"
+              alt="AI chat button designed like a wooden box telephone">
+          </div>
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">Because the company was promoting AI products, this project
+            also added a “Time-Travel Conversation” AI chat feature after the book is purchased. The AI chat button was
+            designed to feel like a wooden box telephone.</p>
+        </div>
+      </section>
 
       <section class="section-block">
-      <div class="pair pair-interview-row">
-        <figure class="piece piece-interview"><div class="interview-deco-l" aria-hidden="true"><div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><span class="vk-year">1900</span></div><div class="stack"><div class="mount polaroid"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr" aria-hidden="true"></span><div class="photo-wrap"><img src="../assets/hk-phone/author-interview.jpeg" alt="Interview with the author among vintage telephones"></div><span class="cap" aria-hidden="true">1900 — 1980</span></div></div><div class="interview-deco-r" aria-hidden="true"><div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="10" width="52" height="96" rx="8"/><circle cx="60" cy="40" r="13"/><circle cx="60" cy="40" r="4"/><path d="M46 66h28M46 76h28M46 86h28"/><path d="M22 22v62c0 8 6 12 12 10"/><path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6"/><path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6"/><path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2"/></svg></div><span class="vk-year">1980</span></div></figure>
-        <p class="mt-5 max-w-3xl text-lg leading-relaxed">Besides the promotional pages, I also went out to interview the author, and shot and edited the videos in the e-book. If you’re interested, take a look <button type="button" class="empty-link">Watch video</button></p>
-      </div>
-    </section>
+        <div class="pair pair-interview-row">
+          <figure class="piece piece-interview">
+            <div class="interview-deco-l" aria-hidden="true">
+              <div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="60" cy="60" r="54" />
+                  <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+                  <circle cx="29.0" cy="71.3" r="6.2" />
+                  <circle cx="27.5" cy="54.3" r="6.2" />
+                  <circle cx="34.7" cy="38.8" r="6.2" />
+                  <circle cx="48.7" cy="29.0" r="6.2" />
+                  <circle cx="65.7" cy="27.5" r="6.2" />
+                  <circle cx="81.2" cy="34.7" r="6.2" />
+                  <circle cx="91.0" cy="48.7" r="6.2" />
+                  <circle cx="92.5" cy="65.7" r="6.2" />
+                  <circle cx="85.3" cy="81.2" r="6.2" />
+                  <circle cx="71.3" cy="91.0" r="6.2" />
+                  <circle cx="60" cy="60" r="17" />
+                  <circle cx="60" cy="60" r="4" />
+                  <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+                </svg></div><span class="vk-year">1900</span>
+            </div>
+            <div class="stack">
+              <div class="mount polaroid"><span class="tape tape-tl" aria-hidden="true"></span><span
+                  class="tape tape-tr" aria-hidden="true"></span>
+                <div class="photo-wrap"><img data-no-zoom src="../assets/hk-phone/author-interview.jpeg"
+                    alt="Interview with the author among vintage telephones"></div><span class="cap"
+                  aria-hidden="true">（左面）作者 羅肇忠</span>
+              </div>
+            </div>
+            <div class="interview-deco-r" aria-hidden="true">
+              <div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="34" y="10" width="52" height="96" rx="8" />
+                  <circle cx="60" cy="40" r="13" />
+                  <circle cx="60" cy="40" r="4" />
+                  <path d="M46 66h28M46 76h28M46 86h28" />
+                  <path d="M22 22v62c0 8 6 12 12 10" />
+                  <path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6" />
+                  <path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6" />
+                  <path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2" />
+                </svg></div><span class="vk-year">1980</span>
+            </div>
+          </figure>
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">Besides the promotional pages, I also went out to interview
+            the author, and shot and edited the videos in the e-book. If you’re interested, take a look <a
+              class="empty-link" href="../work.html?filter=video&amp;sort=book">Watch video</a></p>
+        </div>
+      </section>
 
-      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/fatti-shop.html" aria-label="Go to the next project: Fatti Shop">
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card"
+        href="../work/web-development.html" aria-label="Go to the next project Translation Learning Platform">
         <span class="text-sm font-bold text-[var(--sun)]">Go to the next project</span>
-        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Fatti Shop <span aria-hidden="true">→</span></span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Translation Learning Platform <span
+            aria-hidden="true">→</span></span>
       </a>
     </div>
 
     <div class="lang-panel" data-lang-panel="zh" hidden>
-      <div class="vk-deco" aria-hidden="true"><div class="vk" style="left:-8.5rem;top:12rem;width:7rem;transform:rotate(-8deg)"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><div class="vk" style="right:-9rem;top:33rem;width:8rem;transform:rotate(6deg)"><svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 30c14-12 78-12 92 0"/><path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z"/><path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z"/><path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4"/></svg></div><div class="vk" style="left:-9.5rem;top:66rem;width:8.5rem;transform:rotate(-14deg)"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34"/></svg></div><div class="vk" style="right:-8.5rem;top:150rem;width:7.5rem"><svg viewBox="0 0 116 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><circle cx="30" cy="12" r="3.2"/><circle cx="48" cy="12" r="3.2"/><circle cx="66" cy="12" r="3.2"/><circle cx="84" cy="12" r="3.2"/><circle cx="102" cy="12" r="3.2"/><circle cx="12" cy="30" r="3.2"/><circle cx="30" cy="30" r="3.2"/><circle cx="48" cy="30" r="3.2"/><circle cx="66" cy="30" r="3.2"/><circle cx="84" cy="30" r="3.2"/><circle cx="102" cy="30" r="3.2"/><circle cx="12" cy="48" r="3.2"/><circle cx="30" cy="48" r="3.2"/><circle cx="48" cy="48" r="3.2"/><circle cx="66" cy="48" r="3.2"/><circle cx="84" cy="48" r="3.2"/><circle cx="102" cy="48" r="3.2"/><circle cx="12" cy="66" r="3.2"/><circle cx="30" cy="66" r="3.2"/><circle cx="48" cy="66" r="3.2"/><circle cx="66" cy="66" r="3.2"/><circle cx="84" cy="66" r="3.2"/><circle cx="102" cy="66" r="3.2"/><path d="M12 12c20 30 40-10 66 36" /><path d="M48 66c10-30 30-20 48-54"/></svg></div></div>
+      <div class="vk-deco" aria-hidden="true">
+        <div class="vk" style="left:-8.5rem;top:12rem;width:7rem;transform:rotate(-8deg)"><svg viewBox="0 0 120 120"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="60" cy="60" r="54" />
+            <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+            <circle cx="29.0" cy="71.3" r="6.2" />
+            <circle cx="27.5" cy="54.3" r="6.2" />
+            <circle cx="34.7" cy="38.8" r="6.2" />
+            <circle cx="48.7" cy="29.0" r="6.2" />
+            <circle cx="65.7" cy="27.5" r="6.2" />
+            <circle cx="81.2" cy="34.7" r="6.2" />
+            <circle cx="91.0" cy="48.7" r="6.2" />
+            <circle cx="92.5" cy="65.7" r="6.2" />
+            <circle cx="85.3" cy="81.2" r="6.2" />
+            <circle cx="71.3" cy="91.0" r="6.2" />
+            <circle cx="60" cy="60" r="17" />
+            <circle cx="60" cy="60" r="4" />
+            <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+          </svg></div>
+        <div class="vk" style="right:-9rem;top:33rem;width:8rem;transform:rotate(6deg)"><svg viewBox="0 0 160 90"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M34 30c14-12 78-12 92 0" />
+            <path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z" />
+            <path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z" />
+            <path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4" />
+          </svg></div>
+        <div class="vk" style="left:-9.5rem;top:66rem;width:8.5rem;transform:rotate(-14deg)"><svg viewBox="0 0 190 62"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34" />
+          </svg></div>
+        <div class="vk" style="right:-8.5rem;top:150rem;width:7.5rem"><svg viewBox="0 0 116 80" aria-hidden="true"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2" />
+            <circle cx="30" cy="12" r="3.2" />
+            <circle cx="48" cy="12" r="3.2" />
+            <circle cx="66" cy="12" r="3.2" />
+            <circle cx="84" cy="12" r="3.2" />
+            <circle cx="102" cy="12" r="3.2" />
+            <circle cx="12" cy="30" r="3.2" />
+            <circle cx="30" cy="30" r="3.2" />
+            <circle cx="48" cy="30" r="3.2" />
+            <circle cx="66" cy="30" r="3.2" />
+            <circle cx="84" cy="30" r="3.2" />
+            <circle cx="102" cy="30" r="3.2" />
+            <circle cx="12" cy="48" r="3.2" />
+            <circle cx="30" cy="48" r="3.2" />
+            <circle cx="48" cy="48" r="3.2" />
+            <circle cx="66" cy="48" r="3.2" />
+            <circle cx="84" cy="48" r="3.2" />
+            <circle cx="102" cy="48" r="3.2" />
+            <circle cx="12" cy="66" r="3.2" />
+            <circle cx="30" cy="66" r="3.2" />
+            <circle cx="48" cy="66" r="3.2" />
+            <circle cx="66" cy="66" r="3.2" />
+            <circle cx="84" cy="66" r="3.2" />
+            <circle cx="102" cy="66" r="3.2" />
+            <path d="M12 12c20 30 40-10 66 36" />
+            <path d="M48 66c10-30 30-20 48-54" />
+          </svg></div>
+      </div>
       <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">內容設計・互動網站・影片</p>
-      <h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">香港電話——早期電話史與原理</h1>
-            <div class="pair pair-hero">
-        <figure class="piece piece-banner"><div class="stack"><div class="mount"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr" aria-hidden="true"></span><div class="photo-wrap"><img src="../assets/hk-phone/Design01-Home_edited.png" alt="香港電話網站橫額"></div></div></div></figure>
+      <h1 class="hk-title-logos mt-2"><img src="../assets/hk-phone/Lm_Black_logo.svg" alt="利文出版社"><img
+          src="../assets/hk-phone/JP_Black_Logo.svg" alt="三聯書店 Joint Publishing (H.K.)"><span
+          class="sr-only">香港電話——早期電話史與原理</span></h1>
+      <div class="pair pair-hero">
+        <figure class="piece piece-banner">
+          <div class="stack">
+            <div class="mount"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr"
+                aria-hidden="true"></span>
+              <div class="photo-wrap"><img src="../assets/hk-phone/Design01-Home_edited.png" alt="香港電話網站橫額"></div>
+            </div>
+          </div>
+        </figure>
         <div class="pair-copy">
-          <p class="mt-8 max-w-3xl text-lg leading-relaxed">這個是HKEP其中一個開發網頁，用作推廣一本《香港電話——早期電話史與原理》電子書。我負責設計網頁內容及製作嵌入影片。</p>
-          <a href="https://hongkongtelephone.jointpublishing.com/" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">前往網站↗ (https://hongkongtelephone.jointpublishing.com/)</a>
+          <p class="mt-8 max-w-3xl text-lg leading-relaxed">這個是HKEP其中一個開發網頁，用作推廣一本《香港電話——早期電話史與原理》電子書。我負責設計網頁內容及製作嵌入影片。
+          </p>
+          <a href="https://hongkongtelephone.jointpublishing.com/" target="_blank" rel="noreferrer"
+            class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">前往網站↗
+          </a>
+          <dl class="meta-grid" style="margin-top: 34px;">
+            <div class="meta-card">
+              <dt>工具</dt>
+              <dd>Figma、After Effects、Illustrator</dd>
+            </div>
+          </dl>
+
+
         </div>
+
       </div>
 
       <section class="section-block story">
-      <div class="pair pair-chat">
-        <div class="pair-copy">
-          <h2 class="font-display text-2xl font-bold">如何才能吸引人？</h2>
-          <p class="mt-3 max-w-3xl text-lg leading-relaxed">這是我接到這個專案時的第一個想法。對於喜歡傳統事物的我，加上當時公司開始推行AI有關的項目，最終想出了用時空對話，讓舊電話成為一個推銷員與我們的用戶對話，吸引他們購買；</p>
+        <div class="pair pair-chat pair-banner-video">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">如何才能吸引人？</h2>
+            <p class="mt-3 max-w-3xl text-lg leading-relaxed">
+              這是我接到這個專案時的第一個想法。對於喜歡傳統事物的我在想，有什麼在這本書是具有特色及會吸引我的，無疑是不同年代的電話造型，因此我做了一個循環播放的影片，作為網頁的Banner，吸引讀者往下看</p>
+          </div>
+          <div class="piece piece-video">
+            <div class="stack">
+              <div class="mount window-card">
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="photo-wrap"><video src="../assets/hk-phone/hkphone_banner.mp4" muted autoplay loop
+                    playsinline preload="metadata" aria-label="循環播放的電話網頁橫額"></video></div>
+              </div>
+            </div>
+            <div class="chat-side" aria-hidden="true">
+              <div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="60" cy="60" r="54" />
+                  <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+                  <circle cx="29.0" cy="71.3" r="6.2" />
+                  <circle cx="27.5" cy="54.3" r="6.2" />
+                  <circle cx="34.7" cy="38.8" r="6.2" />
+                  <circle cx="48.7" cy="29.0" r="6.2" />
+                  <circle cx="65.7" cy="27.5" r="6.2" />
+                  <circle cx="81.2" cy="34.7" r="6.2" />
+                  <circle cx="91.0" cy="48.7" r="6.2" />
+                  <circle cx="92.5" cy="65.7" r="6.2" />
+                  <circle cx="85.3" cy="81.2" r="6.2" />
+                  <circle cx="71.3" cy="91.0" r="6.2" />
+                  <circle cx="60" cy="60" r="17" />
+                  <circle cx="60" cy="60" r="4" />
+                  <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+                </svg></div>
+              <div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34" />
+                </svg></div><span class="vk-year">1900 — 1980</span>
+            </div>
+          </div>
         </div>
-        <div class="piece chat-row"><div class="phone-object"><div class="photo-wrap"><img src="../assets/hk-phone/Design02-Chatbot.png" alt="時空對話"></div></div><div class="chat-side" aria-hidden="true"><div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34"/></svg></div><span class="vk-year">1900 — 1980</span></div></div>
-      </div>
 
-      <div class="pair pair-loop-row">
-        <p class="mt-5 max-w-3xl text-lg leading-relaxed">為了更吸引用戶進入網頁後能繼續往下看，我用電話製作了一條會動的循環影片作為網頁的Banner。</p>
-        <div class="piece piece-loop"><div class="stack"><div class="mount window-card"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="photo-wrap"><img src="../assets/hk-phone/Design02-Purchased.png" alt="以電話製作的網頁橫額"></div></div></div><div class="loop-side" aria-hidden="true"><div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="10" width="52" height="96" rx="8"/><circle cx="60" cy="40" r="13"/><circle cx="60" cy="40" r="4"/><path d="M46 66h28M46 76h28M46 86h28"/><path d="M22 22v62c0 8 6 12 12 10"/><path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6"/><path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6"/><path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2"/></svg></div><div class="vk-dots"></div><span class="vk-year">1900 — 1980</span></div></div>
-      </div>
+        <div class="pair pair-loop-row pair-wall-row">
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">
+            然而除了電話特別的造型外，還有什麼是書本可以帶給讀者的呢？原來還有舊式的電話簿，於是我便用了「您認識它們嗎？」的圖片牆，只有名字，沒有過多描述，吸引用戶買書，了解更多。</p>
+          <figure class="piece piece-loop">
+            <div class="stack">
+              <div class="mount"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr"
+                  aria-hidden="true"></span>
+                <div class="photo-wrap"><img src="../assets/hk-phone/directory-wall.png" alt="「你認識它們嗎？」圖片牆"></div>
+              </div>
+            </div>
+            <div class="loop-side" aria-hidden="true">
+              <div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="34" y="10" width="52" height="96" rx="8" />
+                  <circle cx="60" cy="40" r="13" />
+                  <circle cx="60" cy="40" r="4" />
+                  <path d="M46 66h28M46 76h28M46 86h28" />
+                  <path d="M22 22v62c0 8 6 12 12 10" />
+                  <path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6" />
+                  <path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6" />
+                  <path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2" />
+                </svg></div>
+              <div class="vk-dots"></div><span class="vk-year">1900 — 1980</span>
+            </div>
+          </figure>
+        </div>
 
-      <div class="pair pair-guess-row">
-        <p class="mt-5 max-w-3xl text-lg leading-relaxed">同時亦加入了「Guess Who I Am」互動環節，吸引用戶探索每部電話背後的故事。</p>
-        <figure class="piece piece-guess"><div class="stack"><div class="mount"><span class="tape tape-tc" aria-hidden="true"></span><div class="photo-wrap"><img src="../assets/hk-phone/Design01-Home.png" alt="猜猜我是誰互動環節"></div></div></div><div class="guess-side" aria-hidden="true"><div class="vk-handset"><svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 30c14-12 78-12 92 0"/><path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z"/><path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z"/><path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4"/></svg></div><span class="vk-year">1900 — 1980</span><div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><div class="vk-dots"></div><div class="vk-stamp">1980</div><div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34"/></svg></div></div></figure>
-      </div>
-    </section>
+        <div class="pair pair-guess-row">
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">
+            為了再加深互動及玩味，在圖片牆下方加入了「猜猜我是誰」，展示出少量電話卡片，吸引用戶購書了解更多，同時源用了撥號電話的圓形及電話線為設計元素之一，貫穿整個電話的風格。</p>
+          <figure class="piece piece-guess">
+            <div class="stack">
+              <div class="mount"><span class="tape tape-tc" aria-hidden="true"></span>
+                <div class="photo-wrap"><img src="../assets/hk-phone/guess-who.png" alt="「猜猜我是誰？」互動環節"></div>
+              </div>
+            </div>
+            <div class="guess-side" aria-hidden="true">
+              <div class="vk-handset"><svg viewBox="0 0 160 90" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M34 30c14-12 78-12 92 0" />
+                  <path d="M30 26c-12 2-20 12-18 24 1 8 8 12 16 10l10-4c4-2 5-6 4-10l-3-14c-1-4-5-7-9-6z" />
+                  <path d="M130 26c12 2 20 12 18 24-1 8-8 12-16 10l-10-4c-4-2-5-6-4-10l3-14c1-4 5-7 9-6z" />
+                  <path d="M22 60c-4 10 2 18 12 18" stroke-dasharray="2 4" />
+                </svg></div><span class="vk-year">1900 — 1980</span>
+              <div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="60" cy="60" r="54" />
+                  <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+                  <circle cx="29.0" cy="71.3" r="6.2" />
+                  <circle cx="27.5" cy="54.3" r="6.2" />
+                  <circle cx="34.7" cy="38.8" r="6.2" />
+                  <circle cx="48.7" cy="29.0" r="6.2" />
+                  <circle cx="65.7" cy="27.5" r="6.2" />
+                  <circle cx="81.2" cy="34.7" r="6.2" />
+                  <circle cx="91.0" cy="48.7" r="6.2" />
+                  <circle cx="92.5" cy="65.7" r="6.2" />
+                  <circle cx="85.3" cy="81.2" r="6.2" />
+                  <circle cx="71.3" cy="91.0" r="6.2" />
+                  <circle cx="60" cy="60" r="17" />
+                  <circle cx="60" cy="60" r="4" />
+                  <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+                </svg></div>
+              <div class="vk-dots"></div>
+              <div class="vk-stamp">1980</div>
+              <div class="vk-cord"><svg viewBox="0 0 190 62" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M6 32 C4 8 22 8 20 32 C18 54 2 54 4 34 M26 32 C24 8 42 8 40 32 C38 54 22 54 24 34 M46 32 C44 8 62 8 60 32 C58 54 42 54 44 34 M66 32 C64 8 82 8 80 32 C78 54 62 54 64 34 M86 32 C84 8 102 8 100 32 C98 54 82 54 84 34 M106 32 C104 8 122 8 120 32 C118 54 102 54 104 34 M126 32 C124 8 142 8 140 32 C138 54 122 54 124 34 M146 32 C144 8 162 8 160 32 C158 54 142 54 144 34 M166 32 C164 8 182 8 180 32 C178 54 162 54 164 34" />
+                </svg></div>
+            </div>
+          </figure>
+        </div>
 
-      <dl class="meta-grid">
-        <div class="meta-card"><dt>工具</dt><dd>Figma、After Effects、Illustrator</dd></div>
-      </dl>
-
+        <div class="pair pair-ai-row">
+          <div class="ai-duo">
+            <div class="phone-object">
+              <div class="photo-wrap"><img data-no-zoom src="../assets/hk-phone/Design02-Chatbot.png"
+                  alt="時空對話 AI chat"></div>
+            </div><img class="ai-button" data-no-zoom src="../assets/hk-phone/AIChatbot.png"
+              alt="木箱電話感覺的 AI Chat Button">
+          </div>
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">由於公司推動AI產品，因為此項目在購買書本後亦加入了「時空對話」的AI chat 功能，Ai Chat
+            Button亦用了木箱電話感覺的設計。</p>
+        </div>
+      </section>
       <section class="section-block">
-      <div class="pair pair-interview-row">
-        <figure class="piece piece-interview"><div class="interview-deco-l" aria-hidden="true"><div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4"/><circle cx="29.0" cy="71.3" r="6.2"/><circle cx="27.5" cy="54.3" r="6.2"/><circle cx="34.7" cy="38.8" r="6.2"/><circle cx="48.7" cy="29.0" r="6.2"/><circle cx="65.7" cy="27.5" r="6.2"/><circle cx="81.2" cy="34.7" r="6.2"/><circle cx="91.0" cy="48.7" r="6.2"/><circle cx="92.5" cy="65.7" r="6.2"/><circle cx="85.3" cy="81.2" r="6.2"/><circle cx="71.3" cy="91.0" r="6.2"/><circle cx="60" cy="60" r="17"/><circle cx="60" cy="60" r="4"/><path d="M99 84c4 3 5 8 2 12" stroke-width="3.2"/></svg></div><span class="vk-year">1900</span></div><div class="stack"><div class="mount polaroid"><span class="tape tape-tl" aria-hidden="true"></span><span class="tape tape-tr" aria-hidden="true"></span><div class="photo-wrap"><img src="../assets/hk-phone/author-interview.jpeg" alt="外出訪問作者"></div><span class="cap" aria-hidden="true">1900 — 1980</span></div></div><div class="interview-deco-r" aria-hidden="true"><div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="10" width="52" height="96" rx="8"/><circle cx="60" cy="40" r="13"/><circle cx="60" cy="40" r="4"/><path d="M46 66h28M46 76h28M46 86h28"/><path d="M22 22v62c0 8 6 12 12 10"/><path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6"/><path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6"/><path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2"/></svg></div><span class="vk-year">1980</span></div></figure>
-        <p class="mt-5 max-w-3xl text-lg leading-relaxed">除了推廣專頁，我亦有份外出訪問作者，拍攝及剪輯電子書中的影片，有興趣可以看看 <button type="button" class="empty-link">觀看影片</button></p>
-      </div>
-    </section>
+        <div class="pair pair-interview-row">
+          <figure class="piece piece-interview">
+            <div class="interview-deco-l" aria-hidden="true">
+              <div class="vk-dial"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="60" cy="60" r="54" />
+                  <circle cx="60" cy="60" r="46" stroke-dasharray="1.5 4" />
+                  <circle cx="29.0" cy="71.3" r="6.2" />
+                  <circle cx="27.5" cy="54.3" r="6.2" />
+                  <circle cx="34.7" cy="38.8" r="6.2" />
+                  <circle cx="48.7" cy="29.0" r="6.2" />
+                  <circle cx="65.7" cy="27.5" r="6.2" />
+                  <circle cx="81.2" cy="34.7" r="6.2" />
+                  <circle cx="91.0" cy="48.7" r="6.2" />
+                  <circle cx="92.5" cy="65.7" r="6.2" />
+                  <circle cx="85.3" cy="81.2" r="6.2" />
+                  <circle cx="71.3" cy="91.0" r="6.2" />
+                  <circle cx="60" cy="60" r="17" />
+                  <circle cx="60" cy="60" r="4" />
+                  <path d="M99 84c4 3 5 8 2 12" stroke-width="3.2" />
+                </svg></div><span class="vk-year">1900</span>
+            </div>
+            <div class="stack">
+              <div class="mount polaroid"><span class="tape tape-tl" aria-hidden="true"></span><span
+                  class="tape tape-tr" aria-hidden="true"></span>
+                <div class="photo-wrap"><img data-no-zoom src="../assets/hk-phone/author-interview.jpeg" alt="外出訪問作者">
+                </div><span class="cap" aria-hidden="true">（左面）作者 羅肇忠</span>
+              </div>
+            </div>
+            <div class="interview-deco-r" aria-hidden="true">
+              <div class="vk-wall"><svg viewBox="0 0 120 170" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="34" y="10" width="52" height="96" rx="8" />
+                  <circle cx="60" cy="40" r="13" />
+                  <circle cx="60" cy="40" r="4" />
+                  <path d="M46 66h28M46 76h28M46 86h28" />
+                  <path d="M22 22v62c0 8 6 12 12 10" />
+                  <path d="M18 18c-6 0-8 6-6 12l4 10c2 4 8 4 10 0l2-6" />
+                  <path d="M18 92c-6 2-8 8-4 12l8 6c4 2 8 0 9-4l1-6" />
+                  <path d="M60 106c0 18 18 16 18 30s-20 14-20 2 14-8 14 2" />
+                </svg></div><span class="vk-year">1980</span>
+            </div>
+          </figure>
+          <p class="mt-5 max-w-3xl text-lg leading-relaxed">除了推廣專頁，我亦有份外出訪問作者，拍攝及剪輯電子書中的影片，有興趣可以看看 <a class="empty-link"
+              href="../work.html?filter=video&amp;sort=book">觀看影片</a></p>
+        </div>
+      </section>
 
-      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/fatti-shop.html" aria-label="前往下一個專案 Fatti Shop">
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card"
+        href="../work/web-development.html" aria-label="前往下一個專案 翻譯學習平台">
         <span class="text-sm font-bold text-[var(--sun)]">前往下一個專案</span>
-        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Fatti Shop <span aria-hidden="true">→</span></span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">翻譯學習平台 <span
+            aria-hidden="true">→</span></span>
       </a>
     </div>
 
@@ -344,4 +1788,5 @@
   <div id="site-footer"></div>
   <script src="../js/site.js"></script>
 </body>
+
 </html>

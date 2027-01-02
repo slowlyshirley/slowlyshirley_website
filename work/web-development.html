@@ -1,26 +1,1370 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f2e7cd">
-  <title>Web Development — Slowly Shirley</title>
+  <title>Translation Learning Platform — Slowly Shirley</title>
   <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .case-kicker {
+      margin-top: 0;
+    }
+
+    .section-block {
+      margin-top: 3.5rem;
+    }
+
+    .section-block>h2 {
+      margin: 0;
+    }
+
+    .pair {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      align-items: center;
+    }
+
+    .pair+.pair {
+      margin-top: 2rem;
+    }
+
+    .pair-copy h2 {
+      margin: 0;
+    }
+
+    .pair-copy h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .pair-copy p {
+      margin: 16px 0 0;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .pair-copy .api-note {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--dim);
+    }
+
+    .figure {
+      margin: 0;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .play-btn {
+      aspect-ratio: 16 / 9;
+    }
+
+    .media-card iframe,
+    .play-btn iframe {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure figcaption {
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--dim);
+      line-height: 1.45;
+    }
+
+    .media-card {
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 18px 36px -26px rgba(96, 72, 40, 0.55);
+    }
+
+    .stage-poster {
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .stage-poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 16, 12, 0.15), rgba(20, 16, 12, 0.55));
+      pointer-events: none;
+    }
+
+    .stage-poster>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .media-card .card-body {
+      padding: 0.85rem 1rem 1rem;
+    }
+
+    .media-card .card-body h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .media-card .card-body p {
+      margin: 0.25rem 0 0;
+      font-size: 0.82rem;
+      color: var(--dim);
+    }
+
+    .stage-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 760px) {
+      .stage-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .video-link-row {
+      margin-top: 1rem;
+    }
+
+    .challenge-list {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .challenge-list li {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 1.25rem;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .challenge-list b {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .challenge-list p {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.15rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+      box-shadow: 0 8px 18px -12px rgba(96, 52, 16, 0.7);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .yt-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      color: #fff;
+    }
+
+    .yt-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .item-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .item-title>b,
+    .challenge-head>b {
+      flex: none;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 999px;
+      background: #c46a32;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+    }
+
+    .challenge-list {
+      gap: 1.25rem;
+    }
+
+    .challenge-list li {
+      padding: 1.2rem 1.25rem 1.25rem;
+    }
+
+    .challenge-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .challenge-list .challenge-head b {
+      margin: 0;
+    }
+
+    .ds-grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .ds-col {
+      border-radius: 1rem;
+      padding: 0.85rem 1rem 0.95rem;
+    }
+
+    .ds-col p {
+      margin: 0.4rem 0 0;
+      line-height: 1.7;
+    }
+
+    .ds-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .ds-problem {
+      background: #f6efe0;
+      border: 1px dashed #cdb992;
+    }
+
+    .ds-problem .ds-label {
+      background: #e9dcc0;
+      color: #5a4a36;
+    }
+
+    .ds-solution {
+      background: var(--sage-soft);
+      border: 1px solid #c9d3a8;
+    }
+
+    .ds-solution .ds-label {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .ds-arrow {
+      display: none;
+    }
+
+    @media (min-width: 760px) {
+      .ds-grid {
+        grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+
+      .ds-arrow {
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+    }
+
+    .next-card {
+      margin-top: 3.5rem;
+      border-radius: 1.75rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 1.5rem;
+      display: block;
+      text-decoration: none;
+    }
+
+    .next-card,
+    .next-card .font-display {
+      color: #fff;
+    }
+
+    .next-card:hover {
+      filter: brightness(1.03);
+    }
+
+    @media (max-width: 899px) {
+
+      .pair.media-left .pair-copy,
+      .pair.text-left .pair-copy {
+        order: -1;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .pair {
+        gap: 2rem;
+      }
+
+      .pair.text-left {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+      }
+
+      .pair.media-left {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+      }
+    }
+  </style>
 </head>
+
 <body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
   <div id="site-header"></div>
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+
     <div class="lang-panel" data-lang-panel="en">
-<a class="font-semibold text-[var(--accent)] text-link" href="../index.html#work">← Back to all work</a><p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Web Development · Frontend · Full-stack · AI-assisted Building</p><h1 class="font-display mt-2 text-4xl leading-tight font-bold sm:text-5xl">Web Development</h1><p class="font-display mt-3 text-xl font-bold text-[var(--dim)] sm:text-2xl">I don't just design interfaces — I build them too 💻</p><div class="mt-6 flex flex-wrap gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">HTML</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">CSS</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">JavaScript</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Node.js</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Express</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">MongoDB</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">API</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">AI-assisted</span></div><p class="mt-8 max-w-3xl text-lg leading-relaxed">I'm a UX/UI designer who also develops, so my designs turn into working web products. Full-stack e-commerce with an admin CMS, AI-powered learning apps connecting translation, speech and book APIs — that's my range. I use AI tools like Codex and Cursor to build faster, while the design decisions (flows, states, edge cases) stay in human hands. Mine. 🙋‍♀️</p><h2 class="font-display mt-14 text-3xl font-bold">What I build 🛠️</h2><div class="mt-8 grid gap-6 sm:grid-cols-2"><a class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 text-left shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)] case-link" href="../work/fatti-shop.html" aria-label="Full-stack Web Apps — Come and see"><h3 class="font-display text-xl font-bold">Full-stack Web Apps<span aria-hidden="true" class="text-[var(--accent)]"> →</span></h3><p class="mt-2 leading-relaxed text-[var(--dim)]">Node.js, Express and MongoDB backends with REST APIs, product CRUD and admin CMS (Fatti Shop).</p></a><a class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 text-left shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)] case-link" href="../work/translation-app.html" aria-label="AI-powered Products ✨ — Come and see"><h3 class="font-display text-xl font-bold">AI-powered Products ✨<span aria-hidden="true" class="text-[var(--accent)]"> →</span></h3><p class="mt-2 leading-relaxed text-[var(--dim)]">Translation, text-to-speech and book APIs combined into one learning loop (Translation App).</p></a><article class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)]"><h3 class="font-display text-xl font-bold">Responsive Interfaces 📱💻</h3><p class="mt-2 leading-relaxed text-[var(--dim)]">HTML, CSS and JavaScript layouts that work from mobile to desktop.</p></article><article class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)]"><h3 class="font-display text-xl font-bold">0-code / AI-assisted Workflow 🚀</h3><p class="mt-2 leading-relaxed text-[var(--dim)]">Figma designs connected to AI coding tools, so side projects go from idea to prototype to shipped, quickly.</p></article><a class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 text-left shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)] case-link" href="../work/edupartner.html" aria-label="EduPartner — School Partnership Website — Come and see"><h3 class="font-display text-xl font-bold">EduPartner — School Partnership Website<span aria-hidden="true" class="text-[var(--accent)]"> →</span></h3><p class="mt-2 leading-relaxed text-[var(--dim)]">A clear, friendly website for a one-stop school partner.</p></a><article class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)]"><h3 class="font-display text-xl font-bold">English Learning &amp; Calorie Tools 🍚</h3><p class="mt-2 leading-relaxed text-[var(--dim)]">Small self-serve web tools born from daily needs — news-based vocabulary learning, and photo-based calorie logging. If I need it, I build it.</p></article></div><h2 class="font-display mt-14 text-3xl font-bold">How I build 👉</h2><ol class="mt-8 flex flex-wrap items-stretch gap-2"><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">01</span><span class="font-display font-bold">Design in Figma</span></span><span aria-hidden="true" class="font-bold text-[var(--dim)]">→</span></li><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">02</span><span class="font-display font-bold">Build the Interface</span></span><span aria-hidden="true" class="font-bold text-[var(--dim)]">→</span></li><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">03</span><span class="font-display font-bold">Connect APIs &amp; Data</span></span><span aria-hidden="true" class="font-bold text-[var(--dim)]">→</span></li><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">04</span><span class="font-display font-bold">Test &amp; Iterate</span></span></li></ol><h2 class="font-display mt-14 text-3xl font-bold">Watch the video 🎬</h2><div class="mt-8 grid gap-6 sm:grid-cols-2"><article class="overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] shadow-[0_18px_36px_-26px_rgba(96,72,40,0.55)]"><button data-video="NNAQVqn6Uf4" type="button" class="play-btn relative flex aspect-video w-full flex-col items-center justify-center gap-3 bg-[var(--ink)] text-[var(--ink-text)]" aria-label="Play video: 0-code 開發 ★ Codex + Figma MCP ★ 免費 API 推介"><span aria-hidden="true" class="play-icon flex h-16 w-16 items-center justify-center rounded-full bg-[var(--sun)] text-2xl text-[#33241a]">▶</span><span class="px-6 text-center text-sm font-semibold opacity-85">Watch the video 🎬 · 3:15</span></button><div class="p-5"><h3 class="font-display text-lg leading-snug font-bold">0-code 開發 ★ Codex + Figma MCP ★ 免費 API 推介</h3><p class="mt-1 text-sm text-[var(--dim)]">3:15 · How I connect Figma with AI coding tools and free APIs, so I don't have to hand-write everything.</p></div></article></div><blockquote class="font-display mt-14 border-l-4 border-[var(--sun)] pl-5 text-xl leading-relaxed font-semibold italic sm:text-2xl">Building what I design changed how I design. Interface states, database rules and admin workflows have to be planned together — a screen is never just a screen. 💭</blockquote>
+      <p class="case-kicker mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Web Development · Full-Stack · AI-assisted Development
+      </p>
+      <h1 class="font-display mt-2 text-4xl leading-tight font-bold sm:text-5xl">Translation Learning Platform</h1>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">HTML</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">CSS</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">JavaScript</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Node.js</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Express</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">MongoDB</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">API</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">AI-assisted</span>
+      </div>
+      <p class="mt-8 max-w-3xl text-lg leading-relaxed">
+        This is a web application (Web-App) I developed on my own. Through fun games covering reading, writing and listening, it lets users learn a new language “painlessly”, almost without noticing. From the interface (UI) to development, it is mainly divided into three stages: stage 1 is full-passage translation, word translation and saving; stage 2 is game development; stage 3 brings in other open-source book platforms, so users can find classic books to learn from directly in the application.
+      </p>
+      <h2 class="font-display mt-10 text-2xl font-bold">Watch the UI design and development</h2>
+      <div class="stage-grid">
+        <article class="media-card">
+          <button data-video="NNAQVqn6Uf4" type="button"
+            class="play-btn stage-poster relative flex aspect-video w-full flex-col items-center justify-center gap-3"
+            style="background-image:url('../assets/images/translation-learn/stage1-maxres.jpg')" aria-label="Play the stage 1 video">
+            <span aria-hidden="true"
+              class="play-icon flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sun)] text-xl text-[#33241a]">▶</span>
+            <!-- <span class="px-4 text-center text-sm font-semibold">第一階段</span> -->
+          </button>
+          <div class="card-body">
+            <h3>Stage 1: Full-passage translation, word translation and saving</h3>
+            <p><a class="yt-btn" href="https://youtu.be/NNAQVqn6Uf4?si=ZMAhJttG2DY0UOqX" target="_blank"
+                rel="noreferrer">Go to YouTube ↗</a></p>
+          </div>
+        </article>
+        <article class="media-card">
+          <button data-video="FjGrfwFj_lY" type="button"
+            class="play-btn stage-poster relative flex aspect-video w-full flex-col items-center justify-center gap-3"
+            style="background-image:url('../assets/images/translation-learn/stage2-maxres.jpg')" aria-label="Play the stage 2 video">
+            <span aria-hidden="true"
+              class="play-icon flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sun)] text-xl text-[#33241a]">▶</span>
+            <!-- <span class="px-4 text-center text-sm font-semibold">第二階段</span> -->
+          </button>
+          <div class="card-body">
+            <h3>Stage 2: Game development</h3>
+            <p><a class="yt-btn" href="https://youtu.be/FjGrfwFj_lY?si=RofjspfF7RcGjVMk" target="_blank"
+                rel="noreferrer">Go to YouTube ↗</a></p>
+          </div>
+        </article>
+        <article class="media-card">
+          <button data-video="xp3OpErJQi4" type="button"
+            class="play-btn stage-poster relative flex aspect-video w-full flex-col items-center justify-center gap-3"
+            style="background-image:url('../assets/images/translation-learn/stage3-maxres.jpg')" aria-label="Play the stage 3 video">
+            <span aria-hidden="true"
+              class="play-icon flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sun)] text-xl text-[#33241a]">▶</span>
+            <!-- <span class="px-4 text-center text-sm font-semibold">第三階段</span> -->
+          </button>
+          <div class="card-body">
+            <h3>Stage 3: Open-source books</h3>
+            <p><a class="yt-btn" href="https://youtu.be/xp3OpErJQi4" target="_blank" rel="noreferrer">Go to YouTube ↗</a>
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <section class="section-block">
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">Why did I build this Web-App?</h2>
+            <p>
+              I believe many people feel the same: they really want to learn another language, or to learn it at a more advanced level, but often give up halfway. Even though many learning apps let us study anytime, we still have to “rote-memorise” new knowledge, and these apps often preset the scope and schedule of learning. It may feel a little interesting at first, but as the words gradually get harder, or the vocabulary is rarely used in daily life, the motivation to learn fades. So I wanted to create an app that does not require “rote memorisation”: just play a little every day and the words stay in your mind. At the same time, it lets users start learning from articles or books they are interested in in their own lives, which increases their motivation to keep learning.
+            </p>
+          </div>
+          <video src="../assets/translateapp/question.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video>
+         
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/intro.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">Design direction</h2>
+            <p>I chose a playful, colourful design direction, so users are more interested in using it and learning for a long time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">Translation page</h2>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>1</b><span>Full-passage side-by-side translation</span></h3>
+            <p>Users can copy and paste a short passage they are interested in from the web and get a full-passage side-by-side translation. Compared with single-word translation, full-passage translation helps users understand the meaning of the passage better, and they can also see that the same word may be translated slightly differently in different places, so they learn by drawing analogies.
+            </p>
+            <p class="api-note">Translation API: Google Translate</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/translate.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/marker.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>2</b><span>Tools: Marker and Pen</span></h3>
+            <p>
+              I added several tools to the translation page to make learning easier. Marker: records where the user last read, so the next time they come in they can jump straight to the marked position and continue learning. Pen: after the user highlights a word with the pen, a pop-up shows the word’s meaning and pronunciation; users can also save the word to their word bank for later review.
+            </p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>3</b><span>Original and translation read-aloud</span></h3>
+            <p>Besides single-word pronunciation, I also provide read-aloud for the original text and the translation. The text-to-speech (TTS) uses the Azure Speech API, and the playback speed can be adjusted so users can listen at a speed that suits them.</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/speed.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/fontsize.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>4</b><span>Font size</span></h3>
+            <p>Users can set a comfortable font size themselves, so they are less likely to get tired during long study sessions.</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>5</b><span>Save function</span></h3>
+            <p>Users can set their own article title and save the whole article or book, or save only the words.</p>
+          </div>
+          <figure class="figure">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/save.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">Review page</h2>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/review.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>1</b><span>Word and article list with progress</span></h3>
+            <p>Users can see their saved words and articles in the list. Each word has a progress indicator, so users know how familiar they are with that word; each correct answer increases the progress by 10%.</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>2</b><span>Random game mode</span></h3>
+            <p>Users can press “Start Game” on the left of the screen to play my preset games in random mode, strengthening their memory of the words in the list. Each session has 10 rounds by default. Each round shows a random game, and the word is also picked at random from the list; words with lower progress are more likely to appear, while words that have already reached 100% are relatively less likely.</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/review_game.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure">
+            <img class="work-zoomable" src="../assets/images/translation-learn/review-list.jpg"
+              alt="Review list, with a Learn button on each word" width="1024" height="641" loading="lazy">
+          </figure>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>3</b><span>Learn button</span></h3>
+            <p>Each word has a “Learn” button, so users can use my preset games to focus on the words they often forget.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">Open-source books</h2>
+            <p>For English books, I used Google Books, Open Library, Gutendex and Project Gutenberg; for Chinese books, I used Wenshuoge (文碩閣), Open Library, ctext.org, Zhuishu (追書神器) and a GitHub Chinese book library. Wenshuoge also includes classical Chinese resources.</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/chinbook.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="pair media-left">
+          <figure class="figure">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/gamehub.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          </figure>
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">Game park</h2>
+            <p>I designed the game page as an amusement park with 6 games in total, where each ride represents one game. I first used ChatGPT to generate the image for the game page, then used Canvus’s Magic Layer Tool to separate the rides;</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>1</b><span>Word Match Master</span></h3>
+            <p>This is a spelling game that strengthens users’ writing skills. When a level is completed, the word’s audio (TTS) is also played, reinforcing memory through listening.</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/wordmatchmaster.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure">
+          <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/wordchallengepark.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          </figure>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>2</b><span>Word Challenge Park</span></h3>
+            <p>This is a fill-in-the-blank game that strengthens users’ understanding of words through play.</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>3</b><span>Guess the Word</span></h3>
+            <p>This is a matching game in which users choose the correct word pairs.</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/guesstheword.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/listenandpick.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>4</b><span>Listen &amp; Pick</span></h3>
+            <p>The system plays a random audio clip (TTS) and users choose the correct answer, which strengthens listening skills; users can also choose different playback speeds.</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>5</b><span>Drag &amp; Drop Match</span></h3>
+            <p>Users drag randomly selected words to match them with the translations on the right.</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/draganddrop.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/sentance builder.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>6</b><span>Sentence Builder</span></h3>
+            <p>This is a sentence-reordering game in which users put the words in the bubbles into the correct order, so they understand where each word goes in a sentence and how it is used.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">Challenges</h2>
+        <ul class="challenge-list">
+          <li>
+            <h3 class="challenge-head"><b>1</b><span>Aligning the original text and the translation</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>For translation, I tried to align the original text with the translation, but it was very difficult.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>Later I switched to showing words directly in a pop-up, instead of aligning them on the translation page.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>2</b><span>Ride positions</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>On the game page, the AI had difficulty placing the rides exactly where I wanted them.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>In the end, I tested the positions in the developer tools (DevTools) and then made the adjustments.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>3</b><span>Sentences generated by the API</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>In the fill-in-the-blank and sentence-reordering games, the sentences generated by the API were not ideal.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>Besides using the API to find sentences with related words, I also added a fallback: when the API has no sentence for the related word, the original sentence is used.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>4</b><span>Limited API usage</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>As this is a project I developed myself, I can only use limited API resources, so the monthly API quota may run out.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>When the API quota runs out, the games turn grey and cannot be clicked, and the next date the API is available is shown.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/revamp%20website.html" aria-label="Go to the next project Subject Website Design Template">
+        <span class="text-sm font-bold text-[var(--sun)]">Go to the next project</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Subject Website Design Template <span aria-hidden="true">→</span></span>
+      </a>
     </div>
-    <div class="lang-panel" data-lang-panel="zh" hidden>
-<a class="font-semibold text-[var(--accent)] text-link" href="../index.html#work">← 返去睇全部作品</a><p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">網頁開發 · Frontend · Full-stack · AI 輔助開發</p><h1 class="font-display mt-2 text-4xl leading-tight font-bold sm:text-5xl">Web Development 網頁開發</h1><p class="font-display mt-3 text-xl font-bold text-[var(--dim)] sm:text-2xl">我唔止設計介面，我仲親手整埋出嚟 💻</p><div class="mt-6 flex flex-wrap gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">HTML</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">CSS</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">JavaScript</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Node.js</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Express</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">MongoDB</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">API</span><span class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">AI-assisted</span></div><p class="mt-8 max-w-3xl text-lg leading-relaxed">我係識開發嘅 UX/UI designer，所以我嘅設計會變成真係用到嘅 web product。Full-stack 電商加管理員 CMS、駁住翻譯、語音、書籍 API 嘅 AI 學習 app — 都係我嘅範圍。我用 Codex、Cursor 呢啲 AI 工具加快開發，但設計決定（flow、state、edge case）就留返畀人判斷。即係我。🙋‍♀️</p><h2 class="font-display mt-14 text-3xl font-bold">我整啲咩 🛠️</h2><div class="mt-8 grid gap-6 sm:grid-cols-2"><a class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 text-left shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)] case-link" href="../work/fatti-shop.html" aria-label="Full-stack Web App — 入嚟睇吓"><h3 class="font-display text-xl font-bold">Full-stack Web App<span aria-hidden="true" class="text-[var(--accent)]"> →</span></h3><p class="mt-2 leading-relaxed text-[var(--dim)]">Node.js、Express、MongoDB 後端，配 REST API、產品 CRUD 同管理員 CMS（Fatti Shop）。</p></a><a class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 text-left shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)] case-link" href="../work/translation-app.html" aria-label="AI 產品 ✨ — 入嚟睇吓"><h3 class="font-display text-xl font-bold">AI 產品 ✨<span aria-hidden="true" class="text-[var(--accent)]"> →</span></h3><p class="mt-2 leading-relaxed text-[var(--dim)]">翻譯、text-to-speech、書籍 API 結合成一個學習 loop（Translation App）。</p></a><article class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)]"><h3 class="font-display text-xl font-bold">Responsive 介面 📱💻</h3><p class="mt-2 leading-relaxed text-[var(--dim)]">HTML、CSS、JavaScript 版面，手機到桌面都得。</p></article><article class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)]"><h3 class="font-display text-xl font-bold">0-code／AI 輔助 Workflow 🚀</h3><p class="mt-2 leading-relaxed text-[var(--dim)]">將 Figma 設計駁去 AI coding 工具，side project 由想法到 prototype 到出街，快好多。</p></article><a class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 text-left shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)] case-link" href="../work/edupartner.html" aria-label="EduPartner 學伴教育 — 學校合作夥伴網站 — 入嚟睇吓"><h3 class="font-display text-xl font-bold">EduPartner 學伴教育 — 學校合作夥伴網站<span aria-hidden="true" class="text-[var(--accent)]"> →</span></h3><p class="mt-2 leading-relaxed text-[var(--dim)]">幫一站式學校夥伴整嘅網站，清晰又友善。</p></a><article class="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_14px_30px_-22px_rgba(96,72,40,0.45)]"><h3 class="font-display text-xl font-bold">英文學習同卡路里工具 🍚</h3><p class="mt-2 leading-relaxed text-[var(--dim)]">由日常需要出發嘅小型自助工具 — 新聞生字學習、影相記卡路里。我需要，我就整。</p></article></div><h2 class="font-display mt-14 text-3xl font-bold">我點整 👉</h2><ol class="mt-8 flex flex-wrap items-stretch gap-2"><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">01</span><span class="font-display font-bold">喺 Figma 設計</span></span><span aria-hidden="true" class="font-bold text-[var(--dim)]">→</span></li><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">02</span><span class="font-display font-bold">整介面</span></span><span aria-hidden="true" class="font-bold text-[var(--dim)]">→</span></li><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">03</span><span class="font-display font-bold">駁 API 同資料</span></span><span aria-hidden="true" class="font-bold text-[var(--dim)]">→</span></li><li class="flex items-center gap-2"><span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3"><span class="font-display mr-2 text-sm font-bold text-[var(--accent)]">04</span><span class="font-display font-bold">測試再改</span></span></li></ol><h2 class="font-display mt-14 text-3xl font-bold">睇片 🎬</h2><div class="mt-8 grid gap-6 sm:grid-cols-2"><article class="overflow-hidden rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] shadow-[0_18px_36px_-26px_rgba(96,72,40,0.55)]"><button data-video="NNAQVqn6Uf4" type="button" class="play-btn relative flex aspect-video w-full flex-col items-center justify-center gap-3 bg-[var(--ink)] text-[var(--ink-text)]" aria-label="播放影片: 0code 開發 ★ Codex + Figma MPC ★ 免費 API 推介，唔洗再四圍試！"><span aria-hidden="true" class="play-icon flex h-16 w-16 items-center justify-center rounded-full bg-[var(--sun)] text-2xl text-[#33241a]">▶</span><span class="px-6 text-center text-sm font-semibold opacity-85">睇片 🎬 · 3:15</span></button><div class="p-5"><h3 class="font-display text-lg leading-snug font-bold">0code 開發 ★ Codex + Figma MPC ★ 免費 API 推介，唔洗再四圍試！</h3><p class="mt-1 text-sm text-[var(--dim)]">3:15 · 我點將 Figma 駁去 AI coding 工具同免費 API，唔使全部自己手寫。</p></div></article></div><blockquote class="font-display mt-14 border-l-4 border-[var(--sun)] pl-5 text-xl leading-relaxed font-semibold italic sm:text-2xl">親手整自己設計嘅嘢，改變咗我設計嘅方法。介面狀態、資料庫規則、管理流程要一齊諗 — 一個畫面，從來唔只係一個畫面。💭</blockquote>
+<div class="lang-panel" data-lang-panel="zh" hidden>
+      <p class="case-kicker mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">網頁開發・Full-Stack・AI 輔助開發
+      </p>
+      <h1 class="font-display mt-2 text-4xl leading-tight font-bold sm:text-5xl">翻譯學習平台</h1>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">HTML</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">CSS</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">JavaScript</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Node.js</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">Express</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">MongoDB</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">API</span>
+        <span
+          class="rounded-full border border-[var(--border)] bg-[var(--sage-soft)] px-3 py-1 text-sm font-bold text-[var(--text)]">AI-assisted</span>
+      </div>
+      <p class="mt-8 max-w-3xl text-lg leading-relaxed">
+        這是我自主研發的網頁應用程式（Web-App）。透過讀、寫、聽三方面的有趣遊戲，以潛移默化的方法，讓用戶能夠「無痛」學習新語言。由介面（UI）到開發主要分為三個階段：第一階段是全篇翻譯、單字翻譯及存儲；第二階段是遊戲開發；第三階段則引入其他開源圖書平台，讓用戶能直接在應用程式中找尋經典圖書進行學習。
+      </p>
+      <h2 class="font-display mt-10 text-2xl font-bold">觀看UI製作及開發</h2>
+      <div class="stage-grid">
+        <article class="media-card">
+          <button data-video="NNAQVqn6Uf4" type="button"
+            class="play-btn stage-poster relative flex aspect-video w-full flex-col items-center justify-center gap-3"
+            style="background-image:url('../assets/images/translation-learn/stage1-maxres.jpg')" aria-label="播放第一階段影片">
+            <span aria-hidden="true"
+              class="play-icon flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sun)] text-xl text-[#33241a]">▶</span>
+            <!-- <span class="px-4 text-center text-sm font-semibold">第一階段</span> -->
+          </button>
+          <div class="card-body">
+            <h3>第一階段：全篇翻譯、單字翻譯及存儲</h3>
+            <p><a class="yt-btn" href="https://youtu.be/NNAQVqn6Uf4?si=ZMAhJttG2DY0UOqX" target="_blank"
+                rel="noreferrer">前往 YouTube ↗</a></p>
+          </div>
+        </article>
+        <article class="media-card">
+          <button data-video="FjGrfwFj_lY" type="button"
+            class="play-btn stage-poster relative flex aspect-video w-full flex-col items-center justify-center gap-3"
+            style="background-image:url('../assets/images/translation-learn/stage2-maxres.jpg')" aria-label="播放第二階段影片">
+            <span aria-hidden="true"
+              class="play-icon flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sun)] text-xl text-[#33241a]">▶</span>
+            <!-- <span class="px-4 text-center text-sm font-semibold">第二階段</span> -->
+          </button>
+          <div class="card-body">
+            <h3>第二階段：遊戲開發</h3>
+            <p><a class="yt-btn" href="https://youtu.be/FjGrfwFj_lY?si=RofjspfF7RcGjVMk" target="_blank"
+                rel="noreferrer">前往 YouTube ↗</a></p>
+          </div>
+        </article>
+        <article class="media-card">
+          <button data-video="xp3OpErJQi4" type="button"
+            class="play-btn stage-poster relative flex aspect-video w-full flex-col items-center justify-center gap-3"
+            style="background-image:url('../assets/images/translation-learn/stage3-maxres.jpg')" aria-label="播放第三階段影片">
+            <span aria-hidden="true"
+              class="play-icon flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sun)] text-xl text-[#33241a]">▶</span>
+            <!-- <span class="px-4 text-center text-sm font-semibold">第三階段</span> -->
+          </button>
+          <div class="card-body">
+            <h3>第三階段：開源圖書</h3>
+            <p><a class="yt-btn" href="https://youtu.be/xp3OpErJQi4" target="_blank" rel="noreferrer">前往 YouTube ↗</a>
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <section class="section-block">
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">為什麼製作這個Web-App？</h2>
+            <p>
+              我相信很多人都有同感：很想學習另一種語言，或想進階學習，但往往學到一半就放棄了。縱然很多學習應用程式（App）讓我們可以隨時學習，我們仍然要用「死記硬背」的方法記住新知識；而且這些應用程式很多時已預設了學習範圍和日程。開始時可能有點興趣，但當字詞慢慢變深，或詞彙在日常生活中不常用時，便會失去學習的動力。所以我想創造一個不用「死記硬背」的應用程式，只要每天來玩一玩，就能把字記在腦海裡；同時讓用戶從自己生活中感興趣的文章或書本開始學習，提高持續學習的動力。
+            </p>
+          </div>
+          <video src="../assets/translateapp/question.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video>
+         
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/intro.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">設計方向</h2>
+            <p>我選用玩味性強、色彩豐富的設計方向，讓用戶更有興趣長時間使用和學習。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">翻譯內頁</h2>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>1</b><span>全篇對照翻譯</span></h3>
+            <p>用戶可以直接從網上複製及貼上（Copy and Paste）感興趣的短文，進行全篇對照翻譯。比起單字翻譯，全篇翻譯更能讓用戶理解文章的意思，亦能看到同一個字在不同位置的翻譯可能略有不同，從而舉一反三地學習。
+            </p>
+            <p class="api-note">翻譯 API：Google Translate</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/translate.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/marker.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>2</b><span>工具：標記（Marker）與畫筆（Pen）</span></h3>
+            <p>
+              我在翻譯頁加入了幾個方便學習的工具。標記（Marker）：記錄用戶上次閱讀的位置，下次進入時可直接跳到標記位置繼續學習。畫筆（Pen）：用戶用畫筆標示（Highlight）字詞後，會彈出視窗（Pop-up）顯示字詞的解釋和讀音；用戶亦可把字詞儲存到字庫，方便日後重溫。
+            </p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>3</b><span>原文朗讀及翻譯朗讀</span></h3>
+            <p>除了單字讀音，我還提供原文朗讀及翻譯朗讀。語音朗讀（TTS）使用 Azure Speech API，可以調整播放速度，讓用戶選擇適合自己的語速聆聽。</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/speed.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/fontsize.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>4</b><span>字體大小</span></h3>
+            <p>用戶可以自行設定舒適的字體大小，長時間學習也不易疲累。</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>5</b><span>存檔功能</span></h3>
+            <p>用戶可以自行設定文章標題，儲存整篇文章或書本，或只儲存字詞。</p>
+          </div>
+          <figure class="figure">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/save.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">重溫頁面</h2>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/review.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>1</b><span>單字及文章列表與進度</span></h3>
+            <p>用戶可在列表中看到已儲存的單字及文章。每個單字都有進度顯示，讓用戶了解自己對這個字的熟悉程度；每答對一次，進度便增加 10%。</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>2</b><span>隨機遊戲模式</span></h3>
+            <p>用戶可按畫面左方的「Start Game」，以隨機模式玩我預設的遊戲，加強對列表中單字的記憶。每次預設玩 10 局，每局隨機出現一個遊戲，單字亦從列表中隨機挑選；進度愈低的單字出現的機會愈高，已達 100%
+              的單字則相對較低。</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/review_game.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure">
+            <img class="work-zoomable" src="../assets/images/translation-learn/review-list.jpg"
+              alt="重溫列表，每個單字有 Learn 按鈕" width="1024" height="641" loading="lazy">
+          </figure>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>3</b><span>Learn 按鈕</span></h3>
+            <p>每個單字都設有「Learn」按鈕，讓用戶透過我預設的遊戲，集中學習常常忘記的字詞。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">開源圖書</h2>
+            <p>英文書本方面，我使用了 Google Books、Open Library、Gutendex 及 Project
+                Gutenberg；中文書本則使用了文碩閣（Wenshuoge）、Open Library、ctext.org、追書神器（Zhuishu）及 GitHub 中文書庫。其中，文碩閣更包括文言文的資源。</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/chinbook.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="pair media-left">
+          <figure class="figure">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/gamehub.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          </figure>
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">遊戲樂園</h2>
+            <p>我把遊戲頁設計成一個遊樂場，共有 6 個遊戲，每個機動遊戲代表一個遊戲。我先用 ChatGPT 生成遊戲頁的圖片，再用 Canvus 的 Magic Layer Tool 把機動遊戲的；</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>1</b><span>Word Match Master</span></h3>
+            <p>這是一個串字遊戲，加強用戶的書寫能力。每完成一關，亦會播放該單字的語音（TTS），透過聽覺加強記憶。</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/wordmatchmaster.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure">
+          <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/wordchallengepark.mov" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          </figure>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>2</b><span>Word Challenge Park</span></h3>
+            <p>這是一個填字遊戲，透過遊戲加強用戶對字詞的理解。</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>3</b><span>Guess the Word</span></h3>
+            <p>這是一個配對遊戲，用戶要選出正確的字詞配對。</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/guesstheword.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/listenandpick.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>4</b><span>Listen &amp; Pick</span></h3>
+            <p>系統隨機播放語音（TTS），用戶要選出正確答案，從而加強聆聽能力；用戶亦可選擇不同的播放速度。</p>
+          </div>
+        </div>
+        <div class="pair text-left">
+          <div class="pair-copy">
+            <h3 class="item-title"><b>5</b><span>Drag &amp; Drop Match</span></h3>
+            <p>用戶把隨機選取的字詞，以拖拉的方式配對到右邊的翻譯。</p>
+          </div>
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/draganddrop.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="pair media-left">
+           <article class="media-card video-plain">
+            <div class="card-body">
+              <div class="piece piece-video">
+                <div class="stack">
+                  <div class="mount window-card">
+                    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="photo-wrap"><video src="../assets/translateapp/sentance builder.mp4" muted autoplay loop
+                        playsinline preload="metadata" aria-label="Looping telephone website banner"></video></div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </article>
+          <div class="pair-copy">
+            <h3 class="item-title"><b>6</b><span>Sentence Builder</span></h3>
+            <p>這是一個重組句子的遊戲，用戶要把泡泡（Bubble）中的字排成正確次序，從而了解字詞在句子中的位置及用途。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">困難</h2>
+        <ul class="challenge-list">
+          <li>
+            <h3 class="challenge-head"><b>1</b><span>原文與翻譯對位</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>在翻譯方面，我曾嘗試把原文與翻譯對位，但十分困難。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>後來改為直接以彈出視窗（Pop-up）顯示單字，不再在翻譯頁作對照。</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>2</b><span>機動遊戲位置</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>在遊戲頁面上，AI 很難把機動遊戲準確放在我想要的位置。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>最後我在開發者工具（DevTools）中試好位置，再進行修改。</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>3</b><span>API 生成句子</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>在填字遊戲及重組句子遊戲中，用 API 生成的句子並不理想。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>除了用 API 找尋相關字詞的句子外，我亦加入補底處理：當 API 沒有相關字詞時，便使用原文句子。</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>4</b><span>API 用量有限</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>由於這是我自己研發的專案，只能使用有限的 API 資源，因此每月的 API 用量有機會用盡。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>當 API 用量用盡時，遊戲會變灰並不能按下，同時顯示 API 下次可用的日期。</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/revamp%20website.html" aria-label="前往下一個專案 學科網設計範本">
+        <span class="text-sm font-bold text-[var(--sun)]">前往下一個專案</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">學科網設計範本 <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </main>
   <div id="site-footer"></div>
   <script src="../js/site.js"></script>
 </body>
+
 </html>

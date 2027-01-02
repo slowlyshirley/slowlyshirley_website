@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef6e8">
+  <title>UI Update · Interactive Webpage: HKEP Subject Website — Slowly Shirley</title>
+  <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .case-kicker { margin-top: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .next-card, .next-card .font-display { color: #fff; }
+
+    /* ---------- miniature-city background ---------- */
+    html, body {
+      background-color: #eef6e8;
+      background-image:
+        linear-gradient(180deg, rgba(240, 248, 234, .80) 0%, rgba(236, 246, 232, .88) 40%, rgba(244, 250, 240, .93) 100%),
+        url("../assets/revamp/city-bg.jpg");
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center top;
+    }
+
+    .lang-panel { position: relative; isolation: isolate; }
+    .lang-panel > * { position: relative; z-index: 1; }
+
+    /* soft city illustration peeking in at the sides, behind the content */
+    .city-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .city-deco span { position: absolute; display: block; border-radius: 50%; filter: blur(2px); }
+    .city-deco .blob-a { width: 26rem; height: 26rem; left: -14rem; top: 9rem; background: radial-gradient(circle, rgba(92, 181, 49, .22), rgba(92, 181, 49, 0) 70%); }
+    .city-deco .blob-b { width: 30rem; height: 30rem; right: -16rem; top: 34rem; background: radial-gradient(circle, rgba(79, 179, 41, .18), rgba(79, 179, 41, 0) 70%); }
+    .city-deco .blob-c { width: 28rem; height: 28rem; left: -15rem; bottom: 6rem; background: radial-gradient(circle, rgba(56, 170, 200, .14), rgba(56, 170, 200, 0) 70%); }
+
+    /* ---------- logos on the revamp header green ---------- */
+        .hk-title-logos {
+      display: inline-flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+      background: none;
+      padding: 0;
+    }
+    .hk-title-logos img { display: block; width: auto; height: 3.1rem; }
+    .hk-title-logos img:first-child { height: 2.9rem; }
+
+    /* ---------- layout ---------- */
+    .pair { display: grid; gap: 2.5rem 3.25rem; align-items: center; position: relative; z-index: 1; }
+    .pair > * { min-width: 0; }
+    .pair-copy > :first-child { margin-top: 0; }
+    .pair p { max-width: none; }
+    .pair .btn-primary { max-width: 100%; white-space: normal; overflow-wrap: anywhere; height: auto; padding-top: .7rem; padding-bottom: .7rem; line-height: 1.45; text-align: left; background: var(--accent) !important; color: #fff !important; }
+    .pair-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin-top: 2.4rem; }
+    .pair-hero .pair-copy { padding: 0 .25rem 0 .5rem; }
+    .pair-hero .pair-copy p { font-size: 1.2rem; line-height: 1.8; }
+
+    .section-block { margin-top: 4.25rem; }
+    .keep-line { white-space: nowrap; }
+    .pair-how { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); align-items: start; }
+    .pair-how .pair-copy { max-width: none; }
+    .pair-how .meta-grid { margin-top: 0; max-width: none; align-self: start; }
+    .pair-how .pair-copy p { font-size: 1.2rem; line-height: 1.85; }
+    
+    /* browser-window card for the recording */
+    .piece { margin: 0; }
+    .window-card {
+      background: #fff;
+      border: 1px solid rgba(79, 150, 50, .28);
+      border-radius: 1.1rem;
+      overflow: hidden;
+      box-shadow: 0 26px 48px -28px rgba(40, 90, 30, .55), 0 3px 10px -6px rgba(40, 90, 30, .25);
+    }
+    .window-bar { display: flex; align-items: center; gap: .42rem; height: 2.1rem; padding: 0 1rem; background: linear-gradient(180deg, #f3faee, #e6f3dc); border-bottom: 1px solid rgba(79, 150, 50, .18); }
+    .window-bar i { width: .62rem; height: .62rem; border-radius: 50%; background: #9fd07f; display: block; }
+    .window-bar i:nth-child(2) { background: #bfe0a6; }
+    .window-bar i:nth-child(3) { background: #d6ecc6; }
+    .window-card video { display: block; width: 100%; height: auto; background: #eef6e8; }
+
+    /* ---------- difficulties, matching web-development.html ---------- */
+    .challenge-list {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .challenge-list li {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 1.25rem;
+      padding: 1.2rem 1.25rem 1.25rem;
+    }
+    .challenge-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .challenge-head > b {
+      flex: none;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      margin: 0;
+    }
+    .ds-grid { display: grid; gap: 0.75rem; }
+    .ds-col { border-radius: 1rem; padding: 0.85rem 1rem 0.95rem; }
+    .ds-col p { margin: 0.4rem 0 0; line-height: 1.7; color: var(--text); }
+    .ds-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+    }
+    .ds-problem { background: #f6efe0; border: 1px dashed #cdb992; }
+    .ds-problem .ds-label { background: #e9dcc0; color: #5a4a36; }
+    .ds-solution { background: var(--sage-soft); border: 1px solid #c9d3a8; }
+    .ds-solution .ds-label { background: var(--teal); color: #fff; }
+    .ds-arrow { display: none; }
+    @media (min-width: 760px) {
+      .ds-grid {
+        grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+      .ds-arrow {
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+    }
+
+    .meta-grid { display: grid; gap: 0.75rem; margin-top: 3.5rem; max-width: 30rem; }
+    .meta-card { border: 1px solid var(--border); background: var(--surface); border-radius: 1.5rem; padding: 1.25rem; }
+    .meta-card dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
+    .meta-card dd { margin: 0.25rem 0 0; font-weight: 500; }
+
+    @media (max-width: 900px) {
+      .pair { grid-template-columns: minmax(0, 1fr) !important; gap: 2rem; }
+      .city-deco { display: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+  <div id="site-header"></div>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+
+    <div class="lang-panel" data-lang-panel="en">
+      <div class="city-deco" aria-hidden="true"><span class="blob-a"></span><span class="blob-b"></span><span class="blob-c"></span></div>
+      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">UI Update · Interactive Webpage</p>
+      <h1 class="hk-title-logos mt-2"><img src="../assets/revamp/hkep.png" alt="Hong Kong Educational Publishing Company Ltd."><img src="../assets/revamp/product-logo.png" alt="HKEP Junior Secondary Chinese Language, Teacher’s Edition"><span class="sr-only">HKEP subject website UI update</span></h1>
+      <div class="pair pair-hero">
+        <figure class="piece piece-video"><div class="window-card"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><video src="../assets/revamp/revamp-web.mp4" muted autoplay loop playsinline controls preload="metadata" aria-label="Screen recording of the HKEP subject website miniature-city demo"></video></div></figure>
+        <div class="pair-copy">
+          <p class="mt-8 max-w-3xl text-lg leading-relaxed">This is HKEP’s subject website. The company wanted to update the subject website’s UI, so I turned the website into a miniature-city demo to make it more attractive.</p>
+          <a href="revamp/index.html" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">Go to website ↗ </a>
+        </div>
+      </div>
+
+      <section class="section-block story">
+        <div class="pair pair-how">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">How did I do it?</h2>
+            <p class="mt-3 max-w-4xl text-lg leading-relaxed">I used ChatGPT to generate a miniature-city image, then used Codex to split the elements out and <span class="keep-line">place them back in their original positions,</span> adding a slight up-and-down bounce to highlight the clickable parts. The cars also drive along the roads.</p>
+          </div>
+          <dl class="meta-grid">
+            <div class="meta-card"><dt>Tools</dt><dd>ChatGPT, Codex, Photoshop, dev tool</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">Difficulties</h2>
+        <ul class="challenge-list">
+          <li>
+            <h3 class="challenge-head"><b>1</b><span>Element positions</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>The elements were in the wrong positions.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>I used the dev tool to correct them.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>2</b><span>Layer overlap</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>The elements sit at different layer levels, and some parts were covered in the wrong places.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>So besides splitting up the large elements, I also had to fill in the overlapping areas. I solved this part myself in Photoshop.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>3</b><span>Car positions</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>The cars were in the wrong positions on the roads.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>I told the AI the start and end points of each car, and let the AI calculate the positions in between.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>4</b><span>Map interaction</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>What the AI originally produced was 100% wide, but I wanted to make it more interactive.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>I asked the AI to enlarge the whole image so that only the middle part is visible, letting users drag up, down and left to see different areas. And to suit users who don’t want to drag, I also added zoom-in and zoom-out buttons. When zoomed out to the minimum, all the elements can be seen.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>5</b><span>Menu triggers</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">Challenge</span>
+                <p>On a movable map, users can easily move the mouse elsewhere and trigger other items, when they may only want to drag the map and not change the menu.</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">Solution</span>
+                <p>So I used a method where the menu only pops out when clicked, instead of popping out on mouse over, to avoid accidental triggers.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/beaute.html" aria-label="Go to the next project Beaute Limited">
+        <span class="text-sm font-bold text-[var(--sun)]">Go to the next project</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Beaute Limited <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+
+    <div class="lang-panel" data-lang-panel="zh" hidden>
+      <div class="city-deco" aria-hidden="true"><span class="blob-a"></span><span class="blob-b"></span><span class="blob-c"></span></div>
+      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">UI更新・動態網頁</p>
+      <h1 class="hk-title-logos mt-2"><img src="../assets/revamp/hkep.png" alt="香港教育圖書有限公司"><img src="../assets/revamp/product-logo.png" alt="教圖 初中中國語文 教師版"><span class="sr-only">HKEP 學科網 UI 更新</span></h1>
+      <div class="pair pair-hero">
+        <figure class="piece piece-video"><div class="window-card"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><video src="../assets/revamp/revamp-web.mp4" muted autoplay loop playsinline controls preload="metadata" aria-label="HKEP 學科網微型城市 Demo 錄影"></video></div></figure>
+        <div class="pair-copy">
+          <p class="mt-8 max-w-3xl text-lg leading-relaxed">這個是HKEP的學科網，公司想要更新學科網的UI，我就把網頁改成一個微型城市Demo，讓網頁更吸引。</p>
+          <a href="revamp/index.html" target="_blank" rel="noreferrer" class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]">前往網站↗ </a>
+        </div>
+      </div>
+
+      <section class="section-block story">
+        <div class="pair pair-how">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">我是怎樣做的？</h2>
+            <p class="mt-3 max-w-4xl text-lg leading-relaxed">我用Chatgpt幫我生成一張微型城市的圖片，然後用Codex幫我把元件分拆出來，<span class="keep-line">放回原來的位置，</span>上下做一點跳動，突出可按部份，車子亦在馬路上行走。</p>
+          </div>
+          <dl class="meta-grid">
+            <div class="meta-card"><dt>工具</dt><dd>ChatGPT、Codex、Photoshop、dev tool</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold">困難</h2>
+        <ul class="challenge-list">
+          <li>
+            <h3 class="challenge-head"><b>1</b><span>元素位置</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>元素的位置不對。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>我用dev tool修正了位置。</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>2</b><span>層級遮掩</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>元素的位置在層級上各有不同，有些部份被不對的位置遮掩。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>因此除了把大元件分拆也要把重疊的位置補上，這部份我自己用Photoshop解決了。</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>3</b><span>車子位置</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>車子在馬路上的位置不對。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>我把各個車子起點和終點都告訴AI，讓AI幫特計算中間的位置。</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>4</b><span>地圖互動</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>原本AI做出來是100%闊，但我想加強互動性。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>我叫AI幫我把整個圖放大只看到中間的位置，讓用戶能夠上下左邊拖拉看不同的位置；而為了切合不想拖拉的用戶，也新增了放大及縮少的按鈕，縮到最小時，能看到所有元素。</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="challenge-head"><b>5</b><span>選單誤觸</span></h3>
+            <div class="ds-grid">
+              <div class="ds-col ds-problem"><span class="ds-label">困難</span>
+                <p>活動式地圖用戶很容易就會把Mouse轉到其他地方觸及其他的項目，但用戶可能只是想拖拉地圖，而不想換選單。</p>
+              </div>
+              <div class="ds-arrow" aria-hidden="true">→</div>
+              <div class="ds-col ds-solution"><span class="ds-label">解決方法</span>
+                <p>因此我採用了按下才彈出選單的方法，不使用mouse over就彈出選單，避免誤觸情況。</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/beaute.html" aria-label="前往下一個專案 Beaute Limited">
+        <span class="text-sm font-bold text-[var(--sun)]">前往下一個專案</span>
+        <span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Beaute Limited <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/site.js"></script>
+</body>
+</html>

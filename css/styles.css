@@ -2620,7 +2620,7 @@ nav[aria-label="Main"] {
 }
 
 button.graphic-card {
-  cursor: zoom-in;
+  cursor: pointer;
   font: inherit;
   color: inherit;
 }
@@ -3071,4 +3071,754 @@ body.preview-open {
   margin: auto;
   background: #111;
   border-radius: 0.75rem;
+}
+
+/* Next-project buttons: accent background, project name in white */
+a.next-card,
+.next-card,
+.next-empty {
+  background-color: var(--accent);
+  color: #fff;
+}
+a.next-card .font-display,
+.next-card .font-display,
+.next-empty .font-display {
+  color: #fff;
+}
+
+/* Next-project buttons: the small label above the project name was gold (--sun),
+   which is only ~3:1 on the blue, so it is white too. */
+a.next-card > span:first-child,
+.next-card > span:first-child,
+.next-empty > span:first-child {
+  color: #fff;
+}
+
+/* Work pages: click an image to see it enlarged. */
+img.work-zoomable,
+.work-zoomable-compare {
+  cursor: pointer;
+}
+.work-zoomable-compare input[type="range"] {
+  cursor: pointer;
+}
+.work-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 1rem;
+  background: rgba(30, 26, 22, 0.82);
+  cursor: zoom-out;
+}
+.work-zoom[hidden] {
+  display: none;
+}
+.work-zoom-full {
+  display: block;
+  max-width: min(96vw, 1800px);
+  max-height: calc(100vh - 5rem);
+  width: auto;
+  height: auto;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.work-zoom-crop {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.work-zoom-crop img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform: translateY(var(--crop-shift, 0%));
+}
+.work-zoom-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 0;
+  background: #fff;
+  color: #3e3a33;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.work-zoom-close:focus-visible {
+  outline: 3px solid #c46a32;
+  outline-offset: 2px;
+}
+body.work-zoom-open {
+  overflow: hidden;
+}
+
+/* Treatment page popup: same frame as other work popups, image fits the container and can scroll. */
+.work-zoom.is-page {
+  display: flex;
+  overflow: hidden;
+  padding: 3.5rem 1rem 1rem;
+  align-items: center;
+  justify-content: center;
+}
+.work-zoom.is-page .work-zoom-body {
+  display: block;
+  width: min(96vw, 1800px);
+  max-height: calc(100vh - 4.5rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.work-zoom.is-page .work-zoom-page-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---- 2027-01-01 homepage + header updates ---- */
+
+/* Item 1: number badge and heading share one row */
+.reason-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.reason-head > span {
+  flex-shrink: 0;
+}
+
+.reason-head > h3 {
+  margin-top: 0;
+  min-width: 0;
+}
+
+/* Item 3: portrait sits under the hero heading, left aligned with it */
+.hero-portrait {
+  margin-left: 0.5rem;
+  width: 100%;
+  max-width: 15rem;
+}
+
+@media (min-width: 640px) {
+  .hero-portrait {
+    max-width: 17rem;
+  }
+}
+
+/* Item 2: mobile stats keep the words and the icon on one line */
+@media (max-width: 639px) {
+  .stat-inline {
+    white-space: nowrap;
+  }
+
+  li:has(> .stat-inline) {
+    padding-inline: 0;
+    gap: 0.375rem;
+    gap: 0.625rem;
+  }
+}
+
+/* Item 4: mobile filter row is one line, at least 48px tall, scrolls sideways */
+@media (max-width: 639px) {
+  .filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    min-height: 48px;
+    align-items: center;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .filter-row .filter-btn {
+    flex: 0 0 auto;
+    min-height: 48px;
+    white-space: nowrap;
+    font-size: 1rem;
+    padding-inline: 1.1rem;
+  }
+}
+
+/* Item 5: desktop and tablet cards push the accent link to the bottom */
+@media (min-width: 640px) {
+  .work-grid > article {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-grid > article > .work-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    height: 100%;
+  }
+
+  .work-grid > article > .work-card > .p-6 {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  .work-grid > article > .work-card > .p-6 > p.mt-2.leading-relaxed {
+    flex: 1 1 auto;
+  }
+
+  .work-grid > article > .work-card > .p-6 > .mt-4.inline-flex {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  /* cards without a description: still keep the accent link at the bottom */
+  .work-grid > article > .work-card > .p-6 > h3 + .mt-4.inline-flex {
+    margin-top: auto;
+  }
+}
+
+/* Item 6: header 作品集 dropdown, label centered */
+.site-header nav {
+  justify-content: center;
+}
+
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header .nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  text-align: center;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  min-height: 2.25rem;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: var(--dim);
+}
+
+.site-header .nav-dropdown-btn:hover,
+.site-header .nav-dropdown-btn:focus-visible,
+.site-header .nav-dropdown-btn[aria-expanded="true"] {
+  color: var(--text);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.nav-caret {
+  font-size: 1em;
+  line-height: 1;
+  /* align-self: baseline; */
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  min-width: 10.5rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 18px 36px -20px rgba(96, 72, 40, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-dropdown-menu[hidden] {
+  display: none;
+}
+
+.site-header .nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.75rem;
+  color: var(--text);
+}
+
+@media (max-width: 639px) {
+  .nav-dropdown-menu {
+    left: 0;
+    transform: none;
+  }
+}
+
+/* About page */
+.about-photos {
+  align-items: start;
+}
+
+.about-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+
+/* ---- 2027-01-01 follow-up ---- */
+
+/* Item 1: moved smaller portrait stays on mobile only.
+   Tablet restores the original stack (photo after the text, centered).
+   Desktop restores the original side-by-side layout, photo on the right. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-portrait {
+    order: 20;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 24rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-intro {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-copy > :not(.hero-portrait) {
+    grid-column: 1;
+  }
+
+  .hero-portrait {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    align-self: center;
+    justify-self: stretch;
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Items 2 and 4: anchor targets stop below the sticky header.
+   Mobile header is about 91px tall, so 7.5rem (120px) clears it. */
+html {
+  scroll-padding-top: 7.5rem;
+}
+
+#work,
+.scroll-mt-32 {
+  scroll-margin-top: 7.5rem;
+}
+
+/* Item 5: header menu text is dark and bold, and the bar is opaque
+   so content scrolling underneath cannot wash the labels out. */
+#site-header,
+.site-header {
+  background: var(--bg);
+}
+
+.site-header nav a,
+.site-header .nav-dropdown-btn {
+  color: #241c16;
+  font-weight: 700;
+}
+
+.site-header .lang-toggle button[aria-pressed="false"] {
+  color: #241c16;
+  font-weight: 700;
+}
+
+.site-header .nav-dropdown-menu a {
+  color: #241c16;
+  font-weight: 700;
+}
+
+/* Item 3: About page follows the Wix two-column arrangement. */
+.about-wix {
+  display: grid;
+  gap: 2.5rem 3rem;
+}
+
+.about-wix-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-wix-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.about-shot-group,
+.about-shot-present {
+  aspect-ratio: 4 / 3;
+}
+
+.about-shot-rice {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.about-wix-title {
+  margin: 0.35rem 0 0.15rem;
+  text-align: center;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.about-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+  min-height: 2.6rem;
+  padding: 0.45rem 1.4rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  border-radius: 2px;
+  border-radius: 3000px;
+}
+
+.about-resume:hover,
+.about-resume:focus-visible {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.about-contact {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 3px double var(--border);
+}
+
+.about-contact h2 {
+  font-style: italic;
+  font-size: 1.6rem;
+}
+
+.about-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.about-contact-links a {
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .about-wix {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .about-wix-photos img.about-shot-group {
+    width: 78%;
+  }
+
+  .about-wix-photos img.about-shot-present {
+    width: 78%;
+    margin-left: auto;
+  }
+
+  .about-wix-photos img.about-shot-rice {
+    width: 72%;
+  }
+
+  .about-contact {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-wix-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    position: relative;
+    padding-bottom: 5.5rem;
+  }
+
+  .about-wix-photos img.about-shot-present {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-wix-photos img.about-shot-rice {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-wix-photos img.about-shot-group {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    left: auto;
+    top: auto;
+    width: 72%;
+    margin: -1.1rem auto 0;
+    transform: none;
+    z-index: 1;
+    border: 4px solid #f2e7cd;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-wix-photos {
+    padding-bottom: 1.25rem;
+  }
+
+  .about-wix-title {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    position: relative;
+    z-index: 2;
+    margin-top: 0.6rem;
+  }
+
+  .about-resume {
+    width: 100%;
+  }
+}
+
+
+/* Keep the sticky header fully opaque and unblurred. */
+#site-header .site-header,
+.site-header {
+  background-color: #f2e7cd !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.site-header nav a,
+.site-header .nav-dropdown-btn,
+.site-header .lang-toggle button[aria-pressed="false"] {
+  color: #1c1612 !important;
+  font-weight: 700;
+}
+
+/* Desktop hero label hugs its text instead of stretching across the column. */
+@media (min-width: 1024px) {
+  .hero-copy > p.inline-flex {
+    justify-self: start;
+    width: fit-content;
+  }
+}
+
+/* Portfolio dropdown opens on hover: bridge the gap between the button and the menu. */
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+
+
+/* Header 關於我 and 履歷表: same height as 作品集, text centered horizontally and vertically. */
+.site-header nav > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding-block: 0;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Button hover: background #e7a67a, text white.
+   Image and video buttons keep their own hover, so the artwork is not covered. */
+button:not(.graphic-card):not(.play-btn):not(.sitemap-zoom):hover,
+.site-header nav a:hover,
+.site-header .nav-dropdown-btn:hover,
+.site-header .lang-toggle button:hover,
+a.btn-primary:hover,
+a.btn-secondary:hover,
+a.about-resume:hover,
+a.yt-btn:hover,
+a.next-card:hover {
+  background-color: #e7a67a !important;
+  color: #fff !important;
+}
+
+button:not(.graphic-card):not(.play-btn):not(.sitemap-zoom):hover *,
+.site-header nav a:hover *,
+.site-header .nav-dropdown-btn:hover *,
+.site-header .lang-toggle button:hover *,
+a.btn-primary:hover *,
+a.btn-secondary:hover *,
+a.about-resume:hover *,
+a.yt-btn:hover *,
+a.next-card:hover * {
+  color: #fff !important;
+}
+
+/* YouTube cover on video play buttons. */
+.play-btn.has-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.play-btn .video-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.play-btn.has-cover .play-icon,
+.play-btn.has-cover > span:not(.play-icon) {
+  position: relative;
+  z-index: 1;
+}
+
+.play-btn.has-cover > span:not(.play-icon) {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(28, 22, 18, 0.62);
+  color: #fff8ee;
+}
+
+
+/* Album arrows sit beside the artwork, not on top of it, so pressing an arrow does not zoom the work. */
+.preview-frame {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.preview-frame .preview-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.preview-frame .preview-arrow {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  transform: none;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+}
+
+.preview-frame .preview-arrow[hidden] {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .preview-frame {
+    gap: 0.4rem;
+  }
+
+  .preview-frame .preview-arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+
+/* Keep a zoomed photo inside the preview container; pan inside the stage instead of growing it. */
+.preview-dialog {
+  overflow: hidden;
+}
+
+.preview-stage.is-zoomed {
+  overflow: auto;
+  flex: 0 0 auto;
+}
+
+
+.preview-frame {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.preview-frame .preview-stage {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+}
+
+/* Keep the unzoomed preview photo inside the frame on first open.
+   --preview-fit-h is the frame's visible height, which is shorter than
+   100vh - 10rem once the title and caption are counted. */
+.preview-frame .preview-image:not(.is-enlarged),
+.preview-frame .preview-video {
+  max-height: calc(100vh - 12rem);
+}
+.preview-frame .preview-video {
+  height: calc(100vh - 12rem);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }

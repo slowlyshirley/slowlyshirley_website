@@ -1,26 +1,1027 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+
+<html data-lang="en" lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f2e7cd">
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+  <meta content="light" name="color-scheme" />
+  <meta content="#f2e7cd" name="theme-color" />
   <title>Fatti Shop — Slowly Shirley</title>
-  <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link href="../images/favicon.ico" rel="icon" type="image/x-icon" />
+  <link href="../css/fonts.css" rel="stylesheet" />
+  <link href="../css/styles.css" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Noto Sans";
+      src: url("../assets/fonts/NotoSans-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .case-kicker {
+      margin-top: 0;
+    }
+
+    .section-block {
+      margin-top: 3.5rem;
+    }
+
+    .section-block h2 {
+      font-family: inherit;
+    }
+
+    .next-card,
+    .next-card .font-display {
+      color: #fff;
+    }
+
+    /* ---------- Beaute-style hero banner ---------- */
+    .hero-banner {
+      margin-top: 2rem;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      box-shadow: 0 24px 44px -28px rgba(96, 72, 40, 0.6);
+      background: #fff;
+    }
+
+    .hero-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ---------- intro container: paragraph + download button ---------- */
+    .intro-card {
+      margin-top: 2rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.75rem 1.75rem;
+    }
+
+    .intro-card .intro-text {
+      margin: 0;
+      max-width: 60rem;
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    .intro-card .btn-primary {
+      margin-top: 1.25rem;
+    }
+
+    /* ---------- meta row: four cards sharing 100% width ---------- */
+    .meta-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+    }
+
+    .meta-card dt {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .meta-card dd {
+      margin: 0.25rem 0 0;
+      font-weight: 500;
+    }
+
+    .meta-card dd small {
+      display: block;
+      font-weight: 400;
+      color: var(--dim);
+      margin-top: .15rem;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    /* mobile: fixed-width cards that wrap when there is not enough room */
+    @media (max-width: 639px) {
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .meta-row .meta-card {
+        flex: 0 0 10.25rem;
+        width: 10.25rem;
+        max-width: 100%;
+      }
+
+      .intro-card {
+        padding: 1.25rem 1.25rem 1.5rem;
+      }
+    }
+
+    /* ---------- media: Beaute rounded, bordered frames ---------- */
+    .figure {
+      margin: 1.25rem 0 0;
+    }
+
+    .figure img,
+    .figure video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .figure video {
+      background: #fff;
+    }
+
+    .full-piece {
+      margin-top: 1.5rem;
+    }
+
+    .full-piece .figure {
+      margin-top: 0;
+    }
+
+    .thanks {
+      margin-top: 3.5rem;
+    }
+
+    .thanks .figure {
+      margin-top: 0;
+    }
+
+    /* ---------- side-by-side pairs (Beaute pair proportions) ---------- */
+    .pair {
+      display: grid;
+      gap: 1.5rem;
+      align-items: start;
+      margin-top: 1.25rem;
+    }
+
+    .pair>* {
+      min-width: 0;
+    }
+
+    .pair .figure {
+      margin: 0;
+    }
+
+    .pair-copy> :first-child {
+      margin-top: 0;
+    }
+
+    .pair-copy h2,
+    .pair-copy h3 {
+      margin-top: 0;
+    }
+
+    .pair-copy p {
+      max-width: none;
+    }
+
+    .section-head {
+      margin-bottom: 0;
+    }
+
+    .section-head+.pair,
+    .section-head+figure,
+    .section-head+.full-piece {
+      margin-top: 1.25rem;
+    }
+
+    .section-block>h2+.pair {
+      margin-top: 1.25rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .35rem;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    h3.font-display {
+      margin-bottom: 0;
+    }
+
+    h3.font-display+.full-piece {
+      margin-top: 1.25rem;
+    }
+
+    /* notes */
+    .note {
+      background: #efe3fb;
+      border: 1px solid rgba(120, 90, 160, .18);
+      border-radius: 1.25rem;
+      padding: 1.2rem 1.35rem;
+    }
+
+    .note.note-warm {
+      background: #fbf6dc;
+      border-color: rgba(150, 130, 60, .22);
+    }
+
+    .note p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .note p+p {
+      margin-top: .9rem;
+    }
+
+    .note ul {
+      margin: .35rem 0 0;
+      padding-left: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .note strong {
+      display: block;
+    }
+
+    .stack-media {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stack-media .figure {
+      margin: 0;
+    }
+
+    /* colour palette (Beaute swatch styling) */
+    .swatches {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem 0.75rem;
+      align-self: center;
+    }
+
+    .swatches li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .swatch {
+      display: block;
+      width: 5.25rem;
+      height: 5.25rem;
+      max-width: 100%;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      box-shadow: 0 1px 3px rgba(62, 58, 51, 0.12);
+    }
+
+    .swatches li span:last-child {
+      margin-top: 0.7rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #3e3a33;
+    }
+
+    /* typography specimen */
+    .type-specimen {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.6rem 1.9rem;
+      font-family: "Noto Serif", "Noto Serif TC", "Songti TC", serif;
+      color: #2b3a55;
+    }
+
+    .type-specimen p {
+      margin: 0;
+      line-height: 1.35;
+      color: inherit;
+    }
+
+    .type-specimen p+p {
+      margin-top: .55rem;
+    }
+
+    .type-name {
+      font-size: 2.4rem;
+      font-weight: 700;
+      font-style: italic;
+      margin-bottom: 1rem !important;
+    }
+
+    .duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .duo .figure {
+      margin: 0;
+    }
+
+    .duo figcaption {
+      margin-top: .75rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #3e3a33;
+    }
+
+    .drive-link {
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 899px) {
+
+      .pair,
+      .duo {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 1.5rem;
+      }
+
+      .pair.media-left .pair-copy,
+      .pair.media-right .pair-copy {
+        order: -1;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .pair {
+        gap: 2.25rem;
+      }
+
+      .pair.media-right {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+      }
+
+      .pair.media-left {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr);
+      }
+
+      .pair.media-right.copy-narrow {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      }
+
+      .pair.media-left.copy-narrow {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .swatches {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .swatch {
+        width: 4.25rem;
+        height: 4.25rem;
+      }
+    }
+  </style>
 </head>
+
 <body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
   <div id="site-header"></div>
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
     <div class="lang-panel" data-lang-panel="en">
-<a class="font-semibold text-[var(--accent)] text-link" href="../index.html#work">← Back to all work</a><p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Full-stack Development · E-commerce · CMS</p><h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">Fatti Shop</h1><p class="font-display mt-3 text-xl font-bold text-[var(--dim)] sm:text-2xl">From a static shop design to a real, data-driven shop 🛍️</p><div class="mt-8 overflow-hidden rounded-[1.75rem] shadow-[0_24px_44px_-28px_rgba(96,72,40,0.6)]"><img alt="Fatti Shop" class="aspect-[21/10] w-full object-cover" src="../assets/images/fatti-shop.jpg"></div><p class="mt-8 max-w-3xl text-lg leading-relaxed">Fatti Shop was my first full-stack project — a big milestone for me 🥹 I built the product management system and admin CMS, connecting a MongoDB database to the storefront through APIs, so products can be created, updated and removed without touching code.</p><dl class="mt-8 grid gap-3 sm:grid-cols-3"><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">My role</dt><dd class="mt-1 font-medium">Product CRUD, Admin CMS, Frontend–Backend Integration</dd></div><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">When</dt><dd class="mt-1 font-medium">Jan–Dec 2024</dd></div><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">Tools</dt><dd class="mt-1 font-medium">Node.js, Express, MongoDB, Mongoose, VS Code, Photoshop</dd></div></dl><p class="mt-8 max-w-3xl rounded-[1.75rem] border border-[var(--border)] bg-[var(--sage-soft)] p-5 leading-relaxed text-[var(--text)]">Want to try it? Use the demo login on the project page — it's shared on purpose so visitors can explore the CMS. Go play with it! 🎮</p><div class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2"><section><h2 class="font-display text-xl font-bold">Customer journey 🛒</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Browse products → View details → Check size and stock → Register or log in.</p></section><section><h2 class="font-display text-xl font-bold">Admin journey 🛠️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Log in → Create, update or delete products → See the changes live in the storefront.</p></section><section><h2 class="font-display text-xl font-bold">Stock-aware interface 📦</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">When a size is out of stock, its button is disabled. No invalid actions, no frustration.</p></section><section><h2 class="font-display text-xl font-bold">Low-stock signal ⚠️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Three or fewer left? A visual cue shows up to help shoppers decide. (Yes, a little bit of urgency — it works.)</p></section><section><h2 class="font-display text-xl font-bold">Automatic visibility 👀</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Products with no stock in any size hide themselves from the product list.</p></section><section><h2 class="font-display text-xl font-bold">Default product image 🖼️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">A fallback image keeps the layout intact when no image is uploaded. No broken pages on my watch.</p></section><section><h2 class="font-display text-xl font-bold">Fast admin workflow ⚡</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Forms clear after submission and success messages disappear after four seconds, so repeated product updates stay speedy.</p></section><section><h2 class="font-display text-xl font-bold">System design ⚙️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Product and user data live in MongoDB, accessed through REST APIs for listing, details, creation, updates and deletion.</p></section><section><h2 class="font-display text-xl font-bold">What I took away 💭</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">This project taught me that interface states, database rules and admin workflows have to be designed together — not as separate screens that meet for the first time at the end.</p></section></div><a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/graphic-design.html" aria-label="Next one 👉: Graphic Design"><span class="text-sm font-bold text-[var(--sun)]">Next one 👉</span><span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Graphic Design <span aria-hidden="true">→</span></span><span class="mt-1 block opacity-80">Clear visuals for everyday communication 🎨</span></a>
+      <a class="font-semibold text-[var(--accent)] text-link" href="edupartner.html">← Back to EduPartner</a>
+      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Full-stack Development ·
+        E-commerce · CMS</p>
+      <h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">Fatti Shop</h1>
+      <div class="hero-banner"><img alt="Fatti Shop E-commerce shop banner"
+          src="../assets/fatti-shop/hero-banner.jpg" /></div>
+      <div class="intro-card">
+        <p class="intro-text">Fatti Shop is my first full stack project. It was the multimedia web design and
+          interactive application development project at first and then revamped with full functional project in my
+          backend development course. I mainly setup the product CRUD function and admin content management system
+          (CMS).</p><a
+          class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]"
+          href="https://fattishop.vercel.app/"
+          rel="noreferrer" target="_blank">Try Here ↗</a>
+      </div>
+      <dl class="meta-grid meta-row">
+        <div class="meta-card">
+          <dt>Role</dt>
+          <dd>School Project</dd>
+        </div>
+        <div class="meta-card">
+          <dt>Timeline</dt>
+          <dd>Jan 2024 - Dec 2024<small>(keep update the UI and functions)</small></dd>
+        </div>
+        <div class="meta-card">
+          <dt>Tools &amp; Language</dt>
+          <dd>Photoshop, Visual Studio Code, NodeJS, MongoDB, Express</dd>
+        </div>
+        <div class="meta-card">
+          <dt>Teammates</dt>
+          <dd>Slowly Shirley, Fung, Kwok</dd>
+        </div>
+      </dl>
+      <section class="section-block">
+        <div class="pair media-right">
+          <div class="pair-copy">
+            <p class="eyebrow">UI Design</p>
+            <h2 class="font-display text-2xl font-bold">DLS - Color</h2>
+            <p class="mt-3">Because this is a girl clothes shop, so we use the earth tune colors pattern for our
+              website.</p>
+          </div>
+          <ul class="swatches">
+            <li><span aria-hidden="true" class="swatch" style="background:#4b0b07"></span><span>Primary Color</span>
+            </li>
+            <li><span aria-hidden="true" class="swatch" style="background:#80866d"></span><span>Secondary Color</span>
+            </li>
+            <li><span aria-hidden="true" class="swatch" style="background:#fdfae0"></span><span>Third Color</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#ff0600"></span><span>Other color</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#828282"></span><span>Other Color</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#213555"></span><span>Other Color</span></li>
+          </ul>
+        </div>
+        <div class="pair media-right" style="margin-top:3rem">
+          <div class="pair-copy">
+            <p class="eyebrow">UI Design</p>
+            <h2 class="font-display text-2xl font-bold">Typography -</h2>
+          </div>
+          <div class="type-specimen">
+            <p class="type-name">Noto Serif</p>
+            <p style="font-size:2.6rem;font-weight:700">H1 Heading 50pt Bold</p>
+            <p style="font-size:1.9rem;font-weight:700">H2 Heading 30pt Bold</p>
+            <p style="font-size:1.6rem;font-weight:700">H3 Heading 25pt Bold</p>
+            <p style="font-size:1.15rem;font-weight:700">B1 Body 18pt Bold</p>
+            <p style="font-size:1.05rem;font-weight:700">B3 Body 16pt Bold</p>
+            <p style="font-size:1.15rem;font-weight:700">B1 Heading 18pt Bold</p>
+            <p style="font-size:0.95rem;font-weight:700">B5 Body 14pt Bold</p>
+            <p style="font-size:0.95rem;font-weight:400">B5 Body 14pt Regular</p>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="pair media-left copy-narrow">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold"><a href="https://fattishop.vercel.app/" rel="noreferrer" target="_blank" style="color: inherit; text-decoration: none;">Try Our Project</a></h2>
+            <p class="mt-3">You can download our project via this link:</p>
+            <p class="mt-2 drive-link"><a class="font-semibold text-[var(--accent)] text-link"
+                href="https://drive.google.com/drive/folders/1MMMYdgNyYnNm42JjQ1KRGYvb8Cd5SiRv?usp=share_link"
+                rel="noreferrer"
+                target="_blank">https://drive.google.com/drive/folders/1MMMYdgNyYnNm42JjQ1KRGYvb8Cd5SiRv?usp=share_link</a>
+            </p>
+            <p class="mt-4">Step 1: Please follow the instructions to run our project.</p>
+          </div>
+          <figure class="figure"><img alt="System requirements and deployment flow"
+              src="../assets/fatti-shop/requirements-deployment.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="pair media-left copy-narrow">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">System Design</h2>
+            <p class="mt-3">We using different API, connect our MongoDB via mongoose and show the information to
+              frontend.</p>
+          </div>
+          <figure class="figure"><img alt="System design deployment diagram"
+              src="../assets/fatti-shop/system-deployment-diagram.png" /></figure>
+        </div>
+        <div class="full-piece">
+          <figure class="figure"><img alt="System design class diagram"
+              src="../assets/fatti-shop/system-class-diagram.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="pair media-right copy-narrow">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">System Design - Index</h2>
+            <p class="mt-3">Use GET method to fetch all products Information in MongoDB via API.</p>
+            <p class="mt-2"><strong>API: /api/products</strong></p>
+            <div class="stack-media" style="margin-top:1.5rem">
+              <div class="note"><strong>New Arrivals:</strong>
+                <p>newItem = true</p>
+              </div>
+              <div class="note note-warm"><strong>On Sale:</strong>
+                <p>newItem != true<br />discount &gt; 0</p>
+              </div>
+            </div>
+          </div>
+          <figure class="figure"><img alt="Fatti Shop index page with New Arrivals and On Sale sections"
+              src="../assets/fatti-shop/index-page.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">System Design - Product Details</h2>
+          <p class="mt-3">Use GET method to fetch one product Information in MongoDB via API.</p>
+          <p class="mt-2"><strong>API: /api/products/:name</strong></p>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Product details demo video" autoplay="" controls=""
+              loop="" muted="" playsinline="" preload="metadata" src="../assets/fatti-shop/product-details.mp4"></video>
+          </figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p><strong>Qty == O:</strong>If the product size no stock, button background color turn to grey and cannot
+                click.</p>
+              <p><strong>Qty &lt;= 3:</strong>When the quantity less than three show " * "</p>
+            </div>
+          </div>
+        </div>
+        <div class="full-piece">
+          <figure class="figure"><img alt="Product details page" src="../assets/fatti-shop/product-details.jpg" />
+          </figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">Database Design</h2>
+          <div class="note" style="margin-top:1.25rem">
+            <ul>
+              <li>Each product must include : Name, Price and details.</li>
+              <li>Discount default: zero; newItem default: false</li>
+              <li>If each unit qty was zero; the product will automatically hide in the product list.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="full-piece">
+          <figure class="figure"><img alt="Database schema code" src="../assets/fatti-shop/database-design.png" />
+          </figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">UML</h2>
+          <p class="mt-3">The flow of fetch all products and one product.</p>
+        </div>
+        <figure class="figure"><img alt="UML sequence diagram for fetching all products and one product"
+            src="../assets/fatti-shop/uml-products.png" /></figure>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">Admin</h2>
+          <p class="mt-3">When clicked the submit button, check the admin information and response the result.</p>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Admin login demo video" autoplay="" controls="" loop=""
+              muted="" playsinline="" preload="metadata" src="../assets/fatti-shop/admin-login.mp4"></video></figure>
+          <div class="pair-copy stack-media">
+            <div class="note"><strong>➣ Login</strong>
+              <p>Name: admin<br />Password: admin</p>
+            </div>
+            <div class="note"><strong>➣ API:</strong>
+              <p>/api/admin</p>
+            </div>
+          </div>
+        </div>
+        <div class="duo" style="margin-top:3rem">
+          <figure class="figure"><img alt="Frontend code" src="../assets/fatti-shop/admin-frontend-code.png" />
+            <figcaption>Frontend</figcaption>
+          </figure>
+          <figure class="figure"><img alt="Backend code" src="../assets/fatti-shop/admin-backend-code.png" />
+            <figcaption>Backend</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">Product CRUD</h2>
+          <p class="mt-3">After login successfully, admin will redirect to the CMS system. They can Create, Update and
+            Delete product.</p>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Product CRUD demo video" autoplay="" controls=""
+              loop="" muted="" playsinline="" preload="metadata" src="../assets/fatti-shop/product-crud.mp4"></video>
+          </figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p><strong>POST:</strong>➣ API: /api/productEdit/<br />➣ Create a new product and save to database.</p>
+              <p><strong>PUT:</strong>➣ API: /api/productEdit/:name<br />➣ Find and Update specific product information.
+              </p>
+              <p><strong>Delete:</strong>➣ API: /api/productEdit/:name<br />➣ Find and Delete specific product
+                information.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">Product CRUD - Create</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Create product demo video" autoplay="" controls=""
+              loop="" muted="" playsinline="" preload="metadata" src="../assets/fatti-shop/crud-create.mp4"></video>
+          </figure>
+          <div class="pair-copy">
+            <div class="note"><strong>Create Product</strong>
+              <p>Default need to enter Product Name, Price, Discount Price, New Item and Details.</p>
+              <p>If admin didn't upload the product image will automatically use default image.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">Product CRUD - Update</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Update product demo video" autoplay="" controls=""
+              loop="" muted="" playsinline="" preload="metadata" src="../assets/fatti-shop/crud-update.mp4"></video>
+          </figure>
+          <div class="pair-copy">
+            <div class="note"><strong>Update Product</strong>
+              <p>Get the product name for update product, if the product name not find will create a new product.</p>
+              <p>Example will update the product price from 100 to 300.</p>
+              <p>After submitting the form, all data fields will be cleared, and the success notice will disappear after
+                4 seconds, allowing our users to quick upload.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">Product CRUD - Delete</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Delete product demo video" autoplay="" controls=""
+              loop="" muted="" playsinline="" preload="metadata" src="../assets/fatti-shop/crud-delete.mp4"></video>
+          </figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p>Delete product by name.</p>
+              <p>After submitting the form, all data fields will be cleared, and the success notice will disappear after
+                4 seconds, allowing our users to quickly delete multiple products.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">User - Registration and Login</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="User registration and login demo video" autoplay=""
+              controls="" loop="" muted="" playsinline="" preload="metadata"
+              src="../assets/fatti-shop/user-registration-login.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note"><strong>User</strong>
+              <p>➣API: /api/users</p>
+              <p>Method: ➣ POST/GET/PUT/DELETE</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - User Registration</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="UML sequence diagram for user registration"
+              src="../assets/fatti-shop/uml-user-registration.png" /></figure>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - User Login</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="UML sequence diagram for user login"
+              src="../assets/fatti-shop/uml-user-login.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">User - Update Profile</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Update profile demo video" autoplay="" controls=""
+              loop="" muted="" playsinline="" preload="metadata"
+              src="../assets/fatti-shop/user-update-profile.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p>➣ Click the profile icon, entering the profile api</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - Update Profile</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="UML sequence diagram for updating the profile"
+              src="../assets/fatti-shop/uml-update-profile.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">User - Inactivate Account</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="Inactivate account demo video" autoplay="" controls=""
+              loop="" muted="" playsinline="" preload="metadata"
+              src="../assets/fatti-shop/user-inactivate-account.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p>➣ Shop owner only allow user to inactive their account rather than delete account.</p>
+              <p>➣ Click the inactivate button to inactive account.</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - Inactivate User Account</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="UML sequence diagram for inactivating a user account"
+              src="../assets/fatti-shop/uml-inactivate-account.png" /></figure>
+        </div>
+      </section>
+      <div class="thanks">
+        <figure class="figure"><img alt="Thank You" src="../assets/fatti-shop/thank-you.png" /></figure>
+      </div>
     </div>
-    <div class="lang-panel" data-lang-panel="zh" hidden>
-<a class="font-semibold text-[var(--accent)] text-link" href="../index.html#work">← 返去睇全部作品</a><p class="mt-8 text-sm font-bold tracking-wide text-[var(--teal)] uppercase">Full-stack 開發 · 電子商務 · CMS</p><h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">Fatti Shop</h1><p class="font-display mt-3 text-xl font-bold text-[var(--dim)] sm:text-2xl">由靜態商店設計，變成真・數據驅動嘅商店 🛍️</p><div class="mt-8 overflow-hidden rounded-[1.75rem] shadow-[0_24px_44px_-28px_rgba(96,72,40,0.6)]"><img alt="Fatti Shop" class="aspect-[21/10] w-full object-cover" src="../assets/images/fatti-shop.jpg"></div><p class="mt-8 max-w-3xl text-lg leading-relaxed">Fatti Shop 係我第一個 full-stack project — 對我嚟講係個大里程碑 🥹 我整咗產品管理系統同管理員 CMS，透過 API 將 MongoDB 資料庫駁去商店前台，產品可以新增、更新、刪除，唔使掂 code。</p><dl class="mt-8 grid gap-3 sm:grid-cols-3"><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">我做咩</dt><dd class="mt-1 font-medium">產品 CRUD、管理員 CMS、前後端整合</dd></div><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">幾時做</dt><dd class="mt-1 font-medium">2024 年 1 月至 12 月</dd></div><div class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5"><dt class="text-xs font-semibold tracking-wide text-[var(--dim)] uppercase">用咩工具</dt><dd class="mt-1 font-medium">Node.js、Express、MongoDB、Mongoose、VS Code、Photoshop</dd></div></dl><p class="mt-8 max-w-3xl rounded-[1.75rem] border border-[var(--border)] bg-[var(--sage-soft)] p-5 leading-relaxed text-[var(--text)]">想試吓？用 project 頁上面嘅 demo login 就得 — 係特登公開畀訪客探索 CMS 嘅。去玩吓啦！🎮</p><div class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2"><section><h2 class="font-display text-xl font-bold">顧客旅程 🛒</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">瀏覽產品 → 睇詳情 → check 尺碼同庫存 → 註冊或者登入。</p></section><section><h2 class="font-display text-xl font-bold">管理員旅程 🛠️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">登入 → 新增、更新或者刪除產品 → 即刻喺商店前台見到變化。</p></section><section><h2 class="font-display text-xl font-bold">識睇庫存嘅介面 📦</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">某個尺碼冇貨，個掣就會停用。唔畀你㩒錯，唔使炆。</p></section><section><h2 class="font-display text-xl font-bold">低庫存提示 ⚠️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">剩返 3 件或以下？會有視覺提示幫顧客做決定。（係呀，少少緊迫感 — 真係有用㗎。）</p></section><section><h2 class="font-display text-xl font-bold">自動顯示規則 👀</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">所有尺碼都冇貨嘅產品，會自己喺列表度消失。</p></section><section><h2 class="font-display text-xl font-bold">預設產品圖 🖼️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">未上載圖嗰陣有 fallback 圖頂住，版面唔會爛。我睇住嘅嘢，唔准爛版。</p></section><section><h2 class="font-display text-xl font-bold">快手管理流程 ⚡</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">Submit 完表格自動清空，成功訊息 4 秒後消失，連續更新產品都好快手。</p></section><section><h2 class="font-display text-xl font-bold">系統設計 ⚙️</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">產品同用戶資料放喺 MongoDB，透過 REST API 做列表、詳情、新增、更新同刪除。</p></section><section><h2 class="font-display text-xl font-bold">我學到嘅嘢 💭</h2><p class="mt-2 leading-relaxed text-[var(--dim)]">呢個 project 教識我：介面狀態、資料庫規則同管理流程要一齊設計，唔可以分開整每個畫面，最後先第一次見面。</p></section></div><a class="mt-16 block w-full rounded-[1.75rem] bg-[var(--ink)] p-6 text-left text-[var(--ink-text)] sm:p-8 next-card" href="../work/graphic-design.html" aria-label="下一個 👉: Graphic Design 平面設計"><span class="text-sm font-bold text-[var(--sun)]">下一個 👉</span><span class="font-display mt-1 block text-2xl font-bold sm:text-3xl">Graphic Design 平面設計 <span aria-hidden="true">→</span></span><span class="mt-1 block opacity-80">日常溝通都要清晰嘅視覺 🎨</span></a>
+    <div class="lang-panel" data-lang-panel="zh" hidden="">
+      <a class="font-semibold text-[var(--accent)] text-link" href="edupartner.html">← 返回 EduPartner</a>
+      <p class="case-kicker text-sm font-bold tracking-wide text-[var(--teal)] uppercase">全端開發・電子商務・CMS</p>
+      <h1 class="font-display mt-2 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">Fatti Shop</h1>
+      <div class="hero-banner"><img alt="Fatti Shop 電子商務商店橫額" src="../assets/fatti-shop/hero-banner.jpg" /></div>
+      <div class="intro-card">
+        <p class="intro-text">Fatti Shop 是我第一個全端專案。它起初是多媒體網頁設計及互動應用程式開發的專案，後來在我的後端開發課程中改建成具備完整功能的專案。我主要負責建立產品 CRUD
+          功能及管理員內容管理系統（CMS）。</p><a
+          class="btn-primary mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--on-accent)]"
+          href="https://fattishop.vercel.app/" rel="noreferrer" target="_blank">前往專案 ↗</a>
+      </div>
+      <dl class="meta-grid meta-row">
+        <div class="meta-card">
+          <dt>角色</dt>
+          <dd>學校專案</dd>
+        </div>
+        <div class="meta-card">
+          <dt>時間</dt>
+          <dd>2024 年 1 月 - 2024 年 12 月<small>（持續更新 UI 及功能）</small></dd>
+        </div>
+        <div class="meta-card">
+          <dt>工具及語言</dt>
+          <dd>Photoshop、Visual Studio Code、NodeJS、MongoDB、Express</dd>
+        </div>
+        <div class="meta-card">
+          <dt>組員</dt>
+          <dd>Slowly Shirley、Fung、Kwok</dd>
+        </div>
+      </dl>
+      <section class="section-block">
+        <div class="pair media-right">
+          <div class="pair-copy">
+            <p class="eyebrow">UI 設計</p>
+            <h2 class="font-display text-2xl font-bold">DLS - 顏色</h2>
+            <p class="mt-3">因為這是一間女裝店，所以我們的網站採用大地色系的配色。</p>
+          </div>
+          <ul class="swatches">
+            <li><span aria-hidden="true" class="swatch" style="background:#4b0b07"></span><span>主色</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#80866d"></span><span>副色</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#fdfae0"></span><span>第三色</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#ff0600"></span><span>其他顏色</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#828282"></span><span>其他顏色</span></li>
+            <li><span aria-hidden="true" class="swatch" style="background:#213555"></span><span>其他顏色</span></li>
+          </ul>
+        </div>
+        <div class="pair media-right" style="margin-top:3rem">
+          <div class="pair-copy">
+            <p class="eyebrow">UI 設計</p>
+            <h2 class="font-display text-2xl font-bold">字體排印 -</h2>
+          </div>
+          <div class="type-specimen">
+            <p class="type-name">Noto Serif</p>
+            <p style="font-size:2.6rem;font-weight:700">H1 標題 50pt 粗體</p>
+            <p style="font-size:1.9rem;font-weight:700">H2 標題 30pt 粗體</p>
+            <p style="font-size:1.6rem;font-weight:700">H3 標題 25pt 粗體</p>
+            <p style="font-size:1.15rem;font-weight:700">B1 內文 18pt 粗體</p>
+            <p style="font-size:1.05rem;font-weight:700">B3 內文 16pt 粗體</p>
+            <p style="font-size:1.15rem;font-weight:700">B1 標題 18pt 粗體</p>
+            <p style="font-size:0.95rem;font-weight:700">B5 內文 14pt 粗體</p>
+            <p style="font-size:0.95rem;font-weight:400">B5 內文 14pt 標準</p>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="pair media-left copy-narrow">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold"><a href="https://fattishop.vercel.app/" rel="noreferrer" target="_blank" style="color: inherit; text-decoration: none;">來試試我們的專案</a></h2>
+            <p class="mt-3">你可以透過這個連結下載我們的專案：</p>
+            <p class="mt-2 drive-link"><a class="font-semibold text-[var(--accent)] text-link"
+                href="https://drive.google.com/drive/folders/1MMMYdgNyYnNm42JjQ1KRGYvb8Cd5SiRv?usp=share_link"
+                rel="noreferrer"
+                target="_blank">https://drive.google.com/drive/folders/1MMMYdgNyYnNm42JjQ1KRGYvb8Cd5SiRv?usp=share_link</a>
+            </p>
+            <p class="mt-4">步驟 1：請按照說明運行我們的專案。</p>
+          </div>
+          <figure class="figure"><img alt="系統要求及部署流程" src="../assets/fatti-shop/requirements-deployment.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="pair media-left copy-narrow">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">系統設計</h2>
+            <p class="mt-3">我們使用不同的 API，透過 mongoose 連接 MongoDB，並將資訊顯示在前端。</p>
+          </div>
+          <figure class="figure"><img alt="系統設計部署圖" src="../assets/fatti-shop/system-deployment-diagram.png" /></figure>
+        </div>
+        <div class="full-piece">
+          <figure class="figure"><img alt="系統設計類別圖" src="../assets/fatti-shop/system-class-diagram.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="pair media-right copy-narrow">
+          <div class="pair-copy">
+            <h2 class="font-display text-2xl font-bold">系統設計 - 首頁</h2>
+            <p class="mt-3">使用 GET 方法，透過 API 從 MongoDB 取得所有產品資訊。</p>
+            <p class="mt-2"><strong>API: /api/products</strong></p>
+            <div class="stack-media" style="margin-top:1.5rem">
+              <div class="note"><strong>新品上市：</strong>
+                <p>newItem = true</p>
+              </div>
+              <div class="note note-warm"><strong>減價：</strong>
+                <p>newItem != true<br />discount &gt; 0</p>
+              </div>
+            </div>
+          </div>
+          <figure class="figure"><img alt="Fatti Shop 首頁，包括新品上市及減價部分" src="../assets/fatti-shop/index-page.png" />
+          </figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">系統設計 - 產品詳情</h2>
+          <p class="mt-3">使用 GET 方法，透過 API 從 MongoDB 取得單一產品資訊。</p>
+          <p class="mt-2"><strong>API: /api/products/:name</strong></p>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="產品詳情示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/product-details.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p><strong>Qty == O:</strong>如果該產品尺碼沒有庫存，按鈕背景顏色會變成灰色，並且不能點擊。</p>
+              <p><strong>Qty &lt;= 3:</strong>當數量少於三件時，顯示「 * 」</p>
+            </div>
+          </div>
+        </div>
+        <div class="full-piece">
+          <figure class="figure"><img alt="產品詳情頁" src="../assets/fatti-shop/product-details.jpg" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">資料庫設計</h2>
+          <div class="note" style="margin-top:1.25rem">
+            <ul>
+              <li>每個產品必須包括：名稱、價格及詳情。</li>
+              <li>Discount 預設值：零；newItem 預設值：false</li>
+              <li>如果每個單位的數量都是零，該產品會自動在產品列表中隱藏。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="full-piece">
+          <figure class="figure"><img alt="資料庫結構程式碼" src="../assets/fatti-shop/database-design.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">UML</h2>
+          <p class="mt-3">取得所有產品及單一產品的流程。</p>
+        </div>
+        <figure class="figure"><img alt="取得所有產品及單一產品的 UML 循序圖" src="../assets/fatti-shop/uml-products.png" /></figure>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">管理員</h2>
+          <p class="mt-3">點擊提交按鈕後，檢查管理員資料並回應結果。</p>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="管理員登入示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/admin-login.mp4"></video></figure>
+          <div class="pair-copy stack-media">
+            <div class="note"><strong>➣ 登入</strong>
+              <p>名稱：admin<br />密碼：admin</p>
+            </div>
+            <div class="note"><strong>➣ API:</strong>
+              <p>/api/admin</p>
+            </div>
+          </div>
+        </div>
+        <div class="duo" style="margin-top:3rem">
+          <figure class="figure"><img alt="前端程式碼" src="../assets/fatti-shop/admin-frontend-code.png" />
+            <figcaption>前端</figcaption>
+          </figure>
+          <figure class="figure"><img alt="後端程式碼" src="../assets/fatti-shop/admin-backend-code.png" />
+            <figcaption>後端</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="font-display text-2xl font-bold">產品 CRUD</h2>
+          <p class="mt-3">成功登入後，管理員會被重新導向到 CMS 系統。他們可以新增、更新及刪除產品。</p>
+        </div>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="產品 CRUD 示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/product-crud.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p><strong>POST:</strong>➣ API: /api/productEdit/<br />➣ 建立新產品並儲存到資料庫。</p>
+              <p><strong>PUT:</strong>➣ API: /api/productEdit/:name<br />➣ 尋找並更新指定產品的資訊。</p>
+              <p><strong>Delete:</strong>➣ API: /api/productEdit/:name<br />➣ 尋找並刪除指定產品的資訊。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">產品 CRUD - 新增</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="新增產品示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/crud-create.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note"><strong>新增產品</strong>
+              <p>預設需要輸入產品名稱、價格、折扣價、新品及詳情。</p>
+              <p>如果管理員沒有上載產品圖片，會自動使用預設圖片。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">產品 CRUD - 更新</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="更新產品示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/crud-update.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note"><strong>更新產品</strong>
+              <p>取得產品名稱以更新產品，如果找不到該產品名稱，會建立一個新產品。</p>
+              <p>示例會將產品價格由 100 更新為 300。</p>
+              <p>提交表單後，所有資料欄位會被清空，成功通知會在 4 秒後消失，讓用戶可以快速上載。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">產品 CRUD - 刪除</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="刪除產品示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/crud-delete.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p>按名稱刪除產品。</p>
+              <p>提交表單後，所有資料欄位會被清空，成功通知會在 4 秒後消失，讓用戶可以快速刪除多個產品。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">用戶 - 註冊及登入</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="用戶註冊及登入示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/user-registration-login.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note"><strong>用戶</strong>
+              <p>➣API: /api/users</p>
+              <p>方法： ➣ POST/GET/PUT/DELETE</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - 用戶註冊</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="用戶註冊的 UML 循序圖" src="../assets/fatti-shop/uml-user-registration.png" />
+          </figure>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - 用戶登入</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="用戶登入的 UML 循序圖" src="../assets/fatti-shop/uml-user-login.png" /></figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">用戶 - 更新個人資料</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="更新個人資料示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/user-update-profile.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p>➣ 點擊個人資料圖示，進入個人資料 API</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - 更新個人資料</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="更新個人資料的 UML 循序圖" src="../assets/fatti-shop/uml-update-profile.png" />
+          </figure>
+        </div>
+      </section>
+      <section class="section-block">
+        <h2 class="font-display text-2xl font-bold section-head">用戶 - 停用帳戶</h2>
+        <div class="pair media-left">
+          <figure class="figure video-figure"><video aria-label="停用帳戶示範影片" autoplay="" controls="" loop="" muted=""
+              playsinline="" preload="metadata" src="../assets/fatti-shop/user-inactivate-account.mp4"></video></figure>
+          <div class="pair-copy">
+            <div class="note">
+              <p>➣ 店主只允許用戶停用其帳戶，而不是刪除帳戶。</p>
+              <p>➣ 點擊停用按鈕以停用帳戶。</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-bold" style="margin-top:3rem">UML - 停用用戶帳戶</h3>
+        <div class="full-piece" style="margin-top:1.25rem">
+          <figure class="figure"><img alt="停用用戶帳戶的 UML 循序圖" src="../assets/fatti-shop/uml-inactivate-account.png" />
+          </figure>
+        </div>
+      </section>
+      <div class="thanks">
+        <figure class="figure"><img alt="Thank You 感謝" src="../assets/fatti-shop/thank-you.png" /></figure>
+      </div>
     </div>
   </main>
   <div id="site-footer"></div>
   <script src="../js/site.js"></script>
 </body>
+
 </html>
